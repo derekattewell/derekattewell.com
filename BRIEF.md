@@ -1,0 +1,183 @@
+# derekattewell.com: project brief
+
+The reference document for every decision on this site. When a choice comes up
+that this file does not settle, settle it here first, then build it.
+
+Started 2026-12-11, from scratch. Nothing from the earlier `website` repo
+(February 2026) is carried over: not its code, not its strategy.
+
+---
+
+## 1. What this is
+
+A long-term home on the internet: one place where everything Derek makes
+lives, shown to different people at different levels of access. It is not a
+portfolio with a blog attached, and it is not a job-search site. Career is one
+part of it.
+
+It should still make sense in ten years. That rules out anything that locks
+the content into one tool, and it means URLs, once published, do not change.
+
+## 2. Who it is for
+
+| audience | what they need |
+|---|---|
+| Professional visitors: recruiters, collaborators, peers | who he is, why he is credible, a way to reach him |
+| People interested in the creative work | the photography, film and other work, presented well |
+| Friends and family | trip journals; the family history |
+| Derek | a permanent, well-kept archive he controls |
+
+## 3. Positioning
+
+**One person, one body of work.** The site does not split Derek into a
+professional and a creative, and does not ask the visitor to pick one. The
+home page says who he is in a sentence or two and shows a mix of work from
+both sides. A dedicated page makes the professional case for whoever wants it.
+
+In his words: a mix of creative and analytical. A discerning eye and
+sophisticated taste in visual form. A tendency toward systems thinking and
+problem solving that probably comes from a background in science, and that is
+at least the common thread between the two sides.
+
+That thread is the identity: **the same habits of attention applied to
+different material.** A photograph, a product, a go-to-market system and a
+family history are all things to be observed carefully, structured well and
+finished properly.
+
+**The site is the evidence.** It does not claim taste; the care in its making
+shows it. Every page is held to that standard, which is why sections are built
+one at a time and finished before the next.
+
+## 4. Principles
+
+1. **One content model.** Everything published is an entry. Sections are
+   views over entries, not separate silos.
+2. **Featured is a setting, not a place.** The portfolio is the set of
+   featured entries. Promoting or retiring a piece changes a setting, never
+   moves or copies anything.
+3. **Visibility on every entry**: public, unlisted (reachable by link, hidden
+   from navigation and search) or family (sign-in required).
+4. **Posting must be cheap.** If putting up a trip takes an evening, it will
+   not happen. Lightroom export to a Dropbox folder, then a request to Claude,
+   is the whole workflow.
+5. **Own the data, in plain formats.** Words in Markdown, structured data in
+   text files or a database Derek controls, media in his own storage. Any of it
+   can be moved to another tool without loss.
+6. **Private stays private.** Family data, living relatives and unlisted
+   material never sit in a public repository or a public URL.
+7. **Durable URLs.** Once a URL is published it keeps working.
+
+## 5. Content model
+
+Every entry has a **kind**:
+
+| kind | what it is |
+|---|---|
+| project | professional work: a case study, a system, a product |
+| series | a set of photographs with a through-line |
+| film | a video piece |
+| writing | an essay or piece of thinking |
+| journal | a dated dispatch: a trip, an event, a set of photos not meant for the portfolio |
+| link | a project that lives elsewhere (Slope and others), with its own entry here |
+
+And these fields, common to all kinds:
+
+| field | meaning |
+|---|---|
+| title, slug | slug fixed once published |
+| date | when the work was made or the event happened, not when it was posted |
+| summary | one or two sentences, used in indexes and link previews |
+| visibility | `public`, `unlisted`, `family` |
+| featured | in the portfolio or not |
+| tags / collections | cross-cutting groupings (a place, a theme, a client) |
+| cover | the image that represents it |
+
+Kind-specific fields (a series' photo list, a film's video id, a project's
+role and outcome) are defined when each kind is built.
+
+## 6. Site structure (draft)
+
+To be settled during design; names especially are placeholders.
+
+- **Home**: who he is, briefly; a mixed selection of featured work; what is recent
+- **Work**: every featured entry, filterable by kind
+- **Journal**: everything public, newest first
+- **About**: the person and the professional story, with a clear way to get in touch
+- **Elsewhere**: projects that live on their own sites
+- **Family**: the family history and family-only posts, behind sign-in
+
+## 7. Family history
+
+Research is manual for now; a viewer will be built later. To keep the research
+from being trapped in notes, it is recorded as structured data from the start:
+
+- **Person**: names (with variants and spellings as found), sex, living or not
+- **Fact / event**: birth, marriage, death, residence, occupation, migration;
+  each with a date (exact, approximate or a range) and a place
+- **Relationship**: parent/child and partner, each with its own evidence
+- **Source**: a census, register, certificate, headstone, a relative's account;
+  each fact cites the sources it rests on, and conflicting sources are kept
+  side by side rather than resolved silently
+- **Research notes**: what was searched, where, and what was not found
+
+Living people are family-only by default; deceased ancestors may be public
+later if Derek chooses. The format must be exportable to GEDCOM, the standard
+genealogy interchange format, so the data can move to or from other tools.
+
+## 8. Media pipeline
+
+1. Derek exports from Lightroom to a Dropbox folder: `Website/YYYY-MM Name/`.
+   Exports include all metadata, so titles, captions and keywords written once
+   in Lightroom carry through.
+2. Claude pulls the folder, makes web derivatives, uploads originals to R2,
+   and drafts the entry.
+3. Images are resized and reformatted per screen at delivery time, from the
+   originals.
+
+Video goes to Cloudflare Stream: the site's own player, no third-party
+branding or recommendations.
+
+Media never goes in git.
+
+## 9. Infrastructure
+
+| layer | choice | why |
+|---|---|---|
+| domain | derekattewell.com, registered at GoDaddy, DNS on Cloudflare | same arrangement as slopegolf.app; no existing email or site on the domain, so the move is clean |
+| framework | Astro | content-first, static by default, interactive pieces only where needed (galleries, the tree) |
+| hosting | Cloudflare | one account with Slope; preview URL per branch |
+| images | Cloudflare R2 + image transformations | cheap storage, no fees for views, sized per screen |
+| video | Cloudflare Stream | own player, no branding |
+| family sign-in | Cloudflare Access, email one-time code | free at this scale, no passwords to manage; replaceable with custom sign-in if its look is not good enough |
+| repository | `derekattewell/derekattewell.com`, private | holds unlisted and family material |
+| authoring | Markdown in the repo, written with Claude | no CMS; revisit only if posting without Claude becomes a need |
+
+## 10. Order of work
+
+1. **Brief**: this file.
+2. **Inventory**: what work exists, by kind; what can be discussed publicly.
+3. **Design direction**: references from Derek, then two or three distinct
+   directions built as live pages to react to. Most of the time goes here.
+4. **Foundation**, in parallel with 3: hosting, domain, content model, the
+   photo pipeline, family sign-in; styled with placeholders.
+5. **Sections**, one at a time, each finished before the next.
+
+## 11. Open questions
+
+- Design references and direction (deferred by Derek, 2026-12-11).
+- The inventory: "quite a lot", not yet counted.
+- Derek's existing professional writing about himself: to be gathered and
+  used as the starting material for About.
+- Section names.
+- Whether deceased ancestors are ever public.
+
+## 12. Decisions
+
+| date | decision |
+|---|---|
+| 2026-12-11 | Start from scratch; earlier repo and strategy not carried over |
+| 2026-12-11 | Long-term home; career is one part |
+| 2026-12-11 | Positioning: one person, one body of work |
+| 2026-12-11 | No email or existing site on the domain |
+| 2026-12-11 | Posting goes through Claude; no CMS |
+| 2026-12-11 | New private repo |
