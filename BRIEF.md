@@ -184,4 +184,6 @@ Media never goes in git.
 | 2026-12-11 | Posting goes through Claude; no CMS |
 | 2026-12-11 | New private repo |
 | 2026-12-11 | URLs: an entry lives at `/<slug>/` whatever its kind or featured state, so promoting or re-categorising never moves it; family entries at `/family/<slug>/`. Section names are reserved and cannot be slugs |
+| 2026-12-11 | Canonical address is derekattewell.com; www redirects to it |
+| 2026-12-11 | Deploys come from GitHub through Cloudflare Workers Builds: `main` is production, other branches get preview URLs |
 | 2026-12-11 | Visibility is enforced at build and checked against the built HTML by `npm run verify` |

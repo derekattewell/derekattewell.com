@@ -28,6 +28,17 @@ npm run verify    # build WITH drafts into .verify/ and check the visibility rul
 npm run build     # production build into dist/, drafts excluded
 ```
 
+## Deploying
+
+Cloudflare builds and deploys from GitHub (Workers Builds): a push to `main`
+goes live at derekattewell.com; any other branch gets a preview URL. Nothing
+is deployed from a cloud session: `wrangler deploy` fails here because the
+network proxy replaces the asset-upload key with the saved Cloudflare token.
+The token is still used for the Cloudflare API (DNS, Access, zone status).
+
+The Worker (`worker/index.js`) redirects www to the bare domain and serves
+`dist/` for everything else.
+
 Run `npm run verify` after any change to routing, indexes, the sitemap or the
 entry queries. It checks the built HTML, not the source, and it was confirmed
 to catch a family entry served publicly, an unlisted entry linked from an
@@ -46,7 +57,8 @@ src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only
 src/styles/placeholder.css  PLACEHOLDER: replaced wholesale by the design system
 scripts/verify-build.mjs    the visibility check
-wrangler.jsonc              Cloudflare: a Worker serving dist/ as static assets
+wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains
+worker/index.js             www -> bare domain redirect; everything else from dist/
 ```
 
 The `example-*` entries are drafts that exercise every kind and visibility;
