@@ -1,0 +1,19 @@
+---
+import EntryList from '../components/EntryList.astro';
+import Base from '../layouts/Base.astro';
+import { featuredEntries, listedEntries } from '../lib/entries';
+
+const featured = (await featuredEntries()).slice(0, 6);
+const recent = (await listedEntries()).slice(0, 5);
+---
+
+<Base>
+	<h1>Derek Attewell</h1>
+	<p class="notice">Placeholder. The opening statement is written during the design phase.</p>
+
+	<h2>Selected work</h2>
+	<EntryList entries={featured} />
+
+	<h2>Recent</h2>
+	<EntryList entries={recent} />
+</Base>

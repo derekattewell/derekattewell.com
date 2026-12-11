@@ -1,0 +1,22 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import Base from '../../layouts/Base.astro';
+import { KIND_LABEL, type Kind, featuredEntries } from '../../lib/entries';
+
+// The portfolio: every featured public entry, grouped by kind.
+const featured = await featuredEntries();
+const kinds = (Object.keys(KIND_LABEL) as Kind[]).filter((k) => featured.some((e) => e.data.kind === k));
+---
+
+<Base title="Work">
+	<h1>Work</h1>
+	{featured.length === 0 && <p class="meta">Nothing featured yet.</p>}
+	{
+		kinds.map((k) => (
+			<section>
+				<h2>{KIND_LABEL[k]}</h2>
+				<EntryList entries={featured.filter((e) => e.data.kind === k)} />
+			</section>
+		))
+	}
+</Base>

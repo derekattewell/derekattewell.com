@@ -16,3 +16,40 @@ Rules that hold everywhere:
   publicly. Living relatives are family-only by default.
 - A published URL never changes.
 - Record new decisions in `BRIEF.md` section 12 with the date.
+- No real family content is deployed until Cloudflare Access protects
+  `/family/*` on the live domain. Family photos must not go in a public bucket.
+
+## Commands
+
+```bash
+npm run dev       # local site at http://localhost:4321, drafts shown
+npm run check     # type-check
+npm run verify    # build WITH drafts into .verify/ and check the visibility rules
+npm run build     # production build into dist/, drafts excluded
+```
+
+Run `npm run verify` after any change to routing, indexes, the sitemap or the
+entry queries. It checks the built HTML, not the source, and it was confirmed
+to catch a family entry served publicly, an unlisted entry linked from an
+index, and an unlisted entry in the sitemap.
+
+## Layout
+
+```
+BRIEF.md                    strategy and decisions: read first
+src/content.config.ts       the content model: one `entries` collection, six kinds
+src/content/entries/        one Markdown file per entry; the file name is the URL
+src/lib/entries.ts          the only place that decides which entries a page may use
+src/lib/media.ts            media key -> URL (R2, once set up)
+src/pages/[slug].astro      public and unlisted entries, at /<slug>/
+src/pages/family/           family entries, at /family/<slug>/, behind sign-in
+src/pages/sitemap.xml.ts    public entries only
+src/styles/placeholder.css  PLACEHOLDER: replaced wholesale by the design system
+scripts/verify-build.mjs    the visibility check
+wrangler.jsonc              Cloudflare: a Worker serving dist/ as static assets
+```
+
+The `example-*` entries are drafts that exercise every kind and visibility;
+they never reach a production build. Delete them once real entries cover the
+same ground, and keep `npm run verify` meaningful by leaving at least one
+unlisted and one family entry (draft is fine).

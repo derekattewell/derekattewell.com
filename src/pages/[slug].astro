@@ -1,0 +1,12 @@
+---
+import EntryPage from '../components/EntryPage.astro';
+import { type Entry, pageEntries } from '../lib/entries';
+
+// Public and unlisted entries. Family entries are never routed here.
+export async function getStaticPaths() {
+	return (await pageEntries()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Entry };
+---
+
+<EntryPage entry={entry} />

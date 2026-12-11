@@ -1,0 +1,10 @@
+// Cloudflare deployment: a Worker serving the built site as static assets.
+// Not deployed yet; the account, domain and Access policy come next.
+{
+	"name": "derekattewell",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}

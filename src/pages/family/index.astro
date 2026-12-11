@@ -1,0 +1,14 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import Base from '../../layouts/Base.astro';
+import { familyEntries } from '../../lib/entries';
+
+// Everything under /family/ is served only after sign-in (Cloudflare Access).
+const entries = await familyEntries();
+---
+
+<Base title="Family" noindex>
+	<h1>Family</h1>
+	<p class="notice">Placeholder. The family history lives here once its format is set up.</p>
+	<EntryList entries={entries} />
+</Base>

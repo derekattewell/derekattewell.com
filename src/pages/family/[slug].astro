@@ -1,0 +1,11 @@
+---
+import EntryPage from '../../components/EntryPage.astro';
+import { type Entry, familyEntries } from '../../lib/entries';
+
+export async function getStaticPaths() {
+	return (await familyEntries()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Entry };
+---
+
+<EntryPage entry={entry} />

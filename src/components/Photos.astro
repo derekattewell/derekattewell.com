@@ -1,0 +1,28 @@
+---
+import { mediaUrl } from '../lib/media';
+
+interface Props {
+	photos: { src: string; alt: string; caption?: string }[];
+}
+const { photos } = Astro.props;
+---
+
+{
+	photos.length > 0 && (
+		<div class="photos">
+			{photos.map((p) => {
+				const url = mediaUrl(p.src, { width: 800 });
+				return (
+					<figure>
+						{url ? (
+							<img src={url} alt={p.alt} loading="lazy" decoding="async" />
+						) : (
+							<div class="photo-missing">{p.src}</div>
+						)}
+						{p.caption && <figcaption>{p.caption}</figcaption>}
+					</figure>
+				);
+			})}
+		</div>
+	)
+}

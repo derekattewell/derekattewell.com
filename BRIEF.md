@@ -170,6 +170,8 @@ Media never goes in git.
   used as the starting material for About.
 - Section names.
 - Whether deceased ancestors are ever public.
+- Moving an entry between family and public changes its URL (`/family/x/`
+  to `/x/`); acceptable so far, revisit if it bites.
 
 ## 12. Decisions
 
@@ -181,3 +183,5 @@ Media never goes in git.
 | 2026-12-11 | No email or existing site on the domain |
 | 2026-12-11 | Posting goes through Claude; no CMS |
 | 2026-12-11 | New private repo |
+| 2026-12-11 | URLs: an entry lives at `/<slug>/` whatever its kind or featured state, so promoting or re-categorising never moves it; family entries at `/family/<slug>/`. Section names are reserved and cannot be slugs |
+| 2026-12-11 | Visibility is enforced at build and checked against the built HTML by `npm run verify` |
