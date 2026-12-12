@@ -10,10 +10,16 @@ export function imageUrl(key: string, width: number): string {
 	return `${BASE}/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down/${key}`;
 }
 
-/** A srcset that never asks for more pixels than the original has. */
+const LARGEST = WIDTHS[WIDTHS.length - 1];
+
+/**
+ * A srcset that never asks for more pixels than the original has, nor more
+ * than the largest width. Resizing a 10,000px original on request can time
+ * out at Cloudflare (a 504, so the photo never shows), and no screen needs it.
+ */
 export function imageSrcset(key: string, originalWidth?: number): string {
 	const widths = originalWidth ? WIDTHS.filter((w) => w < originalWidth) : WIDTHS;
 	const set = widths.map((w) => `${imageUrl(key, w)} ${w}w`);
-	if (originalWidth) set.push(`${imageUrl(key, originalWidth)} ${originalWidth}w`);
+	if (originalWidth && originalWidth <= LARGEST) set.push(`${imageUrl(key, originalWidth)} ${originalWidth}w`);
 	return set.join(', ');
 }

@@ -377,7 +377,10 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
    by its aspect ratio), so every row has the same edges. */
 .trip-row { margin: var(--row-gap) 0 0; }
 .trip-row-photos { display: flex; align-items: flex-start; gap: var(--row-gap); }
-.trip-row img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; display: block; background: var(--wash); }
+.trip-row .trip-photo { flex: var(--r) 1 0; min-width: 0; width: 0; }
+.trip-row img { display: block; width: 100%; height: auto; background: var(--wash); }
+.trip-photo { display: block; cursor: zoom-in; }
+.trip-photo:focus-visible { outline-offset: 2px; }
 .trip-row figcaption { margin: 0.65rem 0 1.75rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
 .trip-note {
 	max-width: 32rem;
@@ -396,6 +399,52 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 	.chapter-text { grid-column: 6 / span 7; }
 	.chapter-map { grid-column: 2 / span 4; grid-row: 2; max-width: 15rem; margin-top: 1.5rem; }
 }
+
+/* ---------- Trip slideshow ---------- */
+
+/* Opens over everything, laid out like a gallery page: the trip and the
+   photo's details where the sidebar is, the photo whole to its right. */
+.viewer {
+	--fade: 700ms;
+	position: fixed; inset: 0;
+	width: 100%; height: 100%; max-width: none; max-height: none;
+	margin: 0; padding: 0; border: 0;
+	overflow: hidden;
+	color: var(--ink);
+	background: var(--paper);
+	opacity: 0;
+	transition: opacity 250ms var(--ease);
+}
+.viewer.is-open { opacity: 1; }
+.viewer::backdrop { background: transparent; }
+.viewer:focus { outline: none; }
+.viewer-open { overflow: hidden; }
+.viewer-top {
+	position: absolute; top: 0; left: 0; z-index: 2;
+	width: var(--sidebar);
+	display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;
+	padding: var(--pad) calc(var(--pad) - 0.45rem) 0 var(--pad);
+}
+.viewer-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+.viewer-close {
+	display: grid; place-items: center;
+	width: 2rem; height: 2rem; margin-top: -0.4rem; padding: 0;
+	border: 0; background: none; cursor: pointer;
+	color: var(--muted);
+	transition: color 160ms var(--ease);
+}
+.viewer-close:hover { color: var(--ink); }
+.viewer-info {
+	position: absolute; top: calc(var(--pad) + 4.5rem); left: 0; z-index: 2;
+	width: var(--sidebar);
+	padding: 0 var(--pad);
+	color: var(--muted);
+}
+.viewer-frame { position: absolute; inset: 0 0 0 var(--sidebar); }
+.viewer .stage { position: absolute; inset: 0; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+/* Until the large copy arrives, the one already on the page shows beneath it,
+   placed exactly where the photo will be. */
+.viewer .slide img { background: no-repeat 100% 0% / contain; }
 
 /* ---------- Gallery ---------- */
 
@@ -544,6 +593,22 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.js .gallery { inset: var(--bar) 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0; }
 	.js .slide { padding: 0 var(--frame); }
 	.js .slide img { object-position: 50% 50%; }
+
+	.viewer-top {
+		width: auto; right: 0; height: var(--bar);
+		align-items: center;
+		padding: 0 0.5rem 0 1.25rem;
+	}
+	.viewer-title { font-size: 0.9375rem; }
+	.viewer-close { width: 2.75rem; height: 2.75rem; margin: 0; }
+	.viewer-info {
+		inset: auto 0 0 0; width: auto;
+		display: flex; align-items: center; gap: 0.75rem;
+		height: calc(var(--bar) + env(safe-area-inset-bottom));
+		padding: 0 0.5rem env(safe-area-inset-bottom) 1.25rem;
+	}
+	.viewer-frame { inset: var(--bar) 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0; }
+	.viewer .slide img { background-position: 50% 50%; }
 
 	.about-intro { grid-template-columns: 1fr; gap: 1rem; }
 	.about-intro-text { grid-column: auto; }

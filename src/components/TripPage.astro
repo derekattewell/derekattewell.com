@@ -7,6 +7,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import type { Entry } from '../lib/entries';
 import { imageSrcset, imageUrl } from '../lib/media';
+import Icon from './Icon.astro';
 import TripMap from './TripMap.astro';
 
 interface Props {
@@ -57,6 +58,20 @@ const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
 const month = data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const cameras = [...new Set(data.photos.map((p) => p.camera).filter(Boolean))];
 const pad2 = (v: number) => String(v).padStart(2, '0');
+
+// Every photo opens the slideshow, at that photo, with its details beside it.
+// Without JavaScript each is a link to the photo, large.
+const fmtDate = (d?: Date) =>
+	d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+const viewAttrs = (p: Photo, place: string, caption?: string) => ({
+	href: imageUrl(p.src, 3200),
+	'data-photo': '',
+	'data-place': place,
+	'data-text': p.title ?? p.caption ?? caption ?? '',
+	'data-date': fmtDate(p.taken),
+	// Each setting stays on one line ("ISO 100", never "ISO" then "100").
+	'data-settings': (p.settings ?? '').split(' · ').filter(Boolean).map((v) => v.replaceAll(' ', '\u00a0')).join(', '),
+});
 ---
 
 <Base title={data.title} description={data.summary} noindex={data.visibility !== 'public'}>
@@ -73,6 +88,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 
 		{data.cover && (
 			<figure class="trip-cover">
+				<a class="trip-photo" {...viewAttrs(data.cover, '')}>
 				<img
 					src={imageUrl(data.cover.src, 2400)}
 					srcset={imageSrcset(data.cover.src, data.cover.width)}
@@ -82,6 +98,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 					alt={data.cover.alt}
 					fetchpriority="high"
 				/>
+				</a>
 			</figure>
 		)}
 
@@ -130,6 +147,7 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 						>
 							<div class="trip-row-photos">
 								{row.photos.map((p) => (
+									<a class="trip-photo" {...viewAttrs(p, c.place, row.caption)} style={`--r: ${ratio(p).toFixed(4)}`}>
 									<img
 										src={imageUrl(p.src, 1600)}
 										srcset={imageSrcset(p.src, p.width)}
@@ -139,8 +157,8 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 										alt={p.alt}
 										loading="lazy"
 										decoding="async"
-										style={`--r: ${ratio(p).toFixed(4)}`}
 									/>
+									</a>
 								))}
 							</div>
 							{row.caption && <figcaption>{row.caption}</figcaption>}
@@ -157,6 +175,31 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 			<p><a href="/journal/">More from the journal</a></p>
 		</footer>
 	</article>
+
+	<dialog class="viewer" aria-label={`${data.title}: photographs`} data-viewer tabindex="-1">
+		<div class="viewer-top">
+			<p class="viewer-title">{data.title}</p>
+			<button type="button" class="viewer-close" data-viewer-close aria-label="Close the slideshow">
+				<Icon name="x" size={20} />
+			</button>
+		</div>
+		<div class="viewer-info">
+			<p class="gallery-series" data-v="place"></p>
+			<p class="gallery-details">
+				<span data-v="text"></span>
+				<span data-v="date"></span>
+				<span data-v="settings"></span>
+			</p>
+			<div class="gallery-controls">
+				<button type="button" data-viewer-prev aria-label="Previous photo"><Icon name="chevron-left" /></button>
+				<span class="gallery-count" data-viewer-count aria-live="polite"></span>
+				<button type="button" data-viewer-next aria-label="Next photo"><Icon name="chevron-right" /></button>
+			</div>
+		</div>
+		<div class="viewer-frame">
+			<div class="stage" data-viewer-stage></div>
+		</div>
+	</dialog>
 </Base>
 
 <script>
@@ -178,5 +221,199 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 			m.classList.add('will-draw');
 			io.observe(m);
 		}
+	}
+
+	// The slideshow: any photo opens it at that photo, and it steps through
+	// every photo on the page in order, like a gallery. Closing it leaves the
+	// page at the photo last shown. The browser's back button closes it too.
+	const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]');
+	const photos = [...document.querySelectorAll<HTMLAnchorElement>('[data-photo]')];
+
+	if (viewer && photos.length > 0 && typeof viewer.showModal === 'function') {
+		const root = document.documentElement;
+		const stage = viewer.querySelector<HTMLElement>('[data-viewer-stage]')!;
+		const count = viewer.querySelector<HTMLElement>('[data-viewer-count]')!;
+		const field = (name: string) => viewer.querySelector<HTMLElement>(`[data-v="${name}"]`)!;
+		const title = viewer.querySelector<HTMLElement>('.viewer-title')!.textContent ?? '';
+		const total = photos.length;
+		const FADE_MS = still ? 0 : 700; // --fade on .viewer in site.css
+		const OPEN_MS = still ? 0 : 250;
+		const slides: HTMLElement[] = [];
+		let current = -1;
+		let token = '';
+
+		const wrap = (i: number) => (i + total) % total;
+
+		// A slide is made the first time it is needed, from the photo on the page.
+		function slide(i: number): HTMLElement {
+			if (slides[i]) return slides[i];
+			const thumb = photos[i].querySelector('img')!;
+			const w = Number(thumb.getAttribute('width')) || 3;
+			const h = Number(thumb.getAttribute('height')) || 2;
+			const r = (w / h).toFixed(3);
+			const fig = document.createElement('figure');
+			fig.className = 'slide';
+			fig.setAttribute('role', 'group');
+			fig.setAttribute('aria-roledescription', 'slide');
+			fig.setAttribute('aria-label', `${i + 1} of ${total}`);
+			const img = document.createElement('img');
+			img.alt = thumb.alt;
+			img.width = w;
+			img.height = h;
+			img.decoding = 'async';
+			img.draggable = false;
+			img.sizes = `(max-width: 48em) min(100vw, calc(80vh * ${r})), min(85vw, calc(100vh * ${r}))`;
+			img.srcset = thumb.getAttribute('srcset') ?? '';
+			img.src = thumb.getAttribute('src') ?? '';
+			// Show the copy already on the page until the large one arrives, so a
+			// photo never opens to white.
+			if (thumb.complete && thumb.currentSrc) {
+				img.style.backgroundImage = `url("${thumb.currentSrc}")`;
+				img.addEventListener('load', () => (img.style.backgroundImage = ''), { once: true });
+			}
+			fig.append(img);
+			stage.append(fig);
+			slides[i] = fig;
+			return fig;
+		}
+
+		function show(next: number, fade = true) {
+			next = wrap(next);
+			if (next === current) return;
+			const from = current >= 0 ? slides[current] : undefined;
+			const to = slide(next);
+			to.classList.add('is-near');
+			if (!fade) to.style.transition = 'none';
+			void to.offsetWidth;
+			if (from) {
+				from.classList.remove('is-current');
+				from.classList.add('is-leaving');
+				setTimeout(() => from.classList.remove('is-leaving'), FADE_MS);
+			}
+			to.classList.add('is-current');
+			if (!fade) {
+				void to.offsetWidth;
+				to.style.transition = '';
+			}
+			current = next;
+
+			// Keep the neighbours ready so they are loaded before they are needed.
+			const near = new Set([current, wrap(current + 1), wrap(current - 1)]);
+			near.forEach(slide);
+			slides.forEach((s, i) => {
+				if (!s) return;
+				s.classList.toggle('is-near', near.has(i));
+				s.setAttribute('aria-hidden', String(i !== current));
+			});
+
+			const d = photos[current].dataset;
+			field('place').textContent = d.place || title;
+			field('text').textContent = d.text ?? '';
+			field('date').textContent = d.date ?? '';
+			field('settings').textContent = d.settings ?? '';
+			count.textContent = `${current + 1} / ${total}`;
+		}
+
+		function open(i: number) {
+			for (const s of slides) s?.classList.remove('is-current', 'is-leaving', 'is-near');
+			current = -1;
+			root.classList.add('viewer-open');
+			viewer!.showModal();
+			// Focus the slideshow itself, not its first button, so nothing is
+			// outlined until someone uses the keyboard.
+			viewer!.focus();
+			show(i, false);
+			requestAnimationFrame(() => viewer!.classList.add('is-open'));
+			token = String(Date.now());
+			// The page is put back by hand on close, at the photo last shown.
+			history.scrollRestoration = 'manual';
+			history.pushState({ viewer: token }, '');
+		}
+
+		// Close, leaving the page scrolled to the photo last shown and focus on it.
+		let closing = false;
+		function close() {
+			if (!viewer!.open || closing) return;
+			closing = true;
+			const photo = photos[current];
+			const box = photo.getBoundingClientRect();
+			if (box.bottom < 0 || box.top > innerHeight) {
+				photo.scrollIntoView({ block: 'center', behavior: 'instant' });
+			}
+			viewer!.classList.remove('is-open');
+			setTimeout(() => {
+				viewer!.close();
+				photo.focus({ preventScroll: true });
+				history.scrollRestoration = 'auto';
+				closing = false;
+				goingBack = false;
+			}, OPEN_MS);
+		}
+
+		// Closing by the button or Escape goes back a step in history, so the
+		// back button and the close button do the same thing.
+		let goingBack = false;
+		function requestClose() {
+			if (goingBack) return;
+			if (history.state?.viewer === token) {
+				goingBack = true;
+				history.back();
+			} else close();
+		}
+
+		if (history.state?.viewer) history.replaceState(null, '');
+		addEventListener('popstate', () => {
+			if (viewer.open && history.state?.viewer !== token) close();
+		});
+		viewer.addEventListener('cancel', (e) => {
+			e.preventDefault();
+			requestClose();
+		});
+		viewer.addEventListener('close', () => {
+			root.classList.remove('viewer-open');
+			viewer.classList.remove('is-open');
+			if (history.state?.viewer === token) history.back();
+		});
+
+		photos.forEach((a, i) => {
+			a.setAttribute('aria-haspopup', 'dialog');
+			a.addEventListener('click', (e) => {
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+				e.preventDefault();
+				open(i);
+			});
+		});
+
+		viewer.querySelector('[data-viewer-close]')!.addEventListener('click', requestClose);
+		viewer.querySelector('[data-viewer-prev]')!.addEventListener('click', () => show(current - 1));
+		viewer.querySelector('[data-viewer-next]')!.addEventListener('click', () => show(current + 1));
+		viewer.addEventListener('keydown', (e) => {
+			if (e.metaKey || e.ctrlKey || e.altKey) return;
+			const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: total - 1 }[e.key];
+			if (to === undefined) return;
+			e.preventDefault();
+			show(to);
+		});
+
+		// Click the left third for the previous photo, anywhere else for the next.
+		stage.addEventListener('click', (e) => {
+			if (stage.dataset.swiped) return;
+			const { left, width } = stage.getBoundingClientRect();
+			show(current + (e.clientX - left < width / 3 ? -1 : 1));
+		});
+		let startX = 0;
+		let startY = 0;
+		stage.addEventListener('pointerdown', (e) => {
+			startX = e.clientX;
+			startY = e.clientY;
+			delete stage.dataset.swiped;
+		});
+		stage.addEventListener('pointerup', (e) => {
+			const dx = e.clientX - startX;
+			if (e.pointerType !== 'mouse' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - startY)) {
+				stage.dataset.swiped = '1';
+				show(current + (dx < 0 ? 1 : -1));
+			}
+		});
 	}
 </script>
