@@ -10,10 +10,20 @@ const visibility = z.enum(['public', 'unlisted', 'family']);
 
 // A media key names a file in R2 (for example "2026-12-japan/0142.jpg").
 // The page turns it into a URL through src/lib/media.ts.
+// `scripts/photos.mjs` writes these fields from the file itself; `alt` is
+// written by hand when Lightroom has none.
 const photo = z.object({
 	src: z.string(),
 	alt: z.string(),
+	width: z.number().int().positive().optional(),
+	height: z.number().int().positive().optional(),
+	title: z.string().optional(),
 	caption: z.string().optional(),
+	taken: z.coerce.date().optional(),
+	camera: z.string().optional(),
+	lens: z.string().optional(),
+	settings: z.string().optional(),
+	keywords: z.array(z.string()).optional(),
 });
 
 const common = {

@@ -1,28 +1,48 @@
 ---
-import { mediaUrl } from '../lib/media';
+import { imageSrcset, imageUrl } from '../lib/media';
+
+type Photo = {
+	src: string;
+	alt: string;
+	width?: number;
+	height?: number;
+	title?: string;
+	caption?: string;
+	camera?: string;
+	lens?: string;
+	settings?: string;
+};
 
 interface Props {
-	photos: { src: string; alt: string; caption?: string }[];
+	photos: Photo[];
 }
 const { photos } = Astro.props;
+// Placeholder layout: one column, each photo at its own proportions.
+const sizes = '(min-width: 64rem) 60rem, 100vw';
 ---
 
 {
 	photos.length > 0 && (
 		<div class="photos">
-			{photos.map((p) => {
-				const url = mediaUrl(p.src, { width: 800 });
-				return (
-					<figure>
-						{url ? (
-							<img src={url} alt={p.alt} loading="lazy" decoding="async" />
-						) : (
-							<div class="photo-missing">{p.src}</div>
-						)}
-						{p.caption && <figcaption>{p.caption}</figcaption>}
-					</figure>
-				);
-			})}
+			{photos.map((p, i) => (
+				<figure>
+					<img
+						src={imageUrl(p.src, 1200)}
+						srcset={imageSrcset(p.src, p.width)}
+						sizes={sizes}
+						width={p.width}
+						height={p.height}
+						alt={p.alt}
+						loading={i < 2 ? 'eager' : 'lazy'}
+						decoding="async"
+					/>
+					<figcaption>
+						{p.title && <strong>{p.title}</strong>}
+						{p.caption && <span>{p.caption}</span>}
+						{(p.camera || p.settings) && <span class="meta">{[p.camera, p.lens, p.settings].filter(Boolean).join(' · ')}</span>}
+					</figcaption>
+				</figure>
+			))}
 		</div>
 	)
 }

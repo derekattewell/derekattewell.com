@@ -21,7 +21,14 @@ const RESERVED = new Set([
 	'404', 'sitemap.xml', 'robots.txt', 'rss.xml', 'media', 'api',
 ]);
 
-const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+// A branch preview built by Cloudflare (any branch but main). Previews are
+// served on a workers.dev address that the /family/ sign-in does not cover,
+// so they show drafts but never family entries. `npm run verify` sets
+// SHOW_DRAFTS and is exempt, so it still checks the family routes.
+const branch = process.env.WORKERS_CI_BRANCH;
+export const isPreview = !!branch && branch !== 'main' && process.env.SHOW_DRAFTS !== '1';
+
+const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1' || isPreview;
 
 let cache: Entry[] | undefined;
 
@@ -55,6 +62,7 @@ export async function pageEntries(): Promise<Entry[]> {
 
 /** Entries served at /family/<slug>/, behind sign-in. */
 export async function familyEntries(): Promise<Entry[]> {
+	if (isPreview) return [];
 	return (await allEntries()).filter((e) => e.data.visibility === 'family');
 }
 

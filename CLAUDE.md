@@ -44,6 +44,35 @@ entry queries. It checks the built HTML, not the source, and it was confirmed
 to catch a family entry served publicly, an unlisted entry linked from an
 index, and an unlisted entry in the sitemap.
 
+## Photos
+
+Derek exports from Lightroom to Dropbox; Claude pulls the files with the
+Dropbox connector (`download_link`, then curl into a fresh scratch folder,
+since the links are single-use) and runs:
+
+```bash
+npm run photos -- <folder> --entry <slug> [--dry-run]
+```
+
+It strips ALL metadata from each file except the colour profile, without
+re-encoding (pixel-identical, checked), so no GPS, camera serial numbers or
+Lightroom settings are ever public. It keeps the useful details (date, camera,
+lens, settings, any Lightroom title, caption, alt text, keywords) and prints
+the `photos:` list for the entry, also written to `<folder>/photos.yaml`.
+Every photo needs `alt` text: if Lightroom had none, look at the photo and
+write it.
+
+Storage: R2 bucket `derekattewell-media`, served at media.derekattewell.com.
+Keys are `<entry-slug>/<filename>`. Sizes are made on request through
+`/cdn-cgi/image/` (see `src/lib/media.ts`); never store resized copies.
+Nothing family-only goes in this bucket: it is public.
+
+## Previews
+
+A push to any branch but `main` builds a preview on workers.dev. Previews
+show drafts and leave out every family entry, because the /family/ sign-in
+does not cover workers.dev (`isPreview` in `src/lib/entries.ts`).
+
 ## Layout
 
 ```
@@ -51,7 +80,8 @@ BRIEF.md                    strategy and decisions: read first
 src/content.config.ts       the content model: one `entries` collection, six kinds
 src/content/entries/        one Markdown file per entry; the file name is the URL
 src/lib/entries.ts          the only place that decides which entries a page may use
-src/lib/media.ts            media key -> URL (R2, once set up)
+src/lib/media.ts            photo key -> resized URL and srcset
+scripts/photos.mjs          strip metadata, upload to R2, write the photo list
 src/pages/[slug].astro      public and unlisted entries, at /<slug>/
 src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only

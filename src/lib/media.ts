@@ -1,11 +1,19 @@
-// Turns a media key into a URL. Originals live in R2; until the bucket and
-// its domain exist, PUBLIC_MEDIA_BASE is unset and pages show a placeholder.
-const base = import.meta.env.PUBLIC_MEDIA_BASE as string | undefined;
+// Photos live in the R2 bucket derekattewell-media, served at
+// media.derekattewell.com. Cloudflare resizes them on request through the
+// /cdn-cgi/image/ path and serves AVIF or WebP to browsers that take them.
+const BASE = 'https://media.derekattewell.com';
 
-export function mediaUrl(key: string, opts: { width?: number } = {}): string | undefined {
-	if (!base) return undefined;
-	const url = `${base.replace(/\/$/, '')}/${key}`;
-	// Image transformations are added here once the media domain is set up.
-	void opts;
-	return url;
+// Widths offered to the browser; it picks the smallest that fills the slot.
+const WIDTHS = [480, 800, 1200, 1600, 2400, 3200];
+
+export function imageUrl(key: string, width: number): string {
+	return `${BASE}/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down/${key}`;
+}
+
+/** A srcset that never asks for more pixels than the original has. */
+export function imageSrcset(key: string, originalWidth?: number): string {
+	const widths = originalWidth ? WIDTHS.filter((w) => w < originalWidth) : WIDTHS;
+	const set = widths.map((w) => `${imageUrl(key, w)} ${w}w`);
+	if (originalWidth) set.push(`${imageUrl(key, originalWidth)} ${originalWidth}w`);
+	return set.join(', ');
 }

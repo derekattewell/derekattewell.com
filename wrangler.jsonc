@@ -17,5 +17,8 @@
 		{ "pattern": "derekattewell.com", "custom_domain": true },
 		{ "pattern": "www.derekattewell.com", "custom_domain": true }
 	],
-	"workers_dev": false
+	"workers_dev": false,
+	// Branch builds get a preview URL on workers.dev. The /family/ sign-in
+	// does not cover it, so preview builds leave family entries out.
+	"preview_urls": true
 }
