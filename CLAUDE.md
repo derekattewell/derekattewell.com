@@ -96,6 +96,16 @@ systems, information and AI. The professional part starts at `#work`, which
 Keep it to positioning, the work and background: nothing about pay,
 promotion or job searching, which that document also contains.
 
+A journal entry with a `route` is a trip (`src/components/TripPage.astro`):
+cover, intro, a route map, then a chapter per stop with a locator map and
+rows of photos. Rows name photos by file name and keep every photo whole: a
+row's photos share one height and fill the width, capped at 90% of the screen
+height. The map (`TripMap.astro`) is SVG drawn at build time from a basemap in
+`src/data/maps/`, made with `scripts/basemap.py` from ISTAT boundaries (credit
+ISTAT under the map). Stops are typed in by hand at town level; never use
+photo GPS on a map. Keep the words light and in Derek's voice, describe only
+what the photos show, and leave anything personal for him to write.
+
 Nav items without a page are listed in `src/site.ts` with no `href` and show
 dimmed; give one an `href` once its page exists.
 
@@ -118,6 +128,9 @@ src/pages/about.astro       about Derek, then his professional work at #work (he
 src/site.ts                 the sidebar nav, social links and the series the home page opens on
 src/layouts/Base.astro      the shell: white sidebar (top bar and drawer on phones) and content
 src/components/GalleryPage.astro  full-screen photo gallery for the home page and series pages
+src/components/TripPage.astro     journal entries with a route: map, chapters, rows of photos
+src/components/TripMap.astro      the route map, drawn at build time from src/data/maps/
+scripts/basemap.py          makes a basemap from ISTAT boundaries (needs shapely)
 src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
 wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains

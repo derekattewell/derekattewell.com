@@ -1,0 +1,177 @@
+---
+// A journal entry with a route: a trip told stop by stop. A title and cover,
+// a few lines, the map, then one chapter per numbered stop, each a short
+// paragraph and rows of photos. Rows keep every photo whole: the photos in a
+// row share one height and together fill the width.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Entry } from '../lib/entries';
+import { imageSrcset, imageUrl } from '../lib/media';
+import TripMap from './TripMap.astro';
+
+interface Props {
+	entry: Entry;
+}
+const { entry } = Astro.props;
+const data = entry.data;
+if (data.kind !== 'journal') throw new Error(`${entry.id}: only journal entries are trips.`);
+const { Content } = await render(entry);
+const map = data.map ?? '';
+if (!map) throw new Error(`${entry.id}: a journal entry with a route needs \`map\`.`);
+
+type Photo = (typeof data.photos)[number];
+const key = (s: string) => s.split('/').pop()!.replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+const byName = new Map(data.photos.map((p) => [key(p.src), p]));
+const find = (name: string): Photo => {
+	const p = byName.get(key(name));
+	if (!p) throw new Error(`${entry.id}: no photo "${name}" in its photos list.`);
+	return p;
+};
+const ratio = (p: Photo) => (p.width && p.height ? p.width / p.height : 1.5);
+
+type Row = { kind: 'photos'; photos: Photo[]; caption?: string } | { kind: 'text'; text: string };
+const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
+	if (typeof r === 'string') return { kind: 'photos', photos: [find(r)] };
+	if (Array.isArray(r)) return { kind: 'photos', photos: r.map(find) };
+	if ('text' in r) return { kind: 'text', text: r.text };
+	return { kind: 'photos', photos: r.photos.map(find), caption: r.caption };
+};
+
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let n = 0;
+const chapters = data.route.flatMap((stop, i) =>
+	stop.passing || data.route.findIndex((s) => s.place === stop.place) !== i
+		? []
+		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map(toRow) }],
+);
+const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
+
+const month = data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const cameras = [...new Set(data.photos.map((p) => p.camera).filter(Boolean))];
+const pad2 = (v: number) => String(v).padStart(2, '0');
+// Each row may grow to this share of the screen's height, no more.
+const ROW_MAX_VH = 90;
+---
+
+<Base title={data.title} description={data.summary} noindex={data.visibility !== 'public'}>
+	<article class="trip">
+		<header class="trip-head">
+			<p class="meta">
+				<a href="/journal/">Journal</a> · <time datetime={data.date.toISOString().slice(0, 10)}>{month}</time>
+				{data.place && ` · ${data.place}`}
+				{data.draft && ' · draft'}
+			</p>
+			<h1>{data.title}</h1>
+			<p class="trip-dek">{data.summary}</p>
+		</header>
+
+		{data.cover && (
+			<figure class="trip-cover">
+				<img
+					src={imageUrl(data.cover.src, 2400)}
+					srcset={imageSrcset(data.cover.src, data.cover.width)}
+					sizes="(min-width: 48rem) calc(100vw - 18rem), 100vw"
+					width={data.cover.width}
+					height={data.cover.height}
+					alt={data.cover.alt}
+					fetchpriority="high"
+				/>
+			</figure>
+		)}
+
+		<section class="trip-intro">
+			<div class="trip-lede"><Content /></div>
+			<ol class="trip-stops" aria-label="The route">
+				{chapters.map((c) => (
+					<li>
+						<a href={`#${c.id}`}>
+							<span class="trip-stops-num">{pad2(c.num)}</span>
+							<span class="trip-stops-place">{c.place}</span>
+							{c.dates && <span class="trip-stops-dates">{c.dates}</span>}
+						</a>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<figure class="trip-overview">
+			<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
+			<figcaption class="meta">
+				The route, by road and by ferry (dashed). Coastline © ISTAT, CC BY 4.0.
+			</figcaption>
+		</figure>
+
+		{chapters.map((c) => (
+			<section class="trip-chapter" id={c.id} aria-labelledby={`${c.id}-title`}>
+				<header class="chapter-head">
+					<p class="chapter-num" aria-hidden="true">{pad2(c.num)}</p>
+					<div class="chapter-title">
+						<h2 id={`${c.id}-title`}>{c.place}</h2>
+						{c.dates && <p class="chapter-dates">{c.dates}</p>}
+					</div>
+					{c.text && <p class="chapter-text">{c.text}</p>}
+					<div class="chapter-map">
+						<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} />
+					</div>
+				</header>
+
+				{c.rows.map((row) =>
+					row.kind === 'text' ? (
+						<p class="trip-note">{row.text}</p>
+					) : (
+						<figure
+							class="trip-row"
+							style={`--sum: ${row.photos.reduce((a, p) => a + ratio(p), 0).toFixed(4)}; --count: ${row.photos.length}; --row-max: ${ROW_MAX_VH}vh`}
+						>
+							<div class="trip-row-photos">
+								{row.photos.map((p) => (
+									<img
+										src={imageUrl(p.src, 1600)}
+										srcset={imageSrcset(p.src, p.width)}
+										sizes={`(min-width: 48rem) calc((100vw - 18rem) * ${(ratio(p) / row.photos.reduce((a, q) => a + ratio(q), 0)).toFixed(3)}), ${Math.round((ratio(p) / row.photos.reduce((a, q) => a + ratio(q), 0)) * 100)}vw`}
+										width={p.width}
+										height={p.height}
+										alt={p.alt}
+										loading="lazy"
+										decoding="async"
+										style={`--r: ${ratio(p).toFixed(4)}`}
+									/>
+								))}
+							</div>
+							{row.caption && <figcaption>{row.caption}</figcaption>}
+						</figure>
+					),
+				)}
+			</section>
+		))}
+
+		<footer class="trip-end">
+			<p class="meta">
+				{data.photos.length} photographs{cameras.length > 0 && `, ${cameras.join(' and ')}`}.
+			</p>
+			<p><a href="/journal/">More from the journal</a></p>
+		</footer>
+	</article>
+</Base>
+
+<script>
+	// Draw the route on the overview map when it first comes into view.
+	const maps = document.querySelectorAll<HTMLElement>('[data-trip-map]');
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (!still && 'IntersectionObserver' in window) {
+		const io = new IntersectionObserver(
+			(seen) => {
+				for (const e of seen) {
+					if (!e.isIntersecting) continue;
+					e.target.classList.add('is-drawn');
+					io.unobserve(e.target);
+				}
+			},
+			{ threshold: 0.45 },
+		);
+		for (const m of maps) {
+			m.classList.add('will-draw');
+			io.observe(m);
+		}
+	}
+</script>

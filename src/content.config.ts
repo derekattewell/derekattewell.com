@@ -40,6 +40,34 @@ const common = {
 	draft: z.boolean().default(false),
 };
 
+// A trip told stop by stop (journal entries; see src/components/TripPage.astro).
+// A row lays photos side by side at one height, by file name ("IMG_7209.jpg").
+const row = z.union([
+	z.string(),
+	z.array(z.string()).min(1),
+	z.object({ photos: z.array(z.string()).min(1), caption: z.string().optional() }),
+	// A line of text between photos.
+	z.object({ text: z.string() }),
+]);
+// Coordinates on a public map are town-level, written by hand. Never photo GPS.
+const stop = z.object({
+	place: z.string(),
+	lat: z.number().min(-90).max(90),
+	lon: z.number().min(-180).max(180),
+	// How the trip reached this stop from the one before.
+	by: z.enum(['road', 'ferry', 'rail', 'air', 'foot']).default('road'),
+	// Points the line bends through on the way here, [lat, lon], so a road
+	// leg stays on land.
+	via: z.array(z.tuple([z.number(), z.number()])).default([]),
+	// Passed through: on the map, but no number and no chapter.
+	passing: z.boolean().default(false),
+	// Which side of the dot the map puts the name.
+	label: z.enum(['right', 'left', 'above', 'below']).default('right'),
+	dates: z.string().optional(),
+	text: z.string().optional(),
+	rows: z.array(row).default([]),
+});
+
 const entries = defineCollection({
 	loader: glob({ base: './src/content/entries', pattern: '*.{md,mdx}' }),
 	schema: z.discriminatedUnion('kind', [
@@ -71,6 +99,12 @@ const entries = defineCollection({
 			...common,
 			place: z.string().optional(),
 			photos: z.array(photo).default([]),
+			// With a route, the entry is laid out as a trip: a map, then one
+			// chapter per stop. `map` names a basemap in src/data/maps/.
+			route: z.array(stop).default([]),
+			map: z.string().optional(),
+			// Names on the map that are not stops: seas, islands, ranges.
+			landmarks: z.array(z.object({ name: z.string(), lat: z.number(), lon: z.number() })).default([]),
 		}),
 		z.object({
 			kind: z.literal('link'),

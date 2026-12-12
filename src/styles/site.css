@@ -258,6 +258,148 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 .button:hover { background: #24364d; }
 .button:active { transform: translateY(1px); }
 
+/* ---------- Trips: journal entries told stop by stop ---------- */
+
+.trip { --cols: 12; --col-gap: clamp(1rem, 2vw, 2rem); --row-gap: clamp(0.625rem, 1.1vw, 1.125rem); max-width: 86rem; }
+.trip a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.trip-head { max-width: 46rem; }
+.trip h1 {
+	margin: 0.85rem 0 0 -0.05em; /* optical: the S sits on the text edge */
+	font-size: clamp(3.25rem, 8vw, 7rem); font-weight: 500;
+	letter-spacing: -0.05em; line-height: 0.92;
+}
+.trip-dek {
+	max-width: 34rem; margin-top: 1.25rem;
+	color: var(--muted); font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+	line-height: 1.45; letter-spacing: -0.012em; text-wrap: pretty;
+}
+
+.trip-cover { margin: clamp(2.25rem, 4vw, 3.5rem) 0 0; }
+.trip-cover img { display: block; width: 100%; max-width: calc(88vh * 1.5); height: auto; background: var(--wash); }
+
+.trip-intro {
+	display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--col-gap);
+	margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.trip-lede { grid-column: 1 / span 6; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.6; text-wrap: pretty; }
+.trip-lede p + p { margin-top: 1rem; }
+.trip-stops { grid-column: 8 / span 5; list-style: none; margin: 0.35rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.trip-stops li { border-top: 1px solid var(--rule); }
+.trip-stops a { display: grid; grid-template-columns: 2.25rem 1fr auto; align-items: baseline; gap: 0.5rem; padding: 0.7rem 0; }
+.trip-stops a:hover { text-decoration: none; }
+.trip-stops a:hover .trip-stops-place { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.trip-stops-num, .trip-stops-dates { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.trip-stops-place { font-weight: 500; }
+
+.trip-overview { margin: clamp(3.5rem, 7vw, 6rem) 0 0; }
+.trip-overview figcaption { margin-top: 0.85rem; }
+
+/* The map: land and route in SVG, dots and names in HTML on top. */
+.trip-map { position: relative; }
+.trip-map-base { display: block; width: 100%; height: auto; overflow: hidden; }
+.trip-map-land { fill: #eef1f4; stroke: #c6cdd5; stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.trip-map-leg {
+	fill: none; stroke: var(--ink); stroke-width: 1.75;
+	stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.trip-map-leg.is-ferry { stroke-dasharray: 0.5 7; stroke-width: 2.5; }
+.trip-map-leg.is-ahead { stroke: #c6cdd5; }
+.trip-map-reveal { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.will-draw .trip-map-reveal { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.is-drawn .trip-map-reveal { stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms var(--ease) calc(var(--leg) * 700ms); }
+
+.trip-map-marks { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.trip-map-mark { position: absolute; width: 0; height: 0; }
+.will-draw .trip-map-mark { opacity: 0; }
+.is-drawn .trip-map-mark { opacity: 1; transition: opacity 500ms var(--ease) calc(var(--at) * 700ms + 150ms); }
+.trip-map-dot {
+	position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+	display: grid; place-items: center;
+	width: 1.375rem; height: 1.375rem; border-radius: 50%;
+	background: var(--paper); border: 1.5px solid var(--ink); color: var(--ink);
+	pointer-events: auto;
+}
+a.trip-map-dot:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.trip-map-num { font-size: 0.6875rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.trip-map-name {
+	position: absolute; white-space: nowrap;
+	color: var(--ink); font-size: 0.8125rem; font-weight: 500; letter-spacing: -0.005em;
+	text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 5px var(--paper);
+}
+a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.at-right .trip-map-name { left: calc(100% + 0.45rem); top: 50%; transform: translateY(-50%); }
+.at-left .trip-map-name { right: calc(100% + 0.45rem); top: 50%; transform: translateY(-50%); }
+.at-above .trip-map-name { bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); }
+.at-below .trip-map-name { top: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); }
+.trip-map-mark.is-passing .trip-map-dot { width: 0.5rem; height: 0.5rem; border: 0; background: var(--muted); }
+.trip-map-mark.is-passing .trip-map-name { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+
+.trip-map-landmark {
+	position: absolute; transform: translate(-50%, -50%);
+	color: #8a95a2; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+	pointer-events: none;
+}
+.trip-map-scale {
+	position: absolute; right: 1.5%; bottom: 5%;
+	height: 0.3125rem; border: 1px solid var(--muted); border-top: 0;
+}
+.trip-map-scale span { position: absolute; right: 0; bottom: calc(100% + 0.2rem); color: var(--muted); font-size: 0.6875rem; white-space: nowrap; }
+.trip-map-inset { position: absolute; right: 0; top: 2%; width: clamp(3.5rem, 9%, 7rem); height: auto; }
+.trip-map-inset path { fill: #eef1f4; stroke: #c6cdd5; stroke-width: 0.75; vector-effect: non-scaling-stroke; }
+.trip-map-inset rect { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* The chapter maps: the same map, small, framed, with this stop marked. */
+.trip-map--mini { border: 1px solid var(--rule); }
+.trip-map--mini .trip-map-leg { stroke-width: 1.25; }
+.trip-map--mini .trip-map-leg.is-ferry { stroke-dasharray: 0.5 14; stroke-width: 2; }
+.trip-map--mini .trip-map-dot { width: 0.4375rem; height: 0.4375rem; border-width: 1.25px; }
+.trip-map--mini .trip-map-num,
+.trip-map--mini .trip-map-name { display: none; }
+.trip-map--mini .is-ahead .trip-map-dot { border-color: #c6cdd5; }
+.trip-map--mini .is-current .trip-map-dot { width: 0.75rem; height: 0.75rem; background: var(--ink); box-shadow: 0 0 0 0.3rem rgba(15, 27, 42, 0.12); }
+.trip-map--mini .trip-map-mark.is-passing .trip-map-dot { width: 0.3125rem; height: 0.3125rem; }
+
+.trip-chapter { margin-top: clamp(5rem, 10vw, 9rem); scroll-margin-top: 1.5rem; }
+.chapter-head {
+	display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--col-gap);
+	align-items: start;
+	padding-top: 1rem; border-top: 1px solid var(--ink);
+	margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.chapter-num { grid-column: 1; padding-top: 0.2rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.chapter-title { grid-column: 2 / span 4; }
+.chapter-title h2 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
+.chapter-dates { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }
+.chapter-text { grid-column: 6 / span 4; padding-top: 0.2rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
+.chapter-map { grid-column: 10 / span 3; padding-top: 0.35rem; }
+
+/* A row: the photos share one height and fill the width together (each grows
+   by its aspect ratio), and the row never gets taller than --row-max. */
+.trip-row {
+	margin: var(--row-gap) 0 0;
+	max-width: calc(var(--sum) * var(--row-max) + (var(--count) - 1) * var(--row-gap));
+}
+.trip-row-photos { display: flex; align-items: flex-start; gap: var(--row-gap); }
+.trip-row img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; display: block; background: var(--wash); }
+.trip-row figcaption { margin: 0.65rem 0 1.75rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
+.trip-note {
+	max-width: 32rem;
+	margin: clamp(3.5rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3.5rem) calc((100% + var(--col-gap)) * 5 / 12);
+	font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.35; letter-spacing: -0.02em; text-wrap: pretty;
+}
+
+.trip-end {
+	display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+	margin-top: clamp(4rem, 8vw, 7rem); padding-top: 1rem; border-top: 1px solid var(--rule);
+	font-size: 0.875rem;
+}
+.trip-end a { font-weight: 500; }
+
+@media (min-width: 48.01em) and (max-width: 80em) {
+	.chapter-text { grid-column: 6 / span 7; }
+	.chapter-map { grid-column: 2 / span 4; grid-row: 2; max-width: 15rem; margin-top: 1.5rem; }
+}
+
 /* ---------- Gallery ---------- */
 
 .gallery-aside { margin-top: 2rem; color: var(--muted); }
@@ -415,4 +557,21 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.about-section { grid-template-columns: 1fr; padding: 2.25rem 0; }
 	.about-section > :not(h3) { grid-column: 1; }
 	.threads, .through-line, .areas { grid-template-columns: 1fr; }
+
+	.trip-intro, .chapter-head { grid-template-columns: 1fr; row-gap: 1rem; }
+	.trip-lede, .trip-stops, .chapter-num, .chapter-title, .chapter-text, .chapter-map { grid-column: 1; }
+	.trip-stops { margin-top: 0.75rem; }
+	.chapter-head { grid-template-columns: 2.25rem 1fr; }
+	.chapter-title { grid-column: 2; }
+	.chapter-text, .chapter-map { grid-column: 1 / -1; }
+	.chapter-map { max-width: 20rem; }
+	.trip-note { margin-left: 0; }
+	.trip-map-name { font-size: 0.75rem; }
+	.trip-map--full .trip-map-dot { width: 1.125rem; height: 1.125rem; }
+	.trip-map--full .trip-map-num { font-size: 0.625rem; }
+	.trip-map-inset, .trip-map-landmark { display: none; }
+	.trip-overview .trip-map { margin-inline: -1.25rem; }
+	.trip-map--full .at-left .trip-map-name { top: calc(100% + 0.3rem); right: auto; left: 50%; transform: translateX(-50%); }
+	.trip-chapter { scroll-margin-top: calc(var(--bar) + 1rem); }
+	.trip-end { flex-direction: column; }
 }

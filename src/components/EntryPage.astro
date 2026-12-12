@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { type Entry, KIND_LABEL, formatDate } from '../lib/entries';
 import GalleryPage from './GalleryPage.astro';
 import Photos from './Photos.astro';
+import TripPage from './TripPage.astro';
 
 interface Props {
 	entry: Entry;
@@ -14,7 +15,9 @@ const { Content } = await render(entry);
 const noindex = data.visibility !== 'public';
 ---
 
-{data.kind === 'series' && data.photos.length > 0 ? (
+{data.kind === 'journal' && data.route.length > 0 ? (
+	<TripPage entry={entry} />
+) : data.kind === 'series' && data.photos.length > 0 ? (
 	<GalleryPage
 		title={data.title}
 		description={data.summary}
