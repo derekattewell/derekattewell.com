@@ -99,8 +99,9 @@ promotion or job searching, which that document also contains.
 A journal entry with a `route` is a trip (`src/components/TripPage.astro`):
 cover, intro, a route map, then a chapter per stop with a locator map and
 rows of photos. Rows name photos by file name and keep every photo whole: a
-row's photos share one height and fill the width, capped at 90% of the screen
-height. The map (`TripMap.astro`) is SVG drawn at build time from a basemap in
+row's photos share one height and every row fills the full width, so the
+edges line up. A row taller than it is wide (a portrait alone) fails the
+build: pair it. The map (`TripMap.astro`) is SVG drawn at build time from a basemap in
 `src/data/maps/`, made with `scripts/basemap.py` from ISTAT boundaries (credit
 ISTAT under the map). Stops are typed in by hand at town level; never use
 photo GPS on a map. Keep the words light and in Derek's voice, describe only

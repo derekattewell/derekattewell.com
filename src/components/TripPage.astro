@@ -36,21 +36,27 @@ const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
 	if ('text' in r) return { kind: 'text', text: r.text };
 	return { kind: 'photos', photos: r.photos.map(find), caption: r.caption };
 };
+// Every row fills the width, so a row taller than it is wide (a portrait on
+// its own) would fill the screen and more: pair it instead.
+const checkRow = (row: Row): Row => {
+	if (row.kind === 'photos' && row.photos.reduce((a, p) => a + ratio(p), 0) < 1) {
+		throw new Error(`${entry.id}: the row with ${row.photos.map((p) => p.src).join(', ')} is taller than it is wide. Put it beside another photo.`);
+	}
+	return row;
+};
 
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let n = 0;
 const chapters = data.route.flatMap((stop, i) =>
 	stop.passing || data.route.findIndex((s) => s.place === stop.place) !== i
 		? []
-		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map(toRow) }],
+		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map((r) => checkRow(toRow(r))) }],
 );
 const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
 
 const month = data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const cameras = [...new Set(data.photos.map((p) => p.camera).filter(Boolean))];
 const pad2 = (v: number) => String(v).padStart(2, '0');
-// Each row may grow to this share of the screen's height, no more.
-const ROW_MAX_VH = 90;
 ---
 
 <Base title={data.title} description={data.summary} noindex={data.visibility !== 'public'}>
@@ -121,7 +127,6 @@ const ROW_MAX_VH = 90;
 					) : (
 						<figure
 							class="trip-row"
-							style={`--sum: ${row.photos.reduce((a, p) => a + ratio(p), 0).toFixed(4)}; --count: ${row.photos.length}; --row-max: ${ROW_MAX_VH}vh`}
 						>
 							<div class="trip-row-photos">
 								{row.photos.map((p) => (

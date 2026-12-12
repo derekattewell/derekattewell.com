@@ -275,7 +275,7 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 }
 
 .trip-cover { margin: clamp(2.25rem, 4vw, 3.5rem) 0 0; }
-.trip-cover img { display: block; width: 100%; max-width: calc(88vh * 1.5); height: auto; background: var(--wash); }
+.trip-cover img { display: block; width: 100%; height: auto; background: var(--wash); }
 
 .trip-intro {
 	display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--col-gap);
@@ -373,12 +373,9 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .chapter-text { grid-column: 6 / span 4; padding-top: 0.2rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .chapter-map { grid-column: 10 / span 3; padding-top: 0.35rem; }
 
-/* A row: the photos share one height and fill the width together (each grows
-   by its aspect ratio), and the row never gets taller than --row-max. */
-.trip-row {
-	margin: var(--row-gap) 0 0;
-	max-width: calc(var(--sum) * var(--row-max) + (var(--count) - 1) * var(--row-gap));
-}
+/* A row: the photos share one height and together fill the width (each grows
+   by its aspect ratio), so every row has the same edges. */
+.trip-row { margin: var(--row-gap) 0 0; }
 .trip-row-photos { display: flex; align-items: flex-start; gap: var(--row-gap); }
 .trip-row img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; display: block; background: var(--wash); }
 .trip-row figcaption { margin: 0.65rem 0 1.75rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
