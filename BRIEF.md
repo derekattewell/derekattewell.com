@@ -200,3 +200,4 @@ Media never goes in git.
 | 2026-12-12 | /about/ is the professional page, drafted from the positioning document. It never mentions pay, promotion or job searching. "9 to 5" in the nav points to /about/#work. The headshot is `about/headshot.webp` in R2 |
 | 2026-12-12 | No monospace type anywhere: Geist alone, with tabular figures for dates, settings and counts (Geist Mono dropped) |
 | 2026-12-12 | /about/ opens on Derek broadly (creative and analytical, the things he makes, systems, information and AI) and only then turns to professional work at /about/#work, where "9 to 5" lands |
+| 2026-12-12 | Landscapes holds the whole `Photos/Portfolio/Landscape` export (116 photos) and a new Adventure series holds `Photos/Portfolio/Adventure` (75), both in file-number order. About a dozen photos appear in both series, as on the old site. The `Wallpapers` exports are crops of the same photos and are not published |

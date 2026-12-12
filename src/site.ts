@@ -11,7 +11,7 @@ export interface NavItem {
 export const NAV: NavItem[] = [
 	{
 		label: 'Photography',
-		children: [{ label: 'Landscapes', href: '/landscapes/' }, { label: 'Portraits' }, { label: 'Adventure' }],
+		children: [{ label: 'Landscapes', href: '/landscapes/' }, { label: 'Portraits' }, { label: 'Adventure', href: '/adventure/' }],
 	},
 	{ label: 'Illustration' },
 	{ label: 'Video' },
