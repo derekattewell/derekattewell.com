@@ -40,7 +40,8 @@ const fmtDate = (d?: Date) =>
 const details = (p: Photo) => ({
 	text: p.title ?? p.caption ?? '',
 	date: fmtDate(p.taken),
-	settings: (p.settings ?? '').split(' · ').join(', '),
+	// Each setting stays on one line ("ISO 100", never "ISO" then "100").
+	settings: (p.settings ?? '').split(' · ').filter(Boolean).map((v) => v.replaceAll(' ', '\u00a0')).join(', '),
 });
 const first = photos[0] ? details(photos[0]) : { text: '', date: '', settings: '' };
 

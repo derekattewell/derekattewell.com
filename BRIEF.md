@@ -198,3 +198,5 @@ Media never goes in git.
 | 2026-12-12 | Gallery photos hang from the top-right corner: the white border is even at the top and right, spare width joins the sidebar's white, spare height falls below the photo |
 | 2026-12-12 | The home slideshow changes every 8 seconds with a 1.4 second crossfade |
 | 2026-12-12 | /about/ is the professional page, drafted from the positioning document. It never mentions pay, promotion or job searching. "9 to 5" in the nav points to /about/#work. The headshot is `about/headshot.webp` in R2 |
+| 2026-12-12 | No monospace type anywhere: Geist alone, with tabular figures for dates, settings and counts (Geist Mono dropped) |
+| 2026-12-12 | /about/ opens on Derek broadly (creative and analytical, the things he makes, systems, information and AI) and only then turns to professional work at /about/#work, where "9 to 5" lands |

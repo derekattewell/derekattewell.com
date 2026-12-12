@@ -84,11 +84,14 @@ white and spare height falls below. The sidebar shows the series name and
 each photo's date and settings. The home page autoplays every 8 seconds (not
 under reduced motion, with a pause button).
 
-Typography follows canvas direction C: Geist for text, Geist Mono for small
-details (dates, settings, counters), ink `#0f1b2a` and slate `#4f5b69`. The
-tokens are at the top of `src/styles/site.css`.
+Typography follows canvas direction C: Geist only (no monospace anywhere;
+Derek asked for none), ink `#0f1b2a` and slate `#4f5b69`. The tokens are at
+the top of `src/styles/site.css`.
 
-`/about/` is the professional page, drafted from Derek's positioning document.
+`/about/` is about Derek broadly before it is professional. Above the fold:
+creative and analytical together, the things he makes, and his interest in
+systems, information and AI. The professional part starts at `#work`, which
+"9 to 5" in the nav links to; it is drafted from his positioning document.
 Keep it to positioning, the work and background: nothing about pay,
 promotion or job searching, which that document also contains.
 
@@ -110,7 +113,7 @@ scripts/photos.mjs          strip metadata, upload to R2, write the photo list
 src/pages/[slug].astro      public and unlisted entries, at /<slug>/
 src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only
-src/pages/about.astro       the professional page (headshot in R2 at about/headshot.webp)
+src/pages/about.astro       about Derek, then his professional work at #work (headshot in R2 at about/headshot.webp)
 src/site.ts                 the sidebar nav, social links and the series the home page opens on
 src/layouts/Base.astro      the shell: white sidebar (top bar and drawer on phones) and content
 src/components/GalleryPage.astro  full-screen photo gallery for the home page and series pages
