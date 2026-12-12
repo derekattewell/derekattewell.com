@@ -78,7 +78,8 @@ does not cover workers.dev (`isPreview` in `src/lib/entries.ts`).
 The layout restores the old Squarespace site (BRIEF section 12): a white
 sidebar with the name and a small nav, and the photos to its right, each shown
 whole in a small white border (never cropped), with a crossfade, arrow keys,
-swipe, and an index of thumbnails. The photo hangs from the top-right corner,
+swipe, and an index of thumbnails in justified rows (each photo keeps its
+shape, every row fills the width, nothing is cropped). The photo hangs from the top-right corner,
 so the border is even at the top and right; spare width joins the sidebar's
 white and spare height falls below. The sidebar shows the series name and
 each photo's date and settings. The home page autoplays every 8 seconds (not

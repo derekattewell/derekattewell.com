@@ -48,9 +48,9 @@ const first = photos[0] ? details(photos[0]) : { text: '', date: '', settings: '
 // Every photo is shown whole inside a small white border, never cropped.
 // The sidebar takes about 15vw on wide screens; the browser picks a source
 // from these, so the slot is described per photo from its proportions.
+const ratio = (p: Photo) => (p.width && p.height ? p.width / p.height : 1.5);
 function sizes(p: Photo): string {
-	const ratio = p.width && p.height ? p.width / p.height : 1.5;
-	const r = ratio.toFixed(3);
+	const r = ratio(p).toFixed(3);
 	const wide = `min(85vw, calc(100vh * ${r}))`;
 	return `(max-width: 48em) min(100vw, calc(80vh * ${r})), ${wide}`;
 }
@@ -120,12 +120,12 @@ function sizes(p: Photo): string {
 		<div class="index" id="gallery-index" data-index hidden>
 			<ul>
 				{photos.map((p, i) => (
-					<li>
+					<li style={`--r: ${ratio(p).toFixed(4)}`}>
 						<button type="button" data-goto={i} aria-label={`Photo ${i + 1}`}>
 							<img
 								src={imageUrl(p.src, 480)}
-								srcset={`${imageUrl(p.src, 480)} 480w, ${imageUrl(p.src, 800)} 800w`}
-								sizes="(max-width: 48em) 50vw, 20vw"
+								srcset={`${imageUrl(p.src, 480)} 480w, ${imageUrl(p.src, 800)} 800w, ${imageUrl(p.src, 1200)} 1200w`}
+								sizes={`min(100vw, ${(ratio(p) * 22).toFixed(1)}rem)`}
 								alt=""
 								width={p.width}
 								height={p.height}

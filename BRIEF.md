@@ -201,3 +201,4 @@ Media never goes in git.
 | 2026-12-12 | No monospace type anywhere: Geist alone, with tabular figures for dates, settings and counts (Geist Mono dropped) |
 | 2026-12-12 | /about/ opens on Derek broadly (creative and analytical, the things he makes, systems, information and AI) and only then turns to professional work at /about/#work, where "9 to 5" lands |
 | 2026-12-12 | Landscapes holds the whole `Photos/Portfolio/Landscape` export (116 photos) and a new Adventure series holds `Photos/Portfolio/Adventure` (75), both in file-number order. About a dozen photos appear in both series, as on the old site. The `Wallpapers` exports are crops of the same photos and are not published |
+| 2026-12-12 | The photo index uses justified rows: every thumbnail keeps its own shape, photos in a row share one height and each row fills the width. Replaces the uniform 3:2 grid, which left white space around portrait photos |

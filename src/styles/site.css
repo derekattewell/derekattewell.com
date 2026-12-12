@@ -322,18 +322,26 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	padding: var(--pad);
 	background: var(--paper);
 }
+/* Justified rows: every photo keeps its own shape and the rows fill the
+   width. Each thumbnail starts at the row height times its aspect ratio and
+   grows by the same proportion, so a row's photos stay one height. The
+   filler after the last photo soaks up the spare width on the final row, so
+   that row stays at the normal height instead of stretching. */
 .index ul {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 40vw), 1fr));
-	gap: clamp(0.75rem, 1.5vw, 1.5rem);
+	--row: clamp(6rem, 15vw, 15rem);
+	--gap: clamp(0.5rem, 1vw, 1rem);
+	display: flex; flex-wrap: wrap; gap: var(--gap);
+	list-style: none; margin: 0; padding: 0;
 }
+.index ul::after { content: ''; flex: 1000 1 0; }
+.index li { flex: var(--r) 1 calc(var(--r) * var(--row)); min-width: 0; }
 .index button {
-	display: block; width: 100%; aspect-ratio: 3 / 2;
-	padding: 0; border: 0; background: none; cursor: pointer;
+	display: block; width: 100%; aspect-ratio: var(--r);
+	padding: 0; border: 0; background: var(--wash); cursor: pointer;
 }
 .index img {
 	display: block; width: 100%; height: 100%;
-	object-fit: contain;
+	object-fit: cover; /* the box already has the photo's shape: nothing is cut */
 	transition: opacity 200ms var(--ease);
 }
 .index button:hover img { opacity: 0.85; }
