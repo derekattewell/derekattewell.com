@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { type Entry, KIND_LABEL, formatDate } from '../lib/entries';
+import GalleryPage from './GalleryPage.astro';
 import Photos from './Photos.astro';
 
 interface Props {
@@ -10,32 +11,44 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const noindex = data.visibility !== 'public';
 ---
 
-<Base title={data.title} description={data.summary} noindex={data.visibility !== 'public'}>
-	<article>
-		<p class="meta">
-			{KIND_LABEL[data.kind]} · {formatDate(data.date)}
-			{data.kind === 'journal' && data.place && ` · ${data.place}`}
-			{data.kind === 'project' && data.organization && ` · ${data.organization}`}
-			{data.visibility !== 'public' && ` · ${data.visibility}`}
-			{data.draft && ' · draft'}
-		</p>
-		<h1>{data.title}</h1>
-		<p>{data.summary}</p>
-
-		{data.kind === 'link' && (
-			<p><a href={data.url} rel="noopener">Visit {new URL(data.url).hostname}</a></p>
-		)}
-
-		{data.kind === 'film' && (
-			<p class="notice">
-				{data.video ? `Video ${data.video} plays here once Cloudflare Stream is set up.` : 'No video attached yet.'}
+{data.kind === 'series' && data.photos.length > 0 ? (
+	<GalleryPage
+		title={data.title}
+		description={data.summary}
+		noindex={noindex}
+		series={{ title: data.title }}
+		photos={data.photos}
+		fit="contain"
+	/>
+) : (
+	<Base title={data.title} description={data.summary} noindex={noindex}>
+		<article class="prose">
+			<p class="meta">
+				{KIND_LABEL[data.kind]} · {formatDate(data.date)}
+				{data.kind === 'journal' && data.place && ` · ${data.place}`}
+				{data.kind === 'project' && data.organization && ` · ${data.organization}`}
+				{data.visibility !== 'public' && ` · ${data.visibility}`}
+				{data.draft && ' · draft'}
 			</p>
-		)}
+			<h1>{data.title}</h1>
+			<p>{data.summary}</p>
 
-		<Content />
+			{data.kind === 'link' && (
+				<p><a href={data.url} rel="noopener">Visit {new URL(data.url).hostname}</a></p>
+			)}
 
-		{(data.kind === 'series' || data.kind === 'journal') && <Photos photos={data.photos} />}
-	</article>
-</Base>
+			{data.kind === 'film' && (
+				<p class="notice">
+					{data.video ? `Video ${data.video} plays here once Cloudflare Stream is set up.` : 'No video attached yet.'}
+				</p>
+			)}
+
+			<Content />
+
+			{(data.kind === 'series' || data.kind === 'journal') && <Photos photos={data.photos} />}
+		</article>
+	</Base>
+)}

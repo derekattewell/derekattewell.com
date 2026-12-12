@@ -9,6 +9,7 @@ const kinds = (Object.keys(KIND_LABEL) as Kind[]).filter((k) => featured.some((e
 ---
 
 <Base title="Work">
+	<div class="prose">
 	<h1>Work</h1>
 	{featured.length === 0 && <p class="meta">Nothing featured yet.</p>}
 	{
@@ -19,4 +20,5 @@ const kinds = (Object.keys(KIND_LABEL) as Kind[]).filter((k) => featured.some((e
 			</section>
 		))
 	}
+	</div>
 </Base>

@@ -189,3 +189,6 @@ Media never goes in git.
 | 2026-12-12 | Photo files are published with all metadata stripped except the colour profile; useful details live in the entry instead |
 | 2026-12-12 | Branch previews show drafts and never include family entries |
 | 2026-12-11 | Visibility is enforced at build and checked against the built HTML by `npm run verify` |
+| 2026-12-12 | First design is a restoration of the old Squarespace site: a narrow white sidebar with a small nav, photographs filling the rest of the screen, Julius Sans One and Cabin. The home page opens full screen on a series (landscape-orientation photos, cropped to fill); series pages show each photo whole. The old nav structure stays for now, with items that have no page yet shown dimmed |
+| 2026-12-12 | Fonts are self-hosted from `public/fonts/` (SIL Open Font License), not fetched from Google at build or view time |
+| 2026-12-12 | Section names `photography`, `illustration`, `video`, `projects` and `contact` are reserved for later section pages |

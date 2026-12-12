@@ -1,19 +1,30 @@
 ---
-import EntryList from '../components/EntryList.astro';
+import GalleryPage from '../components/GalleryPage.astro';
 import Base from '../layouts/Base.astro';
-import { featuredEntries, listedEntries } from '../lib/entries';
+import { entryUrl, listedEntries } from '../lib/entries';
+import { HOME_SERIES } from '../site';
 
-const featured = (await featuredEntries()).slice(0, 6);
-const recent = (await listedEntries()).slice(0, 5);
+// The home page opens on a series, full screen. Only public entries can be
+// used, and only landscape-orientation photos, since they fill the screen.
+const series = (await listedEntries()).find((e) => e.id === HOME_SERIES && e.data.kind === 'series');
+const photos =
+	series?.data.kind === 'series'
+		? series.data.photos.filter((p) => p.width && p.height && p.width > p.height)
+		: [];
 ---
 
-<Base>
-	<h1>Derek Attewell</h1>
-	<p class="notice">Placeholder. The opening statement is written during the design phase.</p>
-
-	<h2>Selected work</h2>
-	<EntryList entries={featured} />
-
-	<h2>Recent</h2>
-	<EntryList entries={recent} />
-</Base>
+{series && photos.length > 0 ? (
+	<GalleryPage
+		series={{ title: series.data.title, href: entryUrl(series) }}
+		photos={photos}
+		fit="cover"
+		autoplay
+	/>
+) : (
+	<Base>
+		<div class="prose">
+			<h1 class="visually-hidden">Derek Attewell</h1>
+			<p class="meta">Photographs are on their way.</p>
+		</div>
+	</Base>
+)}

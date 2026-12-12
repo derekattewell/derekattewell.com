@@ -1,0 +1,5 @@
+Source: https://github.com/vercel-labs/agent-skills (skills/web-design-guidelines)
+The upstream repository declares no license file as of 2026-08-31. The skill
+is a 39-line pointer that fetches Vercel's public Web Interface Guidelines at
+use time; nothing of substance is redistributed here. Re-check upstream before
+any use beyond this project's own tooling.

@@ -17,7 +17,8 @@ export const KIND_LABEL: Record<Kind, string> = {
 // Top-level paths the site owns. An entry slug may not take one, because
 // public entries live at /<slug>/.
 const RESERVED = new Set([
-	'work', 'journal', 'about', 'family', 'elsewhere',
+	'work', 'journal', 'about', 'family', 'elsewhere', 'contact',
+	'photography', 'illustration', 'video', 'projects',
 	'404', 'sitemap.xml', 'robots.txt', 'rss.xml', 'media', 'api',
 ]);
 

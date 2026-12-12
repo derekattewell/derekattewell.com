@@ -73,6 +73,18 @@ A push to any branch but `main` builds a preview on workers.dev. Previews
 show drafts and leave out every family entry, because the /family/ sign-in
 does not cover workers.dev (`isPreview` in `src/lib/entries.ts`).
 
+## Design
+
+The first design restores the old Squarespace site (BRIEF section 12): a
+white sidebar with the name in Julius Sans One and a small Cabin nav, and the
+photos full screen to its right with a crossfade, arrow keys, swipe, and an
+index of thumbnails. The home page autoplays (not under reduced motion, with
+a pause button). Nav items without a page are listed in `src/site.ts` with no
+`href` and show dimmed; give one an `href` once its page exists.
+
+The design skills in `.claude/skills/` (design-taste, frontend-design,
+web-design-guidelines) apply to any design work here.
+
 ## Layout
 
 ```
@@ -85,7 +97,10 @@ scripts/photos.mjs          strip metadata, upload to R2, write the photo list
 src/pages/[slug].astro      public and unlisted entries, at /<slug>/
 src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only
-src/styles/placeholder.css  PLACEHOLDER: replaced wholesale by the design system
+src/site.ts                 the sidebar nav, social links and the series the home page opens on
+src/layouts/Base.astro      the shell: white sidebar (top bar and drawer on phones) and content
+src/components/GalleryPage.astro  full-screen photo gallery for the home page and series pages
+src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
 wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains
 worker/index.js             www -> bare domain redirect; everything else from dist/

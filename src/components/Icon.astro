@@ -1,0 +1,17 @@
+---
+// Inlines a Tabler outline icon at build time. Decorative: the control that
+// holds it carries the accessible name.
+import { readFileSync } from 'node:fs';
+
+interface Props {
+	name: string;
+	size?: number;
+}
+const { name, size = 18 } = Astro.props;
+const svg = readFileSync(`node_modules/@tabler/icons/icons/outline/${name}.svg`, 'utf8')
+	.replace(/\s(class|width|height)="[^"]*"/g, '')
+	.replace('stroke-width="2"', 'stroke-width="1.5"')
+	.replace('<svg', `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`);
+---
+
+<Fragment set:html={svg} />

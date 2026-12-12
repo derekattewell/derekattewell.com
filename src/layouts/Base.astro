@@ -1,43 +1,132 @@
 ---
-import '../styles/placeholder.css';
+import Icon from '../components/Icon.astro';
+import { NAV, SECONDARY, SOCIAL, type NavItem } from '../site';
+import '../styles/site.css';
 
 interface Props {
 	title?: string;
 	description?: string;
 	/** Keep the page out of search engines (unlisted and family pages). */
 	noindex?: boolean;
+	/** Full-screen photo pages: the content area is the gallery, nothing scrolls. */
+	gallery?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, gallery = false } = Astro.props;
 const fullTitle = title ? `${title} | Derek Attewell` : 'Derek Attewell';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+
+const isCurrent = (item: NavItem) => !!item.href && item.href === path;
+const holdsCurrent = (item: NavItem) => !!item.children?.some(isCurrent);
+const external = (href: string) => /^https?:/.test(href);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>{fullTitle}</title>
 		{description && <meta name="description" content={description} />}
 		{noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+		<meta name="theme-color" content="#ffffff" />
+		<script is:inline>document.documentElement.classList.add('js');</script>
+		<link rel="preload" href="/fonts/cabin-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/julius-sans-one-latin.woff2" as="font" type="font/woff2" crossorigin />
 	</head>
-	<body>
-		<header class="site">
-			<div class="wrap">
-				<nav aria-label="Site">
-					<a class="name" href="/">Derek Attewell</a>
-					<a href="/work/">Work</a>
-					<a href="/journal/">Journal</a>
-					<a href="/about/">About</a>
-				</nav>
+	<body class:list={{ 'is-gallery': gallery }}>
+		<a class="skip" href="#content">Skip to content</a>
+		<aside class="sidebar">
+			<div class="bar">
+				<a class="wordmark" href="/">Derek Attewell</a>
+				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+					<span class="open"><Icon name="menu-2" size={20} /></span>
+					<span class="close"><Icon name="x" size={20} /></span>
+					<span class="visually-hidden">Menu</span>
+				</button>
 			</div>
-		</header>
-		<main class="wrap">
+
+			<div class="menu" id="site-menu">
+				<nav class="primary" aria-label="Site">
+					<ul>
+						{NAV.map((item) => (
+							<li>
+								{item.children ? (
+									<details open={holdsCurrent(item)}>
+										<summary>{item.label}</summary>
+										<ul>
+											{item.children.map((child) => (
+												<li>
+													{child.href ? (
+														<a href={child.href} aria-current={isCurrent(child) ? 'page' : undefined}>{child.label}</a>
+													) : (
+														<span class="soon" title="Coming soon">{child.label}</span>
+													)}
+												</li>
+											))}
+										</ul>
+									</details>
+								) : item.href ? (
+									<a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>{item.label}</a>
+								) : (
+									<span class="soon" title="Coming soon">{item.label}</span>
+								)}
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<nav class="secondary" aria-label="More">
+					<ul>
+						{SECONDARY.map((item) => (
+							<li>
+								{item.href ? (
+									<a
+										href={item.href}
+										aria-current={isCurrent(item) ? 'page' : undefined}
+										rel={external(item.href) ? 'noopener' : undefined}
+									>{item.label}</a>
+								) : (
+									<span class="soon" title="Coming soon">{item.label}</span>
+								)}
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<ul class="social" aria-label="Elsewhere">
+					{SOCIAL.map((s) => (
+						<li>
+							<a href={s.href} rel="noopener" aria-label={s.label} title={s.label}>
+								<Icon name={s.icon} size={16} />
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<slot name="aside" />
+		</aside>
+
+		<main id="content" class="content">
 			<slot />
 		</main>
-		<footer class="site">
-			<div class="wrap">Derek Attewell</div>
-		</footer>
+
+		<script>
+			const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+			toggle?.addEventListener('click', () => {
+				const open = toggle.getAttribute('aria-expanded') !== 'true';
+				toggle.setAttribute('aria-expanded', String(open));
+				document.body.classList.toggle('menu-open', open);
+			});
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+					toggle?.setAttribute('aria-expanded', 'false');
+					document.body.classList.remove('menu-open');
+					toggle?.focus();
+				}
+			});
+		</script>
 	</body>
 </html>

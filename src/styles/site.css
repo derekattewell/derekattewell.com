@@ -1,0 +1,302 @@
+/*
+ * derekattewell.com
+ * A restoration of the old Squarespace site: a narrow white sidebar with a
+ * small nav, and photographs filling the rest of the screen. Julius Sans One
+ * for the name, Cabin for everything else. Light only, for now.
+ */
+
+/* Self-hosted, Latin only. See /fonts/LICENSE.txt. Cabin is variable (400 to 700). */
+@font-face {
+	font-family: 'Julius Sans One';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/julius-sans-one-latin.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Cabin';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('/fonts/cabin-latin.woff2') format('woff2');
+}
+
+:root {
+	--sidebar: clamp(13rem, 15vw, 16.5rem);
+	--bar: 3.5rem; /* top and bottom bars on small screens */
+	--pad: clamp(1.5rem, 2.4vw, 2.5rem);
+
+	--paper: #ffffff;
+	--ink: #262626;
+	--muted: #707070; /* 4.9:1 on white */
+	--soon: #a8a8a8; /* inactive items only */
+	--rule: #ececec;
+	--wash: #f6f6f6;
+
+	--display: 'Julius Sans One', sans-serif;
+	--text: 'Cabin', sans-serif;
+	--ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+	color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	font: 400 0.9375rem/1.6 var(--text);
+	color: var(--ink);
+	background: var(--paper);
+	-webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	overflow: hidden; clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.skip {
+	position: fixed; z-index: 100; top: 0.75rem; left: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	background: var(--paper); border: 1px solid var(--ink);
+	transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+	position: fixed; inset: 0 auto 0 0; z-index: 10;
+	width: var(--sidebar);
+	display: flex; flex-direction: column;
+	padding: var(--pad) var(--pad) calc(var(--pad) * 0.8);
+	background: var(--paper);
+	overflow-y: auto;
+}
+
+.wordmark {
+	display: block;
+	font-family: var(--display);
+	font-size: 1.0625rem;
+	line-height: 1.3;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.menu-toggle { display: none; }
+
+.menu { display: flex; flex-direction: column; flex: 1; margin-top: 2.75rem; }
+
+.menu nav { font-size: 0.8125rem; letter-spacing: 0.02em; }
+.menu nav li { line-height: 1.5; }
+.menu nav > ul > li + li { margin-top: 0.3rem; }
+
+.menu nav a,
+.menu summary {
+	display: inline-block;
+	padding: 0.1rem 0;
+	color: var(--muted);
+	transition: color 160ms var(--ease);
+}
+.menu nav a:hover,
+.menu summary:hover,
+.menu nav a[aria-current='page'],
+.menu details[open] > summary { color: var(--ink); }
+.menu nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+.menu summary { cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu details ul { padding: 0.2rem 0 0.35rem 0.85rem; }
+.menu details li + li { margin-top: 0.1rem; }
+
+.soon { display: inline-block; padding: 0.1rem 0; color: var(--soon); cursor: default; }
+
+.menu .secondary { margin-top: 1.75rem; }
+
+.social {
+	display: flex; flex-wrap: wrap; gap: 0.15rem 0.35rem;
+	margin: 1.75rem 0 0 -0.35rem;
+}
+.social a {
+	display: grid; place-items: center;
+	width: 1.9rem; height: 1.9rem;
+	color: var(--muted);
+	transition: color 160ms var(--ease);
+}
+.social a:hover { color: var(--ink); }
+
+/* ---------- Content (pages that are not galleries) ---------- */
+
+.content {
+	margin-left: var(--sidebar);
+	min-height: 100dvh;
+	padding: calc(var(--pad) * 1.6) var(--pad) 5rem calc(var(--pad) * 0.6);
+}
+.prose { max-width: 36rem; }
+.prose h1 {
+	margin: 0 0 1.5rem;
+	font: 400 1.5rem/1.3 var(--display);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.prose h2 { margin: 2.5rem 0 0.75rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.prose p + p, .prose ul, .prose figure { margin-top: 1rem; }
+.prose a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: #c4c4c4; }
+.prose a:hover { text-decoration-color: currentColor; }
+.meta { color: var(--muted); font-size: 0.8125rem; }
+.notice { margin-top: 1rem; padding: 0.75rem 1rem; background: var(--wash); color: var(--muted); font-size: 0.8125rem; }
+
+ul.entries li { padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+ul.entries .title { font-weight: 500; }
+
+.photos { display: grid; gap: 3rem; margin-top: 2.5rem; max-width: 60rem; }
+.photos img { display: block; width: 100%; height: auto; max-height: 90vh; object-fit: contain; }
+figure { margin: 0; }
+figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6rem; color: var(--muted); font-size: 0.8125rem; }
+
+/* ---------- Gallery ---------- */
+
+.gallery-aside { margin-top: 2rem; font-size: 0.75rem; color: var(--muted); }
+.gallery-series { color: var(--ink); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; }
+.gallery-series a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.gallery-caption { margin-top: 0.2rem; }
+.gallery-caption:empty { display: none; }
+.gallery-controls { display: flex; align-items: center; gap: 0.1rem; margin: 0.5rem 0 0 -0.45rem; }
+.gallery-controls button {
+	display: grid; place-items: center;
+	width: 2rem; height: 2rem; padding: 0;
+	border: 0; background: none; cursor: pointer;
+	color: var(--muted);
+	transition: color 160ms var(--ease);
+}
+.gallery-controls button:hover { color: var(--ink); }
+.gallery-controls [data-index-toggle] { margin-left: auto; }
+.gallery-controls [data-index-toggle][aria-expanded='true'] { color: var(--ink); }
+.gallery-count { min-width: 3.25rem; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+[data-play] .when-paused, [data-play].is-paused .when-playing { display: none; }
+[data-play].is-paused .when-paused { display: contents; }
+html:not(.js) .gallery-controls,
+html:not(.js) .gallery-caption { display: none; }
+
+.is-gallery .content { padding: 0; }
+
+/* Without JavaScript: the photos stacked, full width of the content area. */
+.slide { margin: 0; }
+.slide img { display: block; width: 100%; height: auto; }
+html:not(.js) .slide + .slide { margin-top: 0.5rem; }
+.index[hidden] { display: none; }
+
+/* With JavaScript: one photo at a time, filling the screen. */
+.js .is-gallery { overflow: hidden; }
+.js .gallery { position: relative; height: 100dvh; }
+.js .stage { position: absolute; inset: 0; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.js .slide {
+	position: absolute; inset: 0;
+	display: none;
+	opacity: 0;
+	transition: opacity 900ms var(--ease);
+}
+.js .slide.is-near,
+.js .slide.is-current,
+.js .slide.is-leaving { display: block; }
+.js .slide.is-current { opacity: 1; z-index: 1; }
+.js .slide img { width: 100%; height: 100%; }
+.js .fit-cover .slide img { object-fit: cover; }
+.js .fit-contain .slide { padding: var(--pad); }
+.js .fit-contain .slide img { object-fit: contain; }
+
+.index {
+	position: absolute; inset: 0; z-index: 5;
+	overflow-y: auto;
+	padding: var(--pad);
+	background: var(--paper);
+}
+.index ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 40vw), 1fr));
+	gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+.index button {
+	display: block; width: 100%; aspect-ratio: 3 / 2;
+	padding: 0; border: 0; background: none; cursor: pointer;
+}
+.index img {
+	display: block; width: 100%; height: 100%;
+	object-fit: contain;
+	transition: opacity 200ms var(--ease);
+}
+.index button:hover img { opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition-duration: 0s !important; }
+}
+
+/* ---------- Small screens: a top bar, a drawer, and a bottom bar ---------- */
+
+@media (max-width: 48em) {
+	.sidebar {
+		inset: 0 0 auto 0;
+		width: auto; height: var(--bar);
+		padding: 0 0.5rem 0 1.25rem;
+		overflow: visible;
+	}
+	.bar { display: flex; align-items: center; justify-content: space-between; height: var(--bar); }
+	.wordmark { font-size: 0.9375rem; }
+
+	.menu-toggle {
+		display: grid; place-items: center;
+		width: 2.75rem; height: 2.75rem; padding: 0;
+		border: 0; background: none; cursor: pointer;
+	}
+	.menu-toggle .close, .menu-open .menu-toggle .open { display: none; }
+	.menu-open .menu-toggle .close { display: contents; }
+
+	.menu {
+		position: fixed; inset: var(--bar) 0 0 0; z-index: 20;
+		margin: 0;
+		padding: 1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+		overflow-y: auto;
+		background: var(--paper);
+		visibility: hidden; opacity: 0;
+		transition: opacity 200ms var(--ease), visibility 0s linear 200ms;
+	}
+	.menu-open .menu { visibility: visible; opacity: 1; transition: opacity 200ms var(--ease); }
+	.menu-open { overflow: hidden; }
+	.menu nav { font-size: 1rem; }
+	.menu nav > ul > li + li { margin-top: 0.5rem; }
+	.menu nav a, .menu summary, .soon { padding: 0.3rem 0; }
+
+	.content { margin: 0; padding: calc(var(--bar) + 1.5rem) 1.25rem 4rem; }
+	.is-gallery .content { padding: var(--bar) 0 0; }
+
+	.gallery-aside {
+		position: fixed; inset: auto 0 0 0; z-index: 10;
+		display: flex; align-items: center; gap: 0.75rem;
+		height: calc(var(--bar) + env(safe-area-inset-bottom));
+		margin: 0;
+		padding: 0 0.5rem env(safe-area-inset-bottom) 1.25rem;
+		background: var(--paper);
+	}
+	html:not(.js) .gallery-aside { position: static; }
+	.gallery-caption { display: none; }
+	.gallery-controls { flex: 1; margin: 0; justify-content: flex-end; }
+	.gallery-controls [data-index-toggle] { margin-left: 0.5rem; }
+	.gallery-controls button { width: 2.75rem; height: 2.75rem; }
+
+	.js .gallery { height: calc(100dvh - 2 * var(--bar) - env(safe-area-inset-bottom)); }
+	.js .fit-cover .slide img { object-fit: contain; }
+	.js .slide { padding: 0 0.75rem; }
+	.js .fit-contain .slide { padding: 0 0.75rem; }
+}
