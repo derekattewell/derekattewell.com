@@ -75,13 +75,25 @@ does not cover workers.dev (`isPreview` in `src/lib/entries.ts`).
 
 ## Design
 
-The first design restores the old Squarespace site (BRIEF section 12): a
-white sidebar with the name in Julius Sans One and a small Cabin nav, and the
-photos to its right, each shown whole in a small white border (never cropped),
-with a crossfade, arrow keys, swipe, and an
-index of thumbnails. The home page autoplays (not under reduced motion, with
-a pause button). Nav items without a page are listed in `src/site.ts` with no
-`href` and show dimmed; give one an `href` once its page exists.
+The layout restores the old Squarespace site (BRIEF section 12): a white
+sidebar with the name and a small nav, and the photos to its right, each shown
+whole in a small white border (never cropped), with a crossfade, arrow keys,
+swipe, and an index of thumbnails. The photo hangs from the top-right corner,
+so the border is even at the top and right; spare width joins the sidebar's
+white and spare height falls below. The sidebar shows the series name and
+each photo's date and settings. The home page autoplays every 8 seconds (not
+under reduced motion, with a pause button).
+
+Typography follows canvas direction C: Geist for text, Geist Mono for small
+details (dates, settings, counters), ink `#0f1b2a` and slate `#4f5b69`. The
+tokens are at the top of `src/styles/site.css`.
+
+`/about/` is the professional page, drafted from Derek's positioning document.
+Keep it to positioning, the work and background: nothing about pay,
+promotion or job searching, which that document also contains.
+
+Nav items without a page are listed in `src/site.ts` with no `href` and show
+dimmed; give one an `href` once its page exists.
 
 The design skills in `.claude/skills/` (design-taste, frontend-design,
 web-design-guidelines) apply to any design work here.
@@ -98,6 +110,7 @@ scripts/photos.mjs          strip metadata, upload to R2, write the photo list
 src/pages/[slug].astro      public and unlisted entries, at /<slug>/
 src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only
+src/pages/about.astro       the professional page (headshot in R2 at about/headshot.webp)
 src/site.ts                 the sidebar nav, social links and the series the home page opens on
 src/layouts/Base.astro      the shell: white sidebar (top bar and drawer on phones) and content
 src/components/GalleryPage.astro  full-screen photo gallery for the home page and series pages

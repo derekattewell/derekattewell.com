@@ -1,10 +1,109 @@
 ---
+// About: the person and the professional story (BRIEF section 6).
+// DRAFT: written from Derek's career positioning document. Only the
+// positioning, narrative and background are used; nothing about pay,
+// promotion or job searching belongs here.
 import Base from '../layouts/Base.astro';
+import { imageSrcset, imageUrl } from '../lib/media';
+
+const headshot = 'about/headshot.webp';
+
+const throughLine = [
+	{ verb: 'Discover', text: 'Find the valuable, underused assets: proprietary data, research, platform capabilities, customer behaviour, market signals.' },
+	{ verb: 'Productize', text: 'Turn them into things the market can value: new products, information products, packaged use cases.' },
+	{ verb: 'Position', text: 'Translate each into a proposition: who it is for, the use case, the competitive frame, why a buyer should care.' },
+	{ verb: 'Activate', text: 'Create demand through research distribution, events, thought leadership, account-based outreach and lifecycle programs.' },
+	{ verb: 'Convert', text: 'Build the system that turns attention into pipeline: segmentation, scoring, handoff to Sales, account intelligence.' },
+	{ verb: 'Learn', text: 'Feed what happens back in, so product, marketing and sales each make the others smarter.' },
+];
+
+const areas = [
+	{ name: 'Product and commercialization', text: 'Working upstream with product, platform and data to find new sources of value, then packaging and launching them.' },
+	{ name: 'Demand and pipeline', text: 'Owning demand creation through to pipeline: targeting, lifecycle, nurture, prioritization and conversion.' },
+	{ name: 'Go-to-market architecture', text: 'Designing how Marketing, BDR, Sales, CRM, automation and analytics work together as one operating model.' },
+	{ name: 'AI in the operating model', text: 'Redesigning how teams work around AI, data and automation, with human judgment kept where it matters.' },
+];
 ---
 
-<Base title="About">
-	<div class="prose">
-	<h1>About</h1>
-	<p class="notice">Placeholder. Written from Derek's existing professional writing.</p>
-	</div>
+<Base
+	title="About"
+	description="Derek Attewell leads Product and Marketing: turning products, data and insight into demand, and building the systems that convert that demand into growth."
+>
+	<article class="about">
+		<header class="about-intro">
+			<div class="about-intro-text">
+				<p class="meta">Associate Vice President, Product &amp; Marketing<br />SoftwareReviews, Info-Tech Research Group</p>
+				<h1>I turn products, data and insight into demand, then design the systems that convert that demand into growth.</h1>
+			</div>
+			<img
+				class="about-portrait"
+				src={imageUrl(headshot, 480)}
+				srcset={imageSrcset(headshot, 1024)}
+				sizes="(max-width: 48em) 12rem, 15rem"
+				width="1024"
+				height="1024"
+				alt="A pen-and-ink sketch of Derek: short dark hair, round glasses, a moustache and a ribbed crewneck sweater."
+			/>
+		</header>
+
+		<section id="work" class="about-section" aria-labelledby="work-h">
+			<h2 id="work-h">The work</h2>
+			<div class="about-body">
+				<p>I lead Product and Marketing with one question in mind: how do we turn what is differentiated about a business into new sources of demand and growth?</p>
+				<p>That usually starts upstream of marketing. I work across product strategy, proprietary data, market insight and commercialization to find new ways to create value, particularly in complex B2B and enterprise markets. From there I build the go-to-market system that connects that value to the right accounts, generates demand, creates pipeline and gives Sales the intelligence to act on it.</p>
+				<p>I have spent more than ten years at Info-Tech Research Group, most recently leading Product and Marketing for SoftwareReviews.</p>
+			</div>
+		</section>
+
+		<section class="about-section" aria-labelledby="system-h">
+			<h2 id="system-h">One connected system</h2>
+			<div class="about-body">
+				<p>None of these is the differentiator on its own. The value is in connecting them, so the work runs as a closed loop rather than a one-way funnel.</p>
+			</div>
+			<ol class="through-line">
+				{throughLine.map((step) => (
+					<li>
+						<span class="through-line-verb">{step.verb}</span>
+						<span class="through-line-text">{step.text}</span>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<section class="about-section" aria-labelledby="ia-h">
+			<h2 id="ia-h">Information architecture</h2>
+			<div class="about-body">
+				<blockquote>
+					<p>Modern Product and Marketing leadership increasingly resembles information architecture: designing how product data, market signals, customer behaviour, AI and human judgment flow through an organization to create better products, stronger demand and more effective selling.</p>
+				</blockquote>
+				<p>The questions are practical ones. What information exists, and where does it live? Which signals mean something? What should AI interpret, what should it automate, and what should stay with people? What should a salesperson see, and what could become a new product?</p>
+				<p>AI belongs in that picture as a leverage layer, not the subject. The interesting part is not making existing tasks faster but finding new ways to understand markets, build products and coordinate the people who sell them.</p>
+			</div>
+		</section>
+
+		<section class="about-section" aria-labelledby="areas-h">
+			<h2 id="areas-h">Areas of work</h2>
+			<dl class="areas">
+				{areas.map((a) => (
+					<div>
+						<dt>{a.name}</dt>
+						<dd>{a.text}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<section class="about-section" aria-labelledby="bg-h">
+			<h2 id="bg-h">Background</h2>
+			<div class="about-body">
+				<p class="path">Scientific research <span aria-hidden="true">→</span> analyst <span aria-hidden="true">→</span> digital marketing <span aria-hidden="true">→</span> product and marketing leadership</p>
+				<p>My background is in scientific research, and that way of thinking has stayed with me: understand the underlying system, find the connections with the most leverage, test, learn and build something better.</p>
+				<p>It is the same habit behind the photographs on this site. Look closely, work out the structure, and finish the thing properly.</p>
+			</div>
+		</section>
+
+		<footer class="about-contact">
+			<a class="button" href="https://www.linkedin.com/in/derekattewell/" rel="noopener">Get in touch on LinkedIn</a>
+		</footer>
+	</article>
 </Base>

@@ -23,7 +23,7 @@ export const NAV: NavItem[] = [
 
 export const SECONDARY: NavItem[] = [
 	{ label: 'About', href: '/about/' },
-	{ label: '9 to 5', href: 'https://www.linkedin.com/in/derekattewell/' },
+	{ label: '9 to 5', href: '/about/#work' },
 	{ label: 'Contact' },
 ];
 

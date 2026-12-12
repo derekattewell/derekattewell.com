@@ -1,7 +1,7 @@
-Julius Sans One, copyright 2012 Natalia Raices (https://fonts.google.com/specimen/Julius+Sans+One)
-Cabin, copyright 2016 The Cabin Project Authors (https://github.com/impallari/Cabin)
+Geist and Geist Mono, copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
-Both are licensed under the SIL Open Font License, Version 1.1:
+Licensed under the SIL Open Font License, Version 1.1:
 https://openfontlicense.org/open-font-license-official-text/
 
-The files here are the Latin subsets as served by Google Fonts.
+The files here are the variable Latin subsets (weights 100 to 900) as served
+by Google Fonts.

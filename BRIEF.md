@@ -194,3 +194,7 @@ Media never goes in git.
 | 2026-12-12 | Section names `photography`, `illustration`, `video`, `projects` and `contact` are reserved for later section pages |
 | 2026-12-12 | Gallery photos are never cropped: the home slideshow and series pages both show each photo whole inside a small white border (replaces the cropped full-screen home page) |
 | 2026-12-12 | Landscapes published as the first public series and the home slideshow |
+| 2026-12-12 | Typography follows design direction C ("The thread"): Geist for text and Geist Mono for details, in an ink and slate palette. Replaces Julius Sans One and Cabin. The photo-first layout stays |
+| 2026-12-12 | Gallery photos hang from the top-right corner: the white border is even at the top and right, spare width joins the sidebar's white, spare height falls below the photo |
+| 2026-12-12 | The home slideshow changes every 8 seconds with a 1.4 second crossfade |
+| 2026-12-12 | /about/ is the professional page, drafted from the positioning document. It never mentions pay, promotion or job searching. "9 to 5" in the nav points to /about/#work. The headshot is `about/headshot.webp` in R2 |
