@@ -4,9 +4,6 @@ title: Sicily
 summary: A week in the west of the island in June, for a wedding. Palermo, San Vito lo Capo, the ferry to Levanzo and back, and Scopello.
 date: 2026-06-08
 place: Western Sicily
-# Draft: shown on previews only. Derek to check the words and the photos
-# of friends before it goes public.
-draft: true
 cover:
   src: sicily-2026/img_7530.jpg
   width: 10000
@@ -38,10 +35,14 @@ route:
       - IMG_7209
       - [IMG_7136, IMG_7137]
       - [IMG_7115, IMG_7117]
+      - [IMG_7097, IMG_7195, IMG_7206]
       - [IMG_7218, IMG_7213]
+      - [IMG_7231, IMG_7239]
+      - IMG_7246
       - [IMG_7144, IMG_7150]
       - text: On the ninth we drove back around the bay to Trapani for the evening ferry, Monte Cofano across the water.
-      - photos: [IMG_7254, IMG_7261, IMG_7278]
+      - [IMG_7254, IMG_7261]
+      - photos: [IMG_7271, IMG_7278]
         caption: Monte Cofano, from the coast road.
   - place: Trapani
     lat: 38.017
@@ -59,9 +60,12 @@ route:
     rows:
       - photos: [IMG_7308, IMG_7347]
         caption: The harbour the night we arrived, and the next morning.
-      - [IMG_7376, IMG_7379]
+      - [IMG_7324, IMG_7338]
+      - [IMG_7376, IMG_7379, IMG_7424]
       - [IMG_7359, IMG_7372]
+      - [IMG_7355, IMG_7389]
       - [IMG_7395, IMG_7430, IMG_7438]
+      - IMG_7394
       - IMG_7410
       - [IMG_7468, IMG_7477]
       - photos: [IMG_7501, IMG_7506]
@@ -69,8 +73,16 @@ route:
       - [IMG_7418, IMG_7518]
       - text: On the last morning, a small boat around the coast, stopping to swim under the cliffs.
       - [IMG_7549, IMG_7556]
-      - [IMG_7542, IMG_7681]
+      - [IMG_7542, IMG_7561]
+      - [IMG_7595, IMG_7658]
+      - [IMG_7599, IMG_7606]
+      - [IMG_7601, IMG_7641]
       - [IMG_7617, IMG_7621, IMG_7622]
+      - [IMG_7610, IMG_7624]
+      - [IMG_7674, IMG_7681]
+      - [IMG_7685, IMG_7696]
+      - [IMG_7706, IMG_7710]
+      - [IMG_7721, IMG_7734]
   - place: Trapani
     lat: 38.017
     lon: 12.513
@@ -85,13 +97,21 @@ route:
     rows:
       - photos: [IMG_7737, IMG_7743]
         caption: Back on the mainland, and inland toward Scopello.
+      - IMG_7757
       - [IMG_7773, IMG_7781]
       - IMG_7786
+      - [IMG_7789, IMG_7792]
       - [IMG_7799, IMG_7793]
-      - [IMG_7839, IMG_7842]
+      - IMG_7805
+      - [IMG_7812, IMG_7822]
+      - [IMG_7801, IMG_7815]
+      - [IMG_7839, IMG_7842, IMG_7851]
       - IMG_7863
       - [IMG_7865, IMG_7869]
+      - [IMG_7883, IMG_7892]
+      - [IMG_7889, IMG_7891, IMG_7915]
       - text: Saturday, the wedding.
+      - [IMG_7921, IMG_7945]
       - [IMG_7958, IMG_7983]
       - [IMG_7925, IMG_7934]
       - [IMG_7994, IMG_7998]
@@ -99,6 +119,14 @@ route:
       - IMG_8032
       - [IMG_8052, IMG_8062]
 photos:
+  - src: sicily-2026/img_7097.jpg
+    width: 10000
+    height: 6667
+    alt: "Lunch on a terrace lounger: a salad, a beer and a lemon drink on wooden trays, legs stretched out beside them."
+    taken: "2026-06-08"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/3200s · ISO 400"
   - src: sicily-2026/img_7115.jpg
     width: 10000
     height: 6667
@@ -147,6 +175,22 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/7.1 · 1/1250s · ISO 1250"
+  - src: sicily-2026/img_7195.jpg
+    width: 6667
+    height: 10000
+    alt: "A woman in sunglasses and a swimsuit lying back on a float in a pool."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 250"
+  - src: sicily-2026/img_7206.jpg
+    width: 10000
+    height: 6667
+    alt: "From above: a woman lying on a white float on a turquoise pool."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 200"
   - src: sicily-2026/img_7209.jpg
     width: 10000
     height: 6667
@@ -171,6 +215,30 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "50mm · f/9 · 1/4000s · ISO 2000"
+  - src: sicily-2026/img_7231.jpg
+    width: 10000
+    height: 6667
+    alt: "Three friends in swimsuits standing waist-deep in clear sea."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "105mm · f/9 · 1/4000s · ISO 1250"
+  - src: sicily-2026/img_7239.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man in sunglasses grinning from a sun lounger, a friend behind him under a parasol."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 500"
+  - src: sicily-2026/img_7246.jpg
+    width: 10000
+    height: 6667
+    alt: "Five friends in swimsuits posing on the beach, Monte Monaco behind."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/2500s · ISO 160"
   - src: sicily-2026/img_7254.jpg
     width: 10000
     height: 6667
@@ -187,6 +255,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/9 · 1/2500s · ISO 1000"
+  - src: sicily-2026/img_7271.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in a white shirt holding his cap at a roadside barrier above the coast, headlands beyond."
+    taken: "2026-06-09"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/9 · 1/1600s · ISO 1000"
   - src: sicily-2026/img_7278.jpg
     width: 10000
     height: 6667
@@ -203,6 +279,22 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/4 · 1/15s · ISO 12800"
+  - src: sicily-2026/img_7324.jpg
+    width: 6667
+    height: 10000
+    alt: "Black and white: a man sitting on the edge of a pool under palm trees."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/4 · 1/3200s · ISO 200"
+  - src: sicily-2026/img_7338.jpg
+    width: 10000
+    height: 6667
+    alt: "A woman in sunglasses in a pool, legs in the foreground on the pool edge."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/4 · 1/3200s · ISO 100"
   - src: sicily-2026/img_7347.jpg
     width: 10000
     height: 6667
@@ -211,6 +303,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/4000s · ISO 1600"
+  - src: sicily-2026/img_7355.jpg
+    width: 10000
+    height: 6667
+    alt: "Levanzo's white houses and harbour below the hill, small boats moored in turquoise water."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "88mm · f/9 · 1/4000s · ISO 1600"
   - src: sicily-2026/img_7359.jpg
     width: 10000
     height: 6667
@@ -243,6 +343,22 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "35mm · f/9 · 1/2500s · ISO 800"
+  - src: sicily-2026/img_7389.jpg
+    width: 10000
+    height: 6667
+    alt: "Swimmers wading into clear water from a pebble beach between rocks."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "47mm · f/9 · 1/2500s · ISO 800"
+  - src: sicily-2026/img_7394.jpg
+    width: 10000
+    height: 6667
+    alt: "Friends at café tables on a waterfront terrace under white umbrellas, an anchored ship behind."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/9 · 1/3200s · ISO 1000"
   - src: sicily-2026/img_7395.jpg
     width: 6667
     height: 10000
@@ -267,6 +383,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/3200s · ISO 1600"
+  - src: sicily-2026/img_7424.jpg
+    width: 6667
+    height: 10000
+    alt: "Small boats moored at a stone quay in turquoise water, an island in the distance."
+    taken: "2026-06-10"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "105mm · f/9 · 1/4000s · ISO 1000"
   - src: sicily-2026/img_7430.jpg
     width: 6667
     height: 10000
@@ -355,6 +479,54 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/9 · 1/4000s · ISO 10000"
+  - src: sicily-2026/img_7561.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in sunglasses smiling at the back of a boat, a woman walking along the deck and cliffs behind."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/9 · 1/4000s · ISO 2000"
+  - src: sicily-2026/img_7595.jpg
+    width: 10000
+    height: 6667
+    alt: "Three friends swimming together in open water."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "105mm · f/9 · 1/4000s · ISO 1600"
+  - src: sicily-2026/img_7599.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man in sunglasses grinning on a boat, a woman beside him."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 640"
+  - src: sicily-2026/img_7601.jpg
+    width: 10000
+    height: 6667
+    alt: "Two women on a boat, one with wet hair, one in a red cap and a blue shirt."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 400"
+  - src: sicily-2026/img_7606.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: friends sitting along the side of a boat, cliffs behind."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 320"
+  - src: sicily-2026/img_7610.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: the boatman gesturing on deck while friends look on."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 200"
   - src: sicily-2026/img_7617.jpg
     width: 6667
     height: 10000
@@ -379,6 +551,38 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/4 · 1/4000s · ISO 500"
+  - src: sicily-2026/img_7624.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in sunglasses with a cigarette, the sea behind him."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 640"
+  - src: sicily-2026/img_7641.jpg
+    width: 10000
+    height: 6667
+    alt: "A woman in a red cap sitting on a boat among friends."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 400"
+  - src: sicily-2026/img_7658.jpg
+    width: 6667
+    height: 10000
+    alt: "A swimmer on the rocks at the foot of a tall, weathered cliff above clear water."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "93mm · f/8 · 1/4000s · ISO 2500"
+  - src: sicily-2026/img_7674.jpg
+    width: 10000
+    height: 6667
+    alt: "A shirtless man in sunglasses on a boat, the sea and a rocky point behind."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 320"
   - src: sicily-2026/img_7681.jpg
     width: 10000
     height: 6667
@@ -387,6 +591,54 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/4.5 · 1/4000s · ISO 640"
+  - src: sicily-2026/img_7685.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man leaning back against the rail of a boat, face to the sun."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 400"
+  - src: sicily-2026/img_7696.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a woman with wet hair laughing on a boat."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 640"
+  - src: sicily-2026/img_7706.jpg
+    width: 10000
+    height: 6667
+    alt: "A couple smiling at the bow of a boat, another boat anchored behind."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 400"
+  - src: sicily-2026/img_7710.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in pink swim shorts and a woman in a red cap posing on a boat."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 250"
+  - src: sicily-2026/img_7721.jpg
+    width: 10000
+    height: 6667
+    alt: "An excursion boat anchored in a calm bay, a swimmer on its ladder and sailboats beyond."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 200"
+  - src: sicily-2026/img_7734.jpg
+    width: 10000
+    height: 6667
+    alt: "A man holding the rigging of a boat against a blue sky."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 320"
   - src: sicily-2026/img_7737.jpg
     width: 10000
     height: 6667
@@ -403,6 +655,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/9 · 1/3200s · ISO 1000"
+  - src: sicily-2026/img_7757.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a group of friends crowded together for a photo at an evening party."
+    taken: "2026-06-11"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/3.5 · 1/200s · ISO 12800"
   - src: sicily-2026/img_7773.jpg
     width: 10000
     height: 6667
@@ -427,6 +687,22 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/8 · 1/4000s · ISO 800"
+  - src: sicily-2026/img_7789.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in a cap and mirrored sunglasses talking with a woman seen from behind."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 250"
+  - src: sicily-2026/img_7792.jpg
+    width: 6667
+    height: 10000
+    alt: "Black and white: a man in a cap walking up a rocky path, a drink in hand."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 1000"
   - src: sicily-2026/img_7793.jpg
     width: 10000
     height: 6667
@@ -443,6 +719,46 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/4.5 · 1/4000s · ISO 160"
+  - src: sicily-2026/img_7801.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: three women on sun loungers among the rocks."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 1250"
+  - src: sicily-2026/img_7805.jpg
+    width: 10000
+    height: 6667
+    alt: "A group of friends posing together on a terrace above the sea."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/5 · 1/2000s · ISO 640"
+  - src: sicily-2026/img_7812.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in a cap and a woman in sunglasses under white shade sails."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/5 · 1/2000s · ISO 200"
+  - src: sicily-2026/img_7815.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: two men in sunglasses smiling under the shade sails."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/5 · 1/2000s · ISO 160"
+  - src: sicily-2026/img_7822.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in an orange shirt under the shade sails, a friend in the foreground."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/5 · 1/2000s · ISO 125"
   - src: sicily-2026/img_7839.jpg
     width: 10000
     height: 6667
@@ -459,6 +775,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/5 · 1/3200s · ISO 1000"
+  - src: sicily-2026/img_7851.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man in a white T-shirt laughing, a friend beside him."
+    taken: "2026-06-12"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/5 · 1/3200s · ISO 800"
   - src: sicily-2026/img_7863.jpg
     width: 10000
     height: 6667
@@ -483,6 +807,54 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/4 · 1/4000s · ISO 500"
+  - src: sicily-2026/img_7883.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man in sunglasses and swim shorts by a pool lined with white canopies."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 200"
+  - src: sicily-2026/img_7889.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in a cap standing in a pool with a drink."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 250"
+  - src: sicily-2026/img_7891.jpg
+    width: 10000
+    height: 6667
+    alt: "A woman sitting at the edge of a pool among white canopies."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 160"
+  - src: sicily-2026/img_7892.jpg
+    width: 10000
+    height: 6667
+    alt: "Black and white: a man in swim shorts by the pool, olive trees behind."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 200"
+  - src: sicily-2026/img_7915.jpg
+    width: 10000
+    height: 6667
+    alt: "A woman smiling in a turquoise pool, loungers behind."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4 · 1/4000s · ISO 200"
+  - src: sicily-2026/img_7921.jpg
+    width: 10000
+    height: 6667
+    alt: "A man in a light suit and a woman in a red dress on a terrace, an old tower and the coast behind."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 320"
   - src: sicily-2026/img_7925.jpg
     width: 6667
     height: 10000
@@ -499,6 +871,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF35mm f/1.4L II USM"
     settings: "35mm · f/4.5 · 1/4000s · ISO 125"
+  - src: sicily-2026/img_7945.jpg
+    width: 10000
+    height: 6667
+    alt: "A woman in a green dress and a man in a dark suit, an old tower and the coast behind."
+    taken: "2026-06-13"
+    camera: "Canon EOS 6D"
+    lens: "EF35mm f/1.4L II USM"
+    settings: "35mm · f/4.5 · 1/4000s · ISO 320"
   - src: sicily-2026/img_7958.jpg
     width: 10000
     height: 6667
