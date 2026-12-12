@@ -166,12 +166,16 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 .about { max-width: 64rem; font-size: 1rem; line-height: 1.6; }
 
 /* The person: above the fold */
+/* Same three columns as the threads below: text spans two, the portrait sits
+   in the third, its drawing lined up with that column's left edge and the
+   top of the headline. */
 .about-intro {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 15rem;
-	gap: 2rem 3.5rem;
-	align-items: end;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 2rem 2.5rem;
+	align-items: start;
 }
+.about-intro-text { grid-column: 1 / span 2; }
 .about h1 {
 	margin: 0;
 	max-width: 20ch;
@@ -182,7 +186,13 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 	text-wrap: balance;
 }
 .about-lede { max-width: 36rem; margin-top: 1.75rem; display: flex; flex-direction: column; gap: 1rem; font-size: 1.0625rem; line-height: 1.6; }
-.about-portrait { display: block; width: 100%; height: auto; }
+/* The drawing sits inside the image with white around it (about 13% each
+   side, 7% above, 15% below); the shift lines the ink up, not the file. */
+.about-portrait {
+	display: block;
+	width: 100%; max-width: 16rem; height: auto;
+	transform: translate(-13%, -6%);
+}
 .threads {
 	list-style: none; margin: 3rem 0 0; padding: 0;
 	display: grid;
@@ -388,8 +398,9 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.js .slide { padding: 0 var(--frame); }
 	.js .slide img { object-position: 50% 50%; }
 
-	.about-intro { grid-template-columns: 1fr; }
-	.about-portrait { width: 8.5rem; grid-row: 1; margin-left: -0.75rem; }
+	.about-intro { grid-template-columns: 1fr; gap: 1rem; }
+	.about-intro-text { grid-column: auto; }
+	.about-portrait { width: 8.5rem; grid-row: 1; margin-bottom: -1.25rem; }
 	.about-lede { margin-top: 1.25rem; font-size: 1rem; }
 	.threads { margin-top: 2.5rem; }
 	.about-part { margin-top: 4rem; }
