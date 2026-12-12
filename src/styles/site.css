@@ -201,7 +201,10 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 
 /* With JavaScript: one photo at a time, filling the screen. */
 .js .is-gallery { overflow: hidden; }
-.js .gallery { position: relative; height: 100dvh; }
+/* Pinned to the window, like the sidebar, so the photo is centred in what is
+   actually visible even if something (a browser extension, say) makes the
+   page wider than the window. */
+.js .gallery { position: fixed; inset: 0 0 0 var(--sidebar); }
 .js .stage { position: absolute; inset: 0; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 .js .slide {
 	position: absolute; inset: 0;
@@ -295,6 +298,6 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.gallery-controls [data-index-toggle] { margin-left: 0.5rem; }
 	.gallery-controls button { width: 2.75rem; height: 2.75rem; }
 
-	.js .gallery { height: calc(100dvh - 2 * var(--bar) - env(safe-area-inset-bottom)); }
+	.js .gallery { inset: var(--bar) 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0; }
 	.js .slide { padding: 0 var(--frame); }
 }
