@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import { entryUrl, listedEntries } from '../lib/entries';
 import { HOME_SERIES } from '../site';
 
-// The home page opens on a series, full screen. Only public entries can be
-// used, and only landscape-orientation photos, since they fill the screen.
+// The home page opens on a series as a slideshow. Only public entries can be
+// used, and only landscape-orientation photos, which fill the screen best.
 const series = (await listedEntries()).find((e) => e.id === HOME_SERIES && e.data.kind === 'series');
 const photos =
 	series?.data.kind === 'series'
@@ -17,7 +17,6 @@ const photos =
 	<GalleryPage
 		series={{ title: series.data.title, href: entryUrl(series) }}
 		photos={photos}
-		fit="cover"
 		autoplay
 	/>
 ) : (

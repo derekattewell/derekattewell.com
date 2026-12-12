@@ -77,7 +77,8 @@ does not cover workers.dev (`isPreview` in `src/lib/entries.ts`).
 
 The first design restores the old Squarespace site (BRIEF section 12): a
 white sidebar with the name in Julius Sans One and a small Cabin nav, and the
-photos full screen to its right with a crossfade, arrow keys, swipe, and an
+photos to its right, each shown whole in a small white border (never cropped),
+with a crossfade, arrow keys, swipe, and an
 index of thumbnails. The home page autoplays (not under reduced motion, with
 a pause button). Nav items without a page are listed in `src/site.ts` with no
 `href` and show dimmed; give one an `href` once its page exists.

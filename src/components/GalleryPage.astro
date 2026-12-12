@@ -24,21 +24,20 @@ interface Props {
 	/** The series these photos come from, named in the sidebar. */
 	series: { title: string; href?: string };
 	photos: Photo[];
-	/** cover: fill the screen, cropping the edges (home). contain: show the whole photo. */
-	fit?: 'cover' | 'contain';
 	/** Advance every few seconds until someone takes over. Off under reduced motion. */
 	autoplay?: boolean;
 }
 
-const { title, description, noindex, series, photos, fit = 'contain', autoplay = false } = Astro.props;
+const { title, description, noindex, series, photos, autoplay = false } = Astro.props;
 const total = photos.length;
 
+// Every photo is shown whole inside a small white border, never cropped.
 // The sidebar takes about 15vw on wide screens; the browser picks a source
 // from these, so the slot is described per photo from its proportions.
 function sizes(p: Photo): string {
 	const ratio = p.width && p.height ? p.width / p.height : 1.5;
 	const r = ratio.toFixed(3);
-	const wide = fit === 'cover' ? `max(85vw, calc(100vh * ${r}))` : `min(85vw, calc(100vh * ${r}))`;
+	const wide = `min(85vw, calc(100vh * ${r}))`;
 	return `(max-width: 48em) min(100vw, calc(80vh * ${r})), ${wide}`;
 }
 ---
@@ -66,7 +65,7 @@ function sizes(p: Photo): string {
 	</div>
 
 	<section
-		class:list={['gallery', `fit-${fit}`]}
+		class="gallery"
 		aria-roledescription="carousel"
 		aria-label={series.title}
 		data-gallery

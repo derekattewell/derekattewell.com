@@ -21,7 +21,6 @@ const noindex = data.visibility !== 'public';
 		noindex={noindex}
 		series={{ title: data.title }}
 		photos={data.photos}
-		fit="contain"
 	/>
 ) : (
 	<Base title={data.title} description={data.summary} noindex={noindex}>

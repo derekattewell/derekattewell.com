@@ -192,3 +192,5 @@ Media never goes in git.
 | 2026-12-12 | First design is a restoration of the old Squarespace site: a narrow white sidebar with a small nav, photographs filling the rest of the screen, Julius Sans One and Cabin. The home page opens full screen on a series (landscape-orientation photos, cropped to fill); series pages show each photo whole. The old nav structure stays for now, with items that have no page yet shown dimmed |
 | 2026-12-12 | Fonts are self-hosted from `public/fonts/` (SIL Open Font License), not fetched from Google at build or view time |
 | 2026-12-12 | Section names `photography`, `illustration`, `video`, `projects` and `contact` are reserved for later section pages |
+| 2026-12-12 | Gallery photos are never cropped: the home slideshow and series pages both show each photo whole inside a small white border (replaces the cropped full-screen home page) |
+| 2026-12-12 | Landscapes published as the first public series and the home slideshow |

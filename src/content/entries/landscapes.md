@@ -1,10 +1,10 @@
 ---
 kind: series
 title: Landscapes
-summary: "Test series for the photo pipeline: eight landscapes from 2016 to 2020, pulled from Dropbox, stripped of metadata and served from R2."
+summary: "Eight landscapes, 2016 to 2020."
 date: 2020-03-03
 featured: true
-draft: true
+draft: false
 photos:
   - src: landscapes/landscape-4.jpg
     width: 4000
