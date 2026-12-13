@@ -4,7 +4,6 @@ title: The Great Divide Trail
 summary: A week on foot along the Great Divide Trail at the end of summer 2020, from Kananaskis past Mount Assiniboine and through Sunshine Meadows.
 date: 2020-08-29
 place: Canadian Rockies
-draft: true
 cover:
   src: great-divide-trail-2020/gdt-55.jpg
   width: 4000
