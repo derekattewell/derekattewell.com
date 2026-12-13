@@ -10,6 +10,17 @@ export function imageUrl(key: string, width: number): string {
 	return `${BASE}/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down/${key}`;
 }
 
+/**
+ * The picture a link preview shows (Slack, iMessage, social sites): cropped
+ * to the 1200 by 630 they all expect, and JPEG, since not every one takes
+ * WebP or AVIF.
+ */
+export const SHARE_WIDTH = 1200;
+export const SHARE_HEIGHT = 630;
+export function shareImageUrl(key: string): string {
+	return `${BASE}/cdn-cgi/image/width=${SHARE_WIDTH},height=${SHARE_HEIGHT},fit=cover,quality=82,format=jpeg/${key}`;
+}
+
 /** A file in R2 as it was uploaded, not resized: video clips. */
 export function mediaUrl(key: string): string {
 	return `${BASE}/${key}`;

@@ -26,11 +26,13 @@ interface Props {
 	/** The series these photos come from, named in the sidebar. */
 	series: { title: string; href?: string };
 	photos: Photo[];
+	/** The photo shown when the page is shared (never for a family page). */
+	image?: { src: string; alt?: string };
 	/** Advance every few seconds until someone takes over. Off under reduced motion. */
 	autoplay?: boolean;
 }
 
-const { title, description, noindex, series, photos, autoplay = false } = Astro.props;
+const { title, description, noindex, series, photos, autoplay = false, image } = Astro.props;
 const total = photos.length;
 
 // What the sidebar says about each photo: its title or caption if it has one,
@@ -56,7 +58,7 @@ function sizes(p: Photo): string {
 }
 ---
 
-<Base title={title} description={description} noindex={noindex} gallery>
+<Base title={title} description={description} noindex={noindex} image={image} gallery>
 	<div class="gallery-aside" slot="aside" data-gallery-aside>
 		<p class="gallery-series">
 			{series.href ? <a href={series.href}>{series.title}</a> : series.title}

@@ -129,7 +129,12 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 });
 ---
 
-<Base title={data.title} description={data.summary} noindex={data.visibility !== 'public'}>
+<Base
+	title={data.title}
+	description={data.summary}
+	noindex={data.visibility !== 'public'}
+	image={data.visibility === 'family' ? undefined : data.cover}
+>
 	<article class="trip">
 		<header class="trip-head">
 			<p class="meta">

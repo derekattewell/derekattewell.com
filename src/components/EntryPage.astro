@@ -13,6 +13,8 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const noindex = data.visibility !== 'public';
+// Never a share image for a family page.
+const share = data.visibility === 'family' ? undefined : (data.cover ?? (data.kind === 'series' ? data.photos[0] : undefined));
 ---
 
 {data.kind === 'journal' && data.route.length > 0 ? (
@@ -24,9 +26,10 @@ const noindex = data.visibility !== 'public';
 		noindex={noindex}
 		series={{ title: data.title }}
 		photos={data.photos}
+		image={share}
 	/>
 ) : (
-	<Base title={data.title} description={data.summary} noindex={noindex}>
+	<Base title={data.title} description={data.summary} noindex={noindex} image={share}>
 		<article class="prose">
 			<p class="meta">
 				{KIND_LABEL[data.kind]} · {formatDate(data.date)}
