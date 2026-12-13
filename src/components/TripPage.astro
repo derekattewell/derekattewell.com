@@ -62,8 +62,10 @@ const cameras = [...new Set(data.photos.map((p) => p.camera).filter(Boolean))];
 const pad2 = (v: number) => String(v).padStart(2, '0');
 
 // Under the map: how the trip travelled (ferries dashed) and the basemap's credit.
-const credit: string =
-	JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8')).credit ?? '';
+const basemap = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8'));
+const credit: string = basemap.credit ?? '';
+// A map taller than it is wide (a trip down a coast) sits beside the stops, not below them.
+const tall = (basemap.aspect ?? 2.1) < 1;
 const MODES = { road: 'by road', rail: 'by rail', air: 'by air', foot: 'on foot', ferry: 'by ferry (dashed)' } as const;
 const modes = [...new Set(data.route.slice(1).map((s) => s.by))]
 	.sort((a, b) => Number(a === 'ferry') - Number(b === 'ferry'))
@@ -113,7 +115,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 			</figure>
 		)}
 
-		<section class="trip-intro">
+		<section class:list={['trip-intro', { 'has-tall-map': tall }]}>
 			<div class="trip-lede"><Content /></div>
 			<ol class="trip-stops" aria-label="The route">
 				{chapters.map((c) => (
@@ -126,14 +128,24 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 					</li>
 				))}
 			</ol>
+			{tall && (
+				<figure class="trip-overview is-tall">
+					<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
+					<figcaption class="meta">
+						{howCaption} {credit}
+					</figcaption>
+				</figure>
+			)}
 		</section>
 
-		<figure class="trip-overview">
-			<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
-			<figcaption class="meta">
-				{howCaption} {credit}
-			</figcaption>
-		</figure>
+		{!tall && (
+			<figure class="trip-overview">
+				<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
+				<figcaption class="meta">
+					{howCaption} {credit}
+				</figcaption>
+			</figure>
+		)}
 
 		{chapters.map((c) => (
 			<section class="trip-chapter" id={c.id} aria-labelledby={`${c.id}-title`}>
@@ -144,7 +156,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 						{c.dates && <p class="chapter-dates">{c.dates}</p>}
 					</div>
 					{c.text && <p class="chapter-text">{c.text}</p>}
-					<div class="chapter-map">
+					<div class:list={['chapter-map', { 'is-tall': tall }]}>
 						<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} />
 					</div>
 				</header>

@@ -36,6 +36,8 @@ type Basemap = {
 	source: string;
 	/** Inland maps: lakes, roads and borders, drawn under the route. */
 	water?: number[][][];
+	/** Rivers, drawn as thin lines of water. */
+	rivers?: number[][][];
 	roads?: number[][][];
 	borders?: number[][][];
 	/** Width over height of the map; wide by default, taller for a north-south trip. */
@@ -78,8 +80,11 @@ const f = (n: number) => n.toFixed(1);
 
 // Everything outside the view is left out, and points closer than the map can
 // show are dropped (more on the small chapter maps), so a big basemap stays a
-// small page. A lake too small to see at all is left out.
-const detail = variant === 'full' ? 1.2 : 4;
+// small page. A lake too small to see at all is left out. A tall map's
+// chapter maps are narrower still, so they keep less, and whole units are
+// fine enough for any chapter map.
+const detail = variant === 'full' ? 1.2 : ASPECT < 1 ? 9 : 4;
+const g = (n: number) => (variant === 'full' ? n.toFixed(1) : String(Math.round(n)));
 function draw(rings: number[][][] = [], close = true) {
 	let d = '';
 	for (const ring of rings) {
@@ -95,7 +100,7 @@ function draw(rings: number[][][] = [], close = true) {
 		}
 		kept.push(pts[pts.length - 1]);
 		if (close && kept.length < 4) continue;
-		d += 'M' + kept.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + (close ? 'Z' : '');
+		d += 'M' + kept.map(([x, y]) => `${g(x)} ${g(y)}`).join('L') + (close ? 'Z' : '');
 	}
 	return d;
 }
@@ -108,6 +113,7 @@ const relief = base.relief?.src
 		})()
 	: undefined;
 const water = draw(base.water);
+const rivers = draw(base.rivers, false);
 const roads = draw(base.roads, false);
 const borders = draw(base.borders, false);
 
@@ -152,8 +158,11 @@ const marks = route.flatMap((stop, i) => {
 	return [{ ...stop, num, i, isCurrent, reached, left: (X(stop.lon) / W) * 100, top: (Y(stop.lat) / H) * 100 }];
 });
 
-// A 10 km scale bar, and the region outline for the locator inset.
-const kmPct = ((10 / 111.32) * s / W) * 100;
+// A scale bar: 10 km, or the first round length long enough to read on a
+// map of a long trip. Then the region outline for the locator inset.
+const pctOf = (km: number) => ((km / 111.32) * s / W) * 100;
+const scaleKm = [10, 20, 50, 100, 200, 500].find((km) => pctOf(km) >= 4) ?? 500;
+const kmPct = pctOf(scaleKm);
 const ob = base.outline.flat();
 const oLon = ob.map((p) => p[0]), oLat = ob.map((p) => p[1]);
 const ok = Math.cos((((Math.min(...oLat) + Math.max(...oLat)) / 2) * Math.PI) / 180);
@@ -171,7 +180,7 @@ const inset = {
 const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}${current ?? 'all'}`;
 ---
 
-<div class:list={['trip-map', `trip-map--${variant}`, { 'has-relief': relief }]} data-trip-map={variant === 'full' ? '' : undefined}>
+<div class:list={['trip-map', `trip-map--${variant}`, { 'has-relief': relief, 'is-tall': ASPECT < 1 }]} data-trip-map={variant === 'full' ? '' : undefined}>
 	<svg class="trip-map-base" viewBox={`0 0 ${W} ${f(H)}`} aria-hidden="true" focusable="false">
 		{variant === 'full' && (
 			<defs>
@@ -185,6 +194,7 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 			<image class="trip-map-relief" href={relief.href} x={f(relief.x)} y={f(relief.y)} width={f(relief.w)} height={f(relief.h)} preserveAspectRatio="none" />
 		)}
 		{water && <path class="trip-map-water" d={water} />}
+		{rivers && <path class="trip-map-river" d={rivers} />}
 		{roads && <path class="trip-map-road" d={roads} />}
 		{borders && <path class="trip-map-border" d={borders} />}
 		<g mask={variant === 'full' ? `url(#${uid})` : undefined}>
@@ -215,7 +225,7 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 			{landmarks.map((l) => (
 				<span class="trip-map-landmark" style={`left: ${((X(l.lon) / W) * 100).toFixed(2)}%; top: ${((Y(l.lat) / H) * 100).toFixed(2)}%`}>{l.name}</span>
 			))}
-			<div class="trip-map-scale" style={`width: ${kmPct.toFixed(2)}%`}><span>10 km</span></div>
+			<div class="trip-map-scale" style={`width: ${kmPct.toFixed(2)}%`}><span>{scaleKm} km</span></div>
 			<svg class="trip-map-inset" viewBox={`-4 -4 108 ${f(oH + 8)}`} aria-hidden="true" focusable="false">
 				<path d={outline} />
 				<rect x={f(inset.x)} y={f(inset.y)} width={f(inset.w)} height={f(inset.h)} />

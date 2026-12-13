@@ -293,6 +293,11 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 
 .trip-overview { margin: clamp(3.5rem, 7vw, 6rem) 0 0; }
 .trip-overview figcaption { margin-top: 0.85rem; }
+/* A trip down a coast: the tall map stands to the right of the lede and the stops. */
+.trip-intro.has-tall-map { grid-template-rows: auto 1fr; align-items: start; }
+.has-tall-map .trip-lede { grid-column: 1 / span 6; grid-row: 1; }
+.has-tall-map .trip-stops { grid-column: 1 / span 6; grid-row: 2; margin-top: 2.5rem; }
+.has-tall-map .trip-overview { grid-column: 8 / span 5; grid-row: 1 / span 2; margin: 0.35rem 0 0; }
 
 /* The map: land and route in SVG, dots and names in HTML on top. */
 .trip-map { position: relative; }
@@ -303,8 +308,10 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 .has-relief .trip-map-road { stroke: #c4ccd4; }
 .has-relief .trip-map-border { stroke: #6b7683; stroke-width: 1; }
 .has-relief .trip-map-name,
+.trip-map.is-tall .trip-map-name,
 .has-relief .trip-map-landmark,
 .has-relief .trip-map-scale span { text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper); }
+.trip-map-river { fill: none; stroke: #bfccd8; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .trip-map-road { fill: none; stroke: #d3d9df; stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .trip-map-border { fill: none; stroke: #8b96a3; stroke-width: 0.75; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 .trip-map-leg {
@@ -381,6 +388,7 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .chapter-dates { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }
 .chapter-text { grid-column: 6 / span 4; padding-top: 0.2rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .chapter-map { grid-column: 10 / span 3; padding-top: 0.35rem; }
+.chapter-map.is-tall { grid-column: 11 / span 2; }
 
 /* A row: the photos share one height and together fill the width (each grows
    by its aspect ratio), so every row has the same edges. */
@@ -636,6 +644,11 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.chapter-title { grid-column: 2; }
 	.chapter-text, .chapter-map { grid-column: 1 / -1; }
 	.chapter-map { max-width: 20rem; }
+	.chapter-map.is-tall { grid-column: 1 / -1; max-width: 9rem; }
+	.has-tall-map .trip-lede, .has-tall-map .trip-stops, .has-tall-map .trip-overview { grid-column: 1; grid-row: auto; }
+	.trip-intro.has-tall-map { grid-template-rows: none; }
+	.has-tall-map .trip-stops { margin-top: 0.75rem; }
+	.has-tall-map .trip-overview { margin-top: 2.5rem; }
 	.trip-note { margin-left: 0; }
 	.trip-map-name { font-size: 0.75rem; }
 	.trip-map--full .trip-map-dot { width: 1.125rem; height: 1.125rem; }

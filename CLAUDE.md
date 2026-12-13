@@ -104,7 +104,9 @@ edges line up. A row taller than it is wide (a portrait alone) fails the
 build: pair it. The map (`TripMap.astro`) is SVG drawn at build time from a basemap in
 `src/data/maps/`: coastlines with `scripts/basemap.py` from ISTAT boundaries,
 inland trips with `scripts/basemap-overture.py` (OpenStreetMap lakes and
-roads via Overture Maps, Natural Earth borders), and for a topographic map
+roads via Overture Maps, Natural Earth borders), long coastal road trips
+with `scripts/basemap-ne.py` (Natural Earth alone; a basemap with `aspect`
+below 1 is drawn tall and set beside the list of stops), and for a topographic map
 `scripts/relief.py` adds shaded relief and contours from the Copernicus DEM as
 one image in R2 under `maps/`. Each basemap carries its own `credit`, shown
 under the map. Stops are typed in by hand at town level; never use
@@ -137,6 +139,7 @@ src/components/TripPage.astro     journal entries with a route: map, chapters, r
 src/components/TripMap.astro      the route map, drawn at build time from src/data/maps/
 scripts/basemap.py          makes a coastline basemap from ISTAT boundaries (needs shapely)
 scripts/basemap-overture.py makes an inland basemap: lakes, roads, borders (needs pyarrow, shapely)
+scripts/basemap-ne.py       makes a long coastal basemap from Natural Earth (needs shapely)
 scripts/relief.py           adds a topographic relief image to a basemap (needs rasterio, matplotlib)
 src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
