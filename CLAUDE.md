@@ -98,8 +98,9 @@ measured once per clip, then softer contrast, lifted blacks, quieter colour,
 and blues moved toward teal and muted. The look is defined in `LOOKS` at the
 top of the script; `--look none` keeps the camera's colour, `--lut f.cube`
 adds a LUT exported from Final Cut Pro or Lightroom, and `--still` writes just
-the graded frame at `--start`, to compare looks. Any change to the look means
-re-cutting every clip under new file names (the cache, below).
+the graded frame at `--start`, to compare looks. A change to the look applies to clips cut after it; published clips keep the
+look they were cut in unless Derek asks for them to be re-cut (under new file
+names, because of the cache, below).
 
 H.264 at 1920 wide, 4 Mbps, 30 fps, no sound and no metadata, about 5 MB for
 12 seconds; `--flip` turns upside-down hood-mounted GoPro footage the right

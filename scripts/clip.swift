@@ -52,7 +52,7 @@ let LOOKS: [String: Look] = [
 	// The site's look (Derek chose it, 2026-12-13), matched to his photos:
 	// softer contrast, lifted blacks, quieter colour, and blues moved toward
 	// teal and muted, as he treats skies and water in Lightroom.
-	"film": Look(exposure: 0.05, contrast: 0.94, saturation: 0.86, vibrance: 0.05, warmth: 80, tint: 3, highlights: 0.75, shadows: 0.2, fade: 0.04, blueHue: -14, blueSaturation: 0.78),
+	"film": Look(exposure: 0.05, contrast: 0.94, saturation: 0.86, vibrance: 0.05, warmth: 80, tint: 3, highlights: 0.75, shadows: 0.2, fade: 0.04, blueHue: -14, blueSaturation: 0.65),
 ]
 
 var args = Array(CommandLine.arguments.dropFirst())
@@ -291,6 +291,10 @@ Task {
 	writer.startSession(atSourceTime: range.start)
 
 	var poster: CIImage?
+	// A composition with a Core Image handler keeps the source's frame rate
+	// (60 on the GoPros), so drop frames to keep one every 1/fps seconds.
+	let step = 1 / Double(fps)
+	var next = range.start.seconds
 	let queue = DispatchQueue(label: "clip")
 	await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
 		input.requestMediaDataWhenReady(on: queue) {
@@ -300,6 +304,9 @@ Task {
 					cont.resume()
 					return
 				}
+				let t = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+				if t + 0.002 < next { continue }
+				while next <= t + 0.002 { next += step }
 				if poster == nil, let buffer = CMSampleBufferGetImageBuffer(sample) {
 					poster = CIImage(cvPixelBuffer: buffer)
 				}

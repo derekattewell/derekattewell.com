@@ -30,7 +30,17 @@ route:
     rows:
       - gdt-1
       - [gdt-2, gdt-3]
+      - video: shark-lake.mp4
+        poster: shark-lake.jpg
+        height: 1078
+        alt: "Looking along the muddy edge of the lake to the pointed peak, under a low grey sky."
+        caption: "The lake under the peak."
       - [gdt-4, gdt-5]
+      - video: shark-creek.mp4
+        poster: shark-creek.jpg
+        height: 1078
+        alt: "A creek pouring white over mossy rocks in the dark forest."
+        caption: "The creek by camp."
       - gdt-7
       - [gdt-6, gdt-8]
       - [gdt-9, gdt-10, gdt-11]
@@ -43,12 +53,27 @@ route:
     text: "A long day of forest, creeks and very blue water, then a camp in the trees."
     rows:
       - [gdt-12, gdt-13]
+      - video: marvel-meadow.mp4
+        poster: marvel-meadow.jpg
+        height: 1078
+        alt: "Following the others across a sunny meadow toward a lake and the mountains."
+        caption: "Across the meadow."
       - [gdt-14, gdt-15]
+      - video: marvel-shore.mp4
+        poster: marvel-shore.jpg
+        height: 1078
+        alt: "Friends on the shore of the turquoise lake, the sun high over the peaks and glittering on the water."
+        caption: "On the shore of Marvel Lake."
       - [gdt-16, gdt-17]
       - [gdt-19, gdt-20]
       - text: "Then up the hillside, with the lake below."
       - gdt-22
       - [gdt-23, gdt-24]
+      - video: marvel-hillside.mp4
+        poster: marvel-hillside.jpg
+        height: 1078
+        alt: "Hikers crossing a broad slope of grey scree below rocky peaks and big clouds."
+        caption: "Across the scree."
       - [gdt-25, gdt-26]
   - place: Lake Magog
     lat: 50.906
@@ -64,9 +89,19 @@ route:
       - [gdt-31, gdt-32]
       - [gdt-33, gdt-34]
       - [gdt-35, gdt-36]
+      - video: magog-meadows.mp4
+        poster: magog-meadows.jpg
+        height: 1078
+        alt: "A trail winding through open meadow toward grey peaks under heavy cloud."
+        caption: "Down through the meadows."
       - [gdt-37, gdt-38]
       - text: "The evening by the lake."
       - [gdt-39, gdt-40]
+      - video: magog-shore.mp4
+        poster: magog-shore.jpg
+        height: 1078
+        alt: "Walking the stony beach of Lake Magog, friends ahead, cloud over the peaks across the water."
+        caption: "Along the shore in the evening."
       - [gdt-41, gdt-43]
       - gdt-42
       - [gdt-45, gdt-47]
@@ -87,11 +122,21 @@ route:
     text: "Past the lakes under Sunburst Peak, up onto the ridge above them all, then down a long valley of grey rock to Og Lake."
     rows:
       - [gdt-49, gdt-50]
+      - video: og-boardwalk.mp4
+        poster: og-boardwalk.jpg
+        height: 1078
+        alt: "A boardwalk through a meadow toward a rocky peak, then the trail on through the grass."
+        caption: "Out along the boardwalk."
       - gdt-51
       - text: "Up onto the ridge."
       - gdt-52
       - gdt-55
       - gdt-56
+      - video: og-ridge-view.mp4
+        poster: og-ridge-view.jpg
+        height: 1078
+        alt: "Friends on the rocky ridge top, Mount Assiniboine, Sunburst Peak and the lakes below."
+        caption: "The view from the ridge."
       - [gdt-54, gdt-57]
       - [gdt-58, gdt-59]
       - [gdt-62, gdt-66]
@@ -103,10 +148,20 @@ route:
       - gdt-80
       - [gdt-79, gdt-81]
       - [gdt-82, gdt-85]
+      - video: og-ridge-walk.mp4
+        poster: og-ridge-walk.jpg
+        height: 1078
+        alt: "Hikers spread out across a slope of flat grey stones, a range of peaks beyond."
+        caption: "Over the stones."
       - [gdt-86, gdt-89]
       - gdt-90
       - text: "Then down the valley to Og Lake."
       - [gdt-91, gdt-92]
+      - video: og-valley.mp4
+        poster: og-valley.jpg
+        height: 1078
+        alt: "Following a hiker down a trail through a long, open green valley."
+        caption: "Down the valley."
       - [gdt-93, gdt-95]
       - [gdt-94, gdt-96]
       - [gdt-97, gdt-98]
@@ -129,16 +184,31 @@ route:
     rows:
       - [gdt-108, gdt-109]
       - gdt-110
+      - video: sunshine-meadow.mp4
+        poster: sunshine-meadow.jpg
+        height: 1078
+        alt: "Walking behind a hiker across a wide golden meadow toward low mountains."
+        caption: "Into Sunshine Meadows."
       - [gdt-111, gdt-112]
       - gdt-114
       - [gdt-117, gdt-118]
       - [gdt-119, gdt-120]
       - [gdt-121, gdt-123]
+      - video: sunshine-lake.mp4
+        poster: sunshine-lake.jpg
+        height: 1078
+        alt: "Hikers along the edge of a small lake in the meadow, under white clouds."
+        caption: "Past the lakes."
       - [gdt-124, gdt-125]
       - [gdt-127, gdt-128]
       - [gdt-129, gdt-130]
       - gdt-133
       - [gdt-134, gdt-136]
+      - video: sunshine-lookout.mp4
+        poster: sunshine-lookout.jpg
+        height: 1078
+        alt: "The view from the deck over the meadows, forest and small lakes, mountains on the skyline."
+        caption: "From the lookout."
       - [gdt-137, gdt-138]
       - text: "And on to camp."
       - [gdt-139, gdt-140, gdt-141]
@@ -153,8 +223,18 @@ route:
     rows:
       - [gdt-142, gdt-143]
       - [gdt-144, gdt-145]
+      - video: egypt-larches.mp4
+        poster: egypt-larches.jpg
+        height: 1078
+        alt: "A trail winding through meadow and larches, hikers ahead."
+        caption: "Through the larches."
       - gdt-146
       - [gdt-149, gdt-148]
+      - video: egypt-creek.mp4
+        poster: egypt-creek.jpg
+        height: 1078
+        alt: "A creek winding through the meadow below a big block of grey rock."
+        caption: "The creek below the rock."
       - text: "The evening."
       - [gdt-150, gdt-151]
       - [gdt-152, gdt-153]
@@ -172,6 +252,11 @@ route:
     dates: 4 September
     text: "The last day: up and over, down a long slope of scree to a still lake, over one more pass under a glacier, and the long walk out through burned forest to the road."
     rows:
+      - video: ball-morning.mp4
+        poster: ball-morning.jpg
+        height: 1078
+        alt: "Following a hiker with a red pack along a boardwalk through a meadow in the morning."
+        caption: "Setting off in the morning."
       - [gdt-163, gdt-164]
       - gdt-165
       - [gdt-166, gdt-167]
@@ -179,12 +264,27 @@ route:
       - gdt-170
       - [gdt-172, gdt-173]
       - [gdt-175, gdt-176]
+      - video: ball-scree.mp4
+        poster: ball-scree.jpg
+        height: 1078
+        alt: "Coming down a long slope of boulders and scree into the valley, peaks along the far side."
+        caption: "Down the scree."
       - gdt-177
       - [gdt-179, gdt-181, gdt-182]
       - [gdt-186, gdt-188]
       - [gdt-189, gdt-190]
+      - video: ball-lake.mp4
+        poster: ball-lake.jpg
+        height: 1078
+        alt: "Walking the shore of a perfectly still lake, the pale peaks mirrored in it."
+        caption: "The still lake."
       - [gdt-184, gdt-191]
       - [gdt-192, gdt-193]
+      - video: ball-meadow.mp4
+        poster: ball-meadow.jpg
+        height: 1078
+        alt: "Following the others along a thin trail across an open meadow."
+        caption: "On through the meadow."
       - text: "Over the last pass."
       - [gdt-194, gdt-197]
       - [gdt-198, gdt-199, gdt-202]
@@ -192,6 +292,11 @@ route:
       - gdt-203
       - [gdt-208, gdt-209]
       - [gdt-211, gdt-213]
+      - video: ball-walk-out.mp4
+        poster: ball-walk-out.jpg
+        height: 1078
+        alt: "The last of the trail through grass beside the highway, the mountains behind."
+        caption: "The walk out to the road."
       - gdt-214
   - place: Highway 93
     lat: 51.084
