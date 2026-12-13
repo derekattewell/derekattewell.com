@@ -1,7 +1,7 @@
 ---
 kind: journal
 title: The Pacific Northwest
-summary: Two weeks down the coast in May 2018, from Vancouver through the Olympics, the Columbia River Gorge, the Oregon coast and the redwoods to San Francisco.
+summary: Two weeks down the coast in May 2018, from Bram and Susie's wedding in Vancouver through the Olympics, the Columbia River Gorge, the Oregon coast and the redwoods to San Francisco.
 date: 2018-05-19
 place: Pacific Northwest
 draft: true
@@ -27,11 +27,16 @@ route:
     lat: 49.283
     lon: -123.121
     label: right
-    dates: 19 May
+    dates: 19–20 May
     text: "A grey day by the water: boats, towers, and the rock off the seawall."
     rows:
       - [img_9914, img_9921]
       - img_9953
+      - text: "The next evening, Bram and Susie's wedding, out on the river."
+      - [bram-14, bram-17]
+      - bram-19
+      - bram-35
+      - [bram-50, bram-66]
   - place: Seattle
     lat: 47.606
     lon: -122.332
@@ -257,6 +262,54 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "47mm · f/9 · 1/200s · ISO 100"
+  - src: pacific-northwest-2018/bram-14.jpg
+    width: 4000
+    height: 2667
+    alt: "The groom, in glasses and a white orchid, walks in arm in arm with a woman in lilac, a rocky riverbank behind them."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2.2 · 1/4000s · ISO 100"
+  - src: pacific-northwest-2018/bram-17.jpg
+    width: 4000
+    height: 2667
+    alt: "The bride, veiled and carrying white orchids, walks down the aisle on the arm of a man in a grey suit."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2.2 · 1/2500s · ISO 100"
+  - src: pacific-northwest-2018/bram-19.jpg
+    width: 4000
+    height: 2667
+    alt: "The bride and groom kiss under an arch of palm leaves by the river, with guests clapping in the foreground."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2.2 · 1/3200s · ISO 100"
+  - src: pacific-northwest-2018/bram-35.jpg
+    width: 4000
+    height: 2667
+    alt: "About twenty friends in their wedding clothes lined up along the riverside in the evening sun."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/3.2 · 1/500s · ISO 100"
+  - src: pacific-northwest-2018/bram-50.jpg
+    width: 4000
+    height: 2667
+    alt: "The bride and groom smiling together beside a bright window."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2 · 1/500s · ISO 100"
+  - src: pacific-northwest-2018/bram-66.jpg
+    width: 4000
+    height: 2667
+    alt: "Guests at a candlelit dinner table laughing and clapping."
+    taken: "2018-05-20"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2 · 1/50s · ISO 400"
   - src: pacific-northwest-2018/img_0314.jpg
     width: 4000
     height: 2667
@@ -1547,6 +1600,7 @@ photos:
     settings: "24mm · f/9 · 1/40s · ISO 2000"
 ---
 
-Two weeks in May 2018, from Vancouver down the coast to San Francisco: snow on
-Hurricane Ridge, waterfalls in the Columbia River Gorge, the Oregon coast, the
-redwoods, and the Golden Gate at the end.
+Two weeks in May 2018, starting at Bram and Susie's wedding in Vancouver and
+heading down the coast to San Francisco: snow on Hurricane Ridge, waterfalls in
+the Columbia River Gorge, the Oregon coast, the redwoods, and the Golden Gate at
+the end.
