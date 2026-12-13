@@ -63,7 +63,27 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 
 // Under the map: how the trip travelled (ferries dashed) and the basemap's credit.
 const basemap = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8'));
-const credit: string = basemap.credit ?? '';
+// The way each leg went on real roads and trails (scripts/route.py), checked
+// against the stops so a changed stop or via can't ship with an old line.
+const routeFile = path.join(process.cwd(), 'src/data/routes', `${entry.id}.json`);
+const routed = fs.existsSync(routeFile) ? JSON.parse(fs.readFileSync(routeFile, 'utf8')) : undefined;
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const paths = data.route.map((stop, i): [number, number][] | undefined => {
+	if (!routed || i === 0 || (stop.by !== 'road' && stop.by !== 'foot')) return undefined;
+	const leg = routed.legs[i];
+	const from = data.route[i - 1];
+	if (!leg || leg.by !== stop.by || !same(leg.from, [from.lat, from.lon]) || !same(leg.to, [stop.lat, stop.lon]) || !same(leg.via, stop.via)) {
+		throw new Error(`${entry.id}: the way to ${stop.place} no longer matches its stops. Run: python3 scripts/route.py ${entry.id}`);
+	}
+	return leg.path;
+});
+if (routed && routed.legs.length !== data.route.length) {
+	throw new Error(`${entry.id}: the route has changed. Run: python3 scripts/route.py ${entry.id}`);
+}
+// The basemap's credit, then the route's, unless the basemap already credits OpenStreetMap.
+const credit = [basemap.credit, routed && !String(basemap.credit ?? '').includes('OpenStreetMap') ? routed.credit : '']
+	.filter(Boolean)
+	.join(' ');
 // A map taller than it is wide (a trip down a coast) sits beside the stops, not below them.
 const tall = (basemap.aspect ?? 2.1) < 1;
 const MODES = { road: 'by road', rail: 'by rail', air: 'by air', foot: 'on foot', ferry: 'by ferry (dashed)' } as const;
@@ -130,7 +150,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 			</ol>
 			{tall && (
 				<figure class="trip-overview is-tall">
-					<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
+					<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} paths={paths} />
 					<figcaption class="meta">
 						{howCaption} {credit}
 					</figcaption>
@@ -140,7 +160,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 
 		{!tall && (
 			<figure class="trip-overview">
-				<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
+				<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} paths={paths} />
 				<figcaption class="meta">
 					{howCaption} {credit}
 				</figcaption>
@@ -157,7 +177,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 					</div>
 					{c.text && <p class="chapter-text">{c.text}</p>}
 					<div class:list={['chapter-map', { 'is-tall': tall }]}>
-						<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} />
+						<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} paths={paths} />
 					</div>
 				</header>
 

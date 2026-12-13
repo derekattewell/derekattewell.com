@@ -48,8 +48,8 @@ route:
       - img_0314
       - [img_0308, img_0322]
   - place: Olympic Peninsula
-    lat: 47.97
-    lon: -123.55
+    lat: 47.969
+    lon: -123.498
     by: road
     label: above
     dates: 23–24 May

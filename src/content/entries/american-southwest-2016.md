@@ -19,11 +19,17 @@ map: american-southwest
 landmarks:
   - { name: California, lat: 35.2, lon: -119.4 }
   - { name: Utah, lat: 39.0, lon: -111.6 }
-  - { name: Arizona, lat: 35.2, lon: -112.9 }
+  - { name: Arizona, lat: 34.6, lon: -111.6 }
 route:
+  - place: Las Vegas
+    lat: 36.17
+    lon: -115.14
+    passing: true
+    label: right
   - place: Death Valley
     lat: 36.46
     lon: -116.87
+    by: road
     label: below
     dates: 22–23 Oct
     text: "Flying in at dusk, then a day in Death Valley under a heavy sky: the view down to the salt flats, the dunes, and the last light on the way out."
@@ -69,7 +75,7 @@ route:
     lon: -118.395
     by: road
     via: [[37.91, -119.257], [37.957, -119.121]]
-    label: left
+    label: right
     dates: 25 Oct
     text: "Over Tioga Pass in the morning and down the east side of the Sierra."
     rows:
@@ -96,6 +102,7 @@ route:
     lat: 37.273
     lon: -112.948
     by: road
+    via: [[37.645, -115.745], [37.615, -114.512]]
     label: left
     dates: 26–27 Oct
     text: "An afternoon climb high above Zion Canyon, and back down through a narrow slot as the light went."
@@ -139,15 +146,15 @@ route:
     lat: 36.914
     lon: -111.456
     by: road
-    label: below
+    label: left
     dates: 28 Oct
     text: "South through red rock to Lake Powell."
     rows:
       - [southwest-118, southwest-119]
       - [southwest-120, southwest-121]
   - place: Monument Valley
-    lat: 36.998
-    lon: -110.098
+    lat: 36.983
+    lon: -110.113
     by: road
     label: above
     dates: 28–29 Oct
@@ -169,7 +176,7 @@ route:
     lat: 36.057
     lon: -112.139
     by: road
-    label: below
+    label: right
     dates: 29–30 Oct
     text: "A storm rolling across the canyon on the first evening, a day hiking down below the rim, and one last sunset."
     rows:
@@ -190,6 +197,12 @@ route:
       - [southwest-162, southwest-163]
       - southwest-164
       - [southwest-165, southwest-166]
+  - place: Las Vegas
+    lat: 36.17
+    lon: -115.14
+    by: road
+    passing: true
+    label: right
 photos:
   - src: american-southwest-2016/southwest-1.jpg
     width: 4000

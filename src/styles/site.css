@@ -319,7 +319,7 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 	stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
 }
 .trip-map-leg.is-ferry { stroke-dasharray: 0.5 7; stroke-width: 2.5; }
-.trip-map-leg.is-ahead { stroke: #c6cdd5; }
+.trip-map-leg.is-ahead { stroke: #a9b3be; }
 .trip-map-reveal { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
 .will-draw .trip-map-reveal { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .is-drawn .trip-map-reveal { stroke-dashoffset: 0; transition: stroke-dashoffset 1000ms var(--ease) calc(var(--leg) * 700ms); }

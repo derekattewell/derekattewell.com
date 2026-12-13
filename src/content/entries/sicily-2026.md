@@ -28,7 +28,6 @@ route:
   - place: San Vito lo Capo
     lat: 38.175
     lon: 12.736
-    via: [[38.13, 13.17], [38.1, 13.06], [38.02, 12.96], [38.0, 12.84], [38.06, 12.71], [38.13, 12.73]]
     dates: 8–9 June
     text: A beach town at the end of a cape, under the grey wall of Monte Monaco. A long curve of white sand, very clear water, and not much to do except get in it.
     rows:
@@ -47,7 +46,6 @@ route:
   - place: Trapani
     lat: 38.017
     lon: 12.513
-    via: [[38.12, 12.72], [38.06, 12.66], [38.03, 12.57]]
     passing: true
     label: below
   - place: Levanzo
@@ -91,7 +89,6 @@ route:
   - place: Scopello
     lat: 38.072
     lon: 12.82
-    via: [[37.99, 12.64], [37.98, 12.78], [38.03, 12.86]]
     dates: 11–13 June
     text: A hamlet above the old tuna fishery and its sea stacks, and the reason for the trip. A couple of days of friends and swimming, then the wedding on the thirteenth, on a terrace over the water as the light went gold.
     rows:

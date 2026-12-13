@@ -26,8 +26,10 @@ interface Props {
 	links?: (string | undefined)[];
 	/** Names that are not stops, shown on the full map only. */
 	landmarks?: { name: string; lat: number; lon: number }[];
+	/** By route index, the way each leg went on real roads or trails, [lon, lat] (scripts/route.py). */
+	paths?: ([number, number][] | undefined)[];
 }
-const { route, map, current, variant = 'full', links = [], landmarks = [] } = Astro.props;
+const { route, map, current, variant = 'full', links = [], landmarks = [], paths = [] } = Astro.props;
 
 type Basemap = {
 	bounds: number[];
@@ -54,7 +56,10 @@ const base: Basemap = JSON.parse(
 // The view: every point of the route, padded, stretched to one shape so the
 // overview and the chapter maps line up.
 const ASPECT = base.aspect ?? 2.1;
-const pts = route.flatMap((s) => [[s.lat, s.lon], ...s.via]);
+const pts = [
+	...route.flatMap((s) => [[s.lat, s.lon], ...s.via]),
+	...paths.flatMap((p) => (p ?? []).map(([lon, lat]) => [lat, lon])),
+];
 const lats = pts.map((p) => p[0]);
 const lons = pts.map((p) => p[1]);
 const midLat = (Math.min(...lats) + Math.max(...lats)) / 2;
@@ -136,15 +141,33 @@ function arc(a: [number, number], b: [number, number]): string {
 	return `M${f(a[0])} ${f(a[1])}Q${f(c[0])} ${f(c[1])} ${f(b[0])} ${f(b[1])}`;
 }
 
+// A leg that went by real roads or trails follows them, with points closer
+// than the map can show dropped: on the full map at half the basemap's
+// spacing (the route is what the map is for), on a chapter map at the same.
+const step = variant === 'full' ? detail / 2 : detail;
+function line(p: [number, number][]): string {
+	const pts = p.map(([lon, lat]) => [X(lon), Y(lat)]);
+	const kept = [pts[0]];
+	for (const q of pts.slice(1, -1)) {
+		const r = kept[kept.length - 1];
+		if (Math.hypot(q[0] - r[0], q[1] - r[1]) >= step) kept.push(q);
+	}
+	kept.push(pts[pts.length - 1]);
+	return 'M' + kept.map(([x, y]) => `${g(x)} ${g(y)}`).join('L');
+}
+
 const legs = route.slice(1).map((stop, i) => {
 	const from = route[i];
 	const p: [number, number][] = [[from.lat, from.lon], ...stop.via, [stop.lat, stop.lon]].map(
 		([lat, lon]) => [X(lon), Y(lat)],
 	);
-	const d = stop.by === 'ferry' && stop.via.length === 0 ? arc(p[0], p[p.length - 1]) : smooth(p);
+	const path = paths[i + 1];
+	const d = path ? line(path) : stop.by === 'ferry' && stop.via.length === 0 ? arc(p[0], p[p.length - 1]) : smooth(p);
 	const done = current === undefined || i + 1 <= current;
 	return { d, by: stop.by, done, i };
 });
+// Legs still ahead go underneath, so a road taken twice shows as travelled.
+const drawn = [...legs.filter((l) => !l.done), ...legs.filter((l) => l.done)];
 
 // Numbered stops, once each: a place visited twice keeps its first number.
 let n = 0;
@@ -198,7 +221,7 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 		{roads && <path class="trip-map-road" d={roads} />}
 		{borders && <path class="trip-map-border" d={borders} />}
 		<g mask={variant === 'full' ? `url(#${uid})` : undefined}>
-			{legs.map((l) => (
+			{drawn.map((l) => (
 				<path class:list={['trip-map-leg', `is-${l.by}`, { 'is-ahead': !l.done }]} d={l.d} />
 			))}
 		</g>

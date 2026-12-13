@@ -110,8 +110,15 @@ below 1 is drawn tall and set beside the list of stops), and for a topographic m
 `scripts/relief.py` adds shaded relief and contours from the Copernicus DEM as
 one image in R2 under `maps/`. Each basemap carries its own `credit`, shown
 under the map. Stops are typed in by hand at town level; never use
-photo GPS on a map. Keep the words light and in Derek's voice, describe only
-what the photos show, and leave anything personal for him to write.
+photo GPS on a map. The line between stops follows real roads (or trails, on
+foot): `python3 scripts/route.py <slug>` routes each road and foot leg through
+its `via` waypoints over OpenStreetMap data from Overture and writes
+`src/data/routes/<slug>.json`. A via must be on the road or trail taken (a
+town on the highway, a pass); put a stop on the road or trail too, not in the
+middle of a lake. Check every leg by eye. The build fails if a stop or via no
+longer matches that file, so rerun the script after changing one. Keep the
+words light and in Derek's voice, describe only what the photos show, and
+leave anything personal for him to write.
 
 Nav items without a page are listed in `src/site.ts` with no `href` and show
 dimmed; give one an `href` once its page exists.
@@ -141,6 +148,8 @@ scripts/basemap.py          makes a coastline basemap from ISTAT boundaries (nee
 scripts/basemap-overture.py makes an inland basemap: lakes, roads, borders (needs pyarrow, shapely)
 scripts/basemap-ne.py       makes a long coastal basemap from Natural Earth (needs shapely)
 scripts/relief.py           adds a topographic relief image to a basemap (needs rasterio, matplotlib)
+scripts/route.py            routes a trip's legs along real roads and trails (needs pyarrow, shapely, networkx, pyyaml)
+src/data/routes/            one file per trip: the way each leg went, drawn by TripMap
 src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
 wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains

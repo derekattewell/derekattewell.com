@@ -56,8 +56,10 @@ const stop = z.object({
 	lon: z.number().min(-180).max(180),
 	// How the trip reached this stop from the one before.
 	by: z.enum(['road', 'ferry', 'rail', 'air', 'foot']).default('road'),
-	// Points the line bends through on the way here, [lat, lon], so a road
-	// leg stays on land.
+	// Points the way passed on the way here, [lat, lon]: a town on the road
+	// or a pass on the trail. scripts/route.py routes road and foot legs
+	// through them along real roads and trails (src/data/routes/); without
+	// that file the map bends a smooth line through them.
 	via: z.array(z.tuple([z.number(), z.number()])).default([]),
 	// Passed through: on the map, but no number and no chapter.
 	passing: z.boolean().default(false),

@@ -21,8 +21,8 @@ landmarks:
   - { name: British Columbia, lat: 50.72, lon: -116.0 }
 route:
   - place: Mount Shark
-    lat: 50.846
-    lon: -115.405
+    lat: 50.848
+    lon: -115.408
     label: below
     dates: 29–30 August
     text: "In from the Mount Shark trailhead in Kananaskis on a grey afternoon, and a first night by a lake under a pointed peak."
@@ -34,10 +34,9 @@ route:
       - [gdt-6, gdt-8]
       - [gdt-9, gdt-10, gdt-11]
   - place: Marvel Lake
-    lat: 50.878
-    lon: -115.556
+    lat: 50.883
+    lon: -115.559
     by: foot
-    via: [[50.851, -115.428], [50.862, -115.49]]
     label: right
     dates: 30–31 August
     text: "A long day of forest, creeks and very blue water, then a camp in the trees."
@@ -51,8 +50,8 @@ route:
       - [gdt-23, gdt-24]
       - [gdt-25, gdt-26]
   - place: Lake Magog
-    lat: 50.901
-    lon: -115.631
+    lat: 50.906
+    lon: -115.636
     by: foot
     via: [[50.8925, -115.5944]]
     label: left
@@ -79,8 +78,8 @@ route:
     passing: true
     label: left
   - place: Og Lake
-    lat: 50.949
-    lon: -115.632
+    lat: 50.95
+    lon: -115.636
     by: foot
     label: right
     dates: 1 September
@@ -143,8 +142,8 @@ route:
       - text: "And on to camp."
       - [gdt-139, gdt-140, gdt-141]
   - place: Egypt Lake
-    lat: 51.1
-    lon: -115.905
+    lat: 51.099
+    lon: -115.911
     by: foot
     via: [[51.08, -115.83], [51.092, -115.867]]
     label: below
@@ -197,7 +196,6 @@ route:
     lat: 51.084
     lon: -116.058
     by: foot
-    via: [[51.105, -116.02]]
     passing: true
     label: left
 photos:
