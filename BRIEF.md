@@ -134,8 +134,9 @@ genealogy interchange format, so the data can move to or from other tools.
 3. Images are resized and reformatted per screen at delivery time, from the
    originals.
 
-Video goes to Cloudflare Stream: the site's own player, no third-party
-branding or recommendations.
+Short silent clips in journal entries go to R2 beside the photos and play
+as plain video files. Longer films with sound go to Cloudflare Stream: the
+site's own player, no third-party branding or recommendations.
 
 Media never goes in git.
 
@@ -147,7 +148,7 @@ Media never goes in git.
 | framework | Astro | content-first, static by default, interactive pieces only where needed (galleries, the tree) |
 | hosting | Cloudflare | one account with Slope; preview URL per branch |
 | images | Cloudflare R2 + image transformations | cheap storage, no fees for views, sized per screen |
-| video | Cloudflare Stream | own player, no branding |
+| video | R2 for short silent clips; Cloudflare Stream for films | clips: no extra service or player, pennies to store; films: adaptive quality, own player, no branding |
 | family sign-in | Cloudflare Access, email one-time code | free at this scale, no passwords to manage; replaceable with custom sign-in if its look is not good enough |
 | repository | `derekattewell/derekattewell.com`, private | holds unlisted and family material |
 | authoring | Markdown in the repo, written with Claude | no CMS; revisit only if posting without Claude becomes a need |
@@ -216,3 +217,4 @@ Media never goes in git.
 | 2026-12-13 | The example entries are gone (Derek: real entries only). `npm run verify` instead adds two test entries from `src/content/fixtures/` (one family, one unlisted), which no other build reads, and fails if either is missing. `/journal/` lists journal entries only, each with its cover, date, place and summary |
 | 2026-12-13 | Journal joins the sidebar after Projects and opens out to list the five newest entries by a short name (`short` in the frontmatter, else the title), then "All entries", which links to `/journal/` and gives the count once the list is cut short. The entry being read is always listed, even when older, so the list stays five or six lines however long the journal gets |
 | 2026-12-13 | The Pacific Northwest opens on the figure on the dune crest against the sun at the Oregon Dunes (IMG_1424), Derek's choice; it also leads the Oregon Dunes chapter |
+| 2026-12-13 | Journal entries can hold short silent clips (Derek asked): a `video` row plays a 10 to 12 second loop at full width, muted, only while on screen, and still with controls under reduced motion. Clips are cut from the camera originals with `scripts/clip.swift` (macOS, no other software: H.264, no sound, no metadata, about 5 MB, flips upside-down GoPro footage) and stored in R2 at `<slug>/<file>` with a poster frame, not Cloudflare Stream: Derek chose R2 for clips, since it needs no subscription or player library. Stream stays the plan for longer films with sound. First five in the American Southwest: Badwater, an open road in Nevada, the Zion tunnel, the Bryce hoodoos and the Monument Valley road |

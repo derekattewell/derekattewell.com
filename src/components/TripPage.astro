@@ -8,7 +8,7 @@ import path from 'node:path';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import type { Entry } from '../lib/entries';
-import { imageSrcset, imageUrl } from '../lib/media';
+import { imageSrcset, imageUrl, mediaUrl } from '../lib/media';
 import Icon from './Icon.astro';
 import TripMap from './TripMap.astro';
 
@@ -32,11 +32,23 @@ const find = (name: string): Photo => {
 };
 const ratio = (p: Photo) => (p.width && p.height ? p.width / p.height : 1.5);
 
-type Row = { kind: 'photos'; photos: Photo[]; caption?: string } | { kind: 'text'; text: string };
+type Video = { src: string; poster?: string; alt: string; caption?: string; width: number; height: number };
+type Row =
+	| { kind: 'photos'; photos: Photo[]; caption?: string }
+	| { kind: 'text'; text: string }
+	| { kind: 'video'; video: Video };
+// Clips and their posters live in R2 beside the entry's photos, at <entry>/<file>.
 const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
 	if (typeof r === 'string') return { kind: 'photos', photos: [find(r)] };
 	if (Array.isArray(r)) return { kind: 'photos', photos: r.map(find) };
 	if ('text' in r) return { kind: 'text', text: r.text };
+	if ('video' in r) {
+		const { video, poster, ...rest } = r;
+		return {
+			kind: 'video',
+			video: { src: mediaUrl(`${entry.id}/${video}`), poster: poster && imageUrl(`${entry.id}/${poster}`, 1600), ...rest },
+		};
+	}
 	return { kind: 'photos', photos: r.photos.map(find), caption: r.caption };
 };
 // Every row fills the width, so a row taller than it is wide (a portrait on
@@ -184,6 +196,22 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 				{c.rows.map((row) =>
 					row.kind === 'text' ? (
 						<p class="trip-note">{row.text}</p>
+					) : row.kind === 'video' ? (
+						<figure class="trip-row trip-video">
+							<video
+								src={row.video.src}
+								poster={row.video.poster}
+								width={row.video.width}
+								height={row.video.height}
+								aria-label={row.video.alt}
+								muted
+								loop
+								playsinline
+								preload="metadata"
+								data-clip
+							/>
+							{row.video.caption && <figcaption>{row.video.caption}</figcaption>}
+						</figure>
 					) : (
 						<figure
 							class="trip-row"
@@ -264,6 +292,25 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 			m.classList.add('will-draw');
 			io.observe(m);
 		}
+	}
+
+	// Clips play silently on a loop while on screen and pause when scrolled
+	// away. Under reduced motion they stay still, with controls to play them.
+	const clips = document.querySelectorAll<HTMLVideoElement>('[data-clip]');
+	if (still || !('IntersectionObserver' in window)) {
+		for (const v of clips) v.controls = true;
+	} else {
+		const watch = new IntersectionObserver(
+			(seen) => {
+				for (const e of seen) {
+					const v = e.target as HTMLVideoElement;
+					if (e.isIntersecting) v.play().catch(() => (v.controls = true));
+					else v.pause();
+				}
+			},
+			{ threshold: 0.25 },
+		);
+		for (const v of clips) watch.observe(v);
 	}
 
 	// The slideshow: any photo opens it at that photo, and it steps through

@@ -427,6 +427,7 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .trip-row img { display: block; width: 100%; height: auto; background: var(--wash); }
 .trip-photo { display: block; cursor: zoom-in; }
 .trip-photo:focus-visible { outline-offset: 2px; }
+.trip-video video { display: block; width: 100%; height: auto; background: var(--wash); }
 .trip-row figcaption { margin: 0.65rem 0 1.75rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
 .trip-note {
 	max-width: 32rem;

@@ -10,8 +10,8 @@ conflicts with it, say so and settle it in the brief before building.
 
 Rules that hold everywhere:
 
-- Media (photos, video) never goes in git. Originals live in R2, video in
-  Cloudflare Stream.
+- Media (photos, video) never goes in git. Photos and short clips live in R2;
+  longer films with sound will go to Cloudflare Stream.
 - Family data and anything with `visibility: family` must never be served
   publicly. Living relatives are family-only by default.
 - A published URL never changes.
@@ -66,6 +66,43 @@ Storage: R2 bucket `derekattewell-media`, served at media.derekattewell.com.
 Keys are `<entry-slug>/<filename>`. Sizes are made on request through
 `/cdn-cgi/image/` (see `src/lib/media.ts`); never store resized copies.
 Nothing family-only goes in this bucket: it is public.
+
+## Video
+
+Footage lives on Derek's drive `/Volumes/VIDEO 2TB`, mostly under
+`Originals (working)/` (for example `Southwest GOPRO`). GoPro dates are wrong
+(the camera clock was never set), so match clips to stops by what they show.
+To browse, grab frames from each clip with AVFoundation rather than opening
+the files whole; they run to gigabytes.
+
+A trip chapter can hold a short silent clip as a row:
+
+```yaml
+- video: zion-tunnel.mp4
+  poster: zion-tunnel.jpg
+  alt: "What the clip shows, for screen readers."
+  caption: "Optional, light, in Derek's voice."
+```
+
+It plays muted on a loop at full width while on screen. Cut it from the
+original with:
+
+```bash
+swift scripts/clip.swift <original> <out.mp4> --start <s> --duration <s> [--flip]
+```
+
+H.264 at 1920 wide, 4 Mbps, 30 fps, no sound and no metadata, about 5 MB for
+12 seconds; `--flip` turns upside-down hood-mounted GoPro footage the right
+way up. It also writes `<out>.jpg`, the first frame, as the poster. Keep clips
+to about 10 to 12 seconds. Upload both to R2 under the entry's slug:
+
+```bash
+npx wrangler r2 object put derekattewell-media/<slug>/<file> --file <file> --content-type video/mp4 --cache-control "public, max-age=31536000, immutable" --remote
+```
+
+(`image/jpeg` for the poster.) Uploads are cached for a year, so a re-cut
+clip gets a new file name. Clips are served as they are (`mediaUrl` in
+`src/lib/media.ts`), and posters are resized like photos.
 
 ## Previews
 
@@ -136,6 +173,7 @@ src/content/fixtures/       test entries for npm run verify only
 src/lib/entries.ts          the only place that decides which entries a page may use
 src/lib/media.ts            photo key -> resized URL and srcset
 scripts/photos.mjs          strip metadata, upload to R2, write the photo list
+scripts/clip.swift          cut a short silent web clip and poster from a video original (macOS)
 src/pages/[slug].astro      public and unlisted entries, at /<slug>/
 src/pages/family/           family entries, at /family/<slug>/, behind sign-in
 src/pages/sitemap.xml.ts    public entries only

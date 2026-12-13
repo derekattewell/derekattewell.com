@@ -10,6 +10,11 @@ export function imageUrl(key: string, width: number): string {
 	return `${BASE}/cdn-cgi/image/width=${width},quality=82,format=auto,fit=scale-down/${key}`;
 }
 
+/** A file in R2 as it was uploaded, not resized: video clips. */
+export function mediaUrl(key: string): string {
+	return `${BASE}/${key}`;
+}
+
 const LARGEST = WIDTHS[WIDTHS.length - 1];
 
 /**

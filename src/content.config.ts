@@ -48,6 +48,17 @@ const row = z.union([
 	z.object({ photos: z.array(z.string()).min(1), caption: z.string().optional() }),
 	// A line of text between photos.
 	z.object({ text: z.string() }),
+	// A short silent clip that plays on a loop, full width, like a photo that
+	// moves. `video` and `poster` are file names in R2 under the entry's slug,
+	// made with scripts/clip.swift (see CLAUDE.md, Video).
+	z.object({
+		video: z.string(),
+		poster: z.string().optional(),
+		alt: z.string(),
+		caption: z.string().optional(),
+		width: z.number().int().positive().default(1920),
+		height: z.number().int().positive().default(1080),
+	}),
 ]);
 // Coordinates on a public map are town-level, written by hand. Never photo GPS.
 const stop = z.object({
