@@ -299,6 +299,12 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 .trip-map-base { display: block; width: 100%; height: auto; overflow: hidden; }
 .trip-map-land { fill: #eef1f4; stroke: #c6cdd5; stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .trip-map-water { fill: var(--paper); stroke: #c6cdd5; stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.has-relief .trip-map-water { fill: #dbe5ee; stroke: #a9bccd; }
+.has-relief .trip-map-road { stroke: #c4ccd4; }
+.has-relief .trip-map-border { stroke: #6b7683; stroke-width: 1; }
+.has-relief .trip-map-name,
+.has-relief .trip-map-landmark,
+.has-relief .trip-map-scale span { text-shadow: 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper); }
 .trip-map-road { fill: none; stroke: #d3d9df; stroke-width: 1.25; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .trip-map-border { fill: none; stroke: #8b96a3; stroke-width: 0.75; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 .trip-map-leg {

@@ -4,6 +4,7 @@
 // readable size at any width. Coordinates are town-level, from the entry.
 import fs from 'node:fs';
 import path from 'node:path';
+import { imageUrl } from '../lib/media';
 
 type Stop = {
 	place: string;
@@ -41,6 +42,8 @@ type Basemap = {
 	aspect?: number;
 	/** Margin around the route, as a share of its width. */
 	pad?: number;
+	/** A topographic image (scripts/relief.py) in R2, laid under everything, and its box. */
+	relief?: { src: string; bounds: number[]; width: number; height: number };
 };
 const base: Basemap = JSON.parse(
 	fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8'),
@@ -97,6 +100,13 @@ function draw(rings: number[][][] = [], close = true) {
 	return d;
 }
 const land = draw(base.land);
+// One size for every map on the page, so the browser fetches it once.
+const relief = base.relief?.src
+	? (() => {
+			const [w, so, e, no] = base.relief.bounds;
+			return { href: imageUrl(base.relief.src, 1600), x: X(w), y: Y(no), w: X(e) - X(w), h: Y(so) - Y(no) };
+		})()
+	: undefined;
 const water = draw(base.water);
 const roads = draw(base.roads, false);
 const borders = draw(base.borders, false);
@@ -161,7 +171,7 @@ const inset = {
 const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}${current ?? 'all'}`;
 ---
 
-<div class:list={['trip-map', `trip-map--${variant}`]} data-trip-map={variant === 'full' ? '' : undefined}>
+<div class:list={['trip-map', `trip-map--${variant}`, { 'has-relief': relief }]} data-trip-map={variant === 'full' ? '' : undefined}>
 	<svg class="trip-map-base" viewBox={`0 0 ${W} ${f(H)}`} aria-hidden="true" focusable="false">
 		{variant === 'full' && (
 			<defs>
@@ -171,6 +181,9 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 			</defs>
 		)}
 		{land && <path class="trip-map-land" d={land} />}
+		{relief && (
+			<image class="trip-map-relief" href={relief.href} x={f(relief.x)} y={f(relief.y)} width={f(relief.w)} height={f(relief.h)} preserveAspectRatio="none" />
+		)}
 		{water && <path class="trip-map-water" d={water} />}
 		{roads && <path class="trip-map-road" d={roads} />}
 		{borders && <path class="trip-map-border" d={borders} />}
