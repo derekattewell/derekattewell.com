@@ -30,7 +30,8 @@ route:
     dates: 19 May
     text: "A grey day by the water: boats, towers, and the rock off the seawall."
     rows:
-      - [img_9921, img_9953]
+      - [img_9914, img_9921]
+      - img_9953
   - place: Seattle
     lat: 47.606
     lon: -122.332
@@ -39,7 +40,8 @@ route:
     dates: 22 May
     text: "An evening on the grass, looking back at the city."
     rows:
-      - [img_0308, img_0314]
+      - img_0314
+      - [img_0308, img_0322]
   - place: Olympic Peninsula
     lat: 47.97
     lon: -123.55
@@ -73,8 +75,9 @@ route:
       - [img_0734, img_0742]
       - img_0757
       - [img_0772, img_0783]
-      - [img_0787, img_0838]
-      - [img_0746, img_0851]
+      - [img_0787, img_0793]
+      - [img_0838, img_0851]
+      - img_0746
   - place: Cannon Beach
     lat: 45.892
     lon: -123.961
@@ -110,8 +113,14 @@ route:
     lat: 45.515
     lon: -122.679
     by: road
-    passing: true
-    label: left
+    label: below
+    dates: 26 May
+    text: "An afternoon among the rhododendrons, and a portrait of everyone."
+    rows:
+      - [img_3760, img_3771]
+      - [img_3792, img_3801]
+      - [img_3820, img_3834, img_3845]
+      - img_3852
   - place: Cape Perpetua
     lat: 44.281
     lon: -124.108
@@ -123,7 +132,7 @@ route:
       - img_1288
       - [img_1223, img_1229]
       - [img_1255, img_1350]
-      - img_1311
+      - [img_1311, img_1363]
       - [img_1318, img_1322]
   - place: Oregon Dunes
     lat: 43.8
@@ -224,6 +233,14 @@ route:
       - [img_2537, img_2551, img_2558]
       - img_2579
 photos:
+  - src: pacific-northwest-2018/img_9914.jpg
+    width: 4000
+    height: 2667
+    alt: "A man with glasses in front of the marina, apartment towers behind."
+    taken: "2018-05-19"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.8 II"
+    settings: "50mm · f/2.2 · 1/2500s · ISO 100"
   - src: pacific-northwest-2018/img_9921.jpg
     width: 4000
     height: 2667
@@ -240,14 +257,6 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "47mm · f/9 · 1/200s · ISO 100"
-  - src: pacific-northwest-2018/img_0308.jpg
-    width: 4000
-    height: 2667
-    alt: "The Seattle skyline across the water, small boats out on the lake."
-    taken: "2018-05-22"
-    camera: "Canon EOS 6D"
-    lens: "EF24-105mm f/4L IS USM"
-    settings: "73mm · f/9 · 1/100s · ISO 100"
   - src: pacific-northwest-2018/img_0314.jpg
     width: 4000
     height: 2667
@@ -256,6 +265,22 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "65mm · f/9 · 1/60s · ISO 125"
+  - src: pacific-northwest-2018/img_0308.jpg
+    width: 4000
+    height: 2667
+    alt: "The Seattle skyline across the water, small boats out on the lake."
+    taken: "2018-05-22"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "73mm · f/9 · 1/100s · ISO 100"
+  - src: pacific-northwest-2018/img_0322.jpg
+    width: 4000
+    height: 2667
+    alt: "Three friends talking in the sun, the water behind them."
+    taken: "2018-05-22"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "105mm · f/4 · 1/400s · ISO 100"
   - src: pacific-northwest-2018/img_0462.jpg
     width: 4000
     height: 2667
@@ -512,6 +537,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/60s · ISO 100"
+  - src: pacific-northwest-2018/img_0793.jpg
+    width: 4000
+    height: 2667
+    alt: "Two people together on the beach, a tree-topped island behind."
+    taken: "2018-05-24"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "65mm · f/4 · 1/400s · ISO 100"
   - src: pacific-northwest-2018/img_0838.jpg
     width: 4000
     height: 2667
@@ -520,14 +553,6 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "60mm · f/4 · 1/640s · ISO 100"
-  - src: pacific-northwest-2018/img_0746.jpg
-    width: 4000
-    height: 2667
-    alt: "The group together on the wide beach, sea stacks behind."
-    taken: "2018-05-24"
-    camera: "Canon EOS 6D"
-    lens: "EF24-105mm f/4L IS USM"
-    settings: "24mm · f/9 · 1/80s · ISO 100"
   - src: pacific-northwest-2018/img_0851.jpg
     width: 4000
     height: 2667
@@ -536,6 +561,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "28mm · f/9 · 1/80s · ISO 100"
+  - src: pacific-northwest-2018/img_0746.jpg
+    width: 4000
+    height: 2667
+    alt: "The group together on the wide beach, sea stacks behind."
+    taken: "2018-05-24"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "24mm · f/9 · 1/80s · ISO 100"
   - src: pacific-northwest-2018/img_0917.jpg
     width: 4000
     height: 2667
@@ -736,6 +769,70 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/80s · ISO 100"
+  - src: pacific-northwest-2018/img_3760.jpg
+    width: 4000
+    height: 2667
+    alt: "A woman smiling in front of purple rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2 · 1/800s · ISO 100"
+  - src: pacific-northwest-2018/img_3771.jpg
+    width: 4000
+    height: 2667
+    alt: "The same woman, further back, among the rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2 · 1/800s · ISO 100"
+  - src: pacific-northwest-2018/img_3792.jpg
+    width: 4000
+    height: 2667
+    alt: "A woman with long hair smiling in front of the rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2 · 1/800s · ISO 100"
+  - src: pacific-northwest-2018/img_3801.jpg
+    width: 4000
+    height: 2667
+    alt: "A man and a woman together in front of the rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2.2 · 1/640s · ISO 100"
+  - src: pacific-northwest-2018/img_3820.jpg
+    width: 4000
+    height: 2667
+    alt: "A man and a woman with glasses side by side in front of the flowers."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2.2 · 1/500s · ISO 100"
+  - src: pacific-northwest-2018/img_3834.jpg
+    width: 2667
+    height: 4000
+    alt: "The same two, arm in arm under a wall of purple rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2.2 · 1/400s · ISO 100"
+  - src: pacific-northwest-2018/img_3845.jpg
+    width: 4000
+    height: 2667
+    alt: "A woman with glasses smiling in front of the flowers."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2.2 · 1/500s · ISO 100"
+  - src: pacific-northwest-2018/img_3852.jpg
+    width: 4000
+    height: 2667
+    alt: "A man and a woman arm in arm in front of the rhododendrons."
+    taken: "2018-05-26"
+    camera: "Canon EOS 6D"
+    lens: "EF50mm f/1.4 USM"
+    settings: "50mm · f/2.2 · 1/800s · ISO 100"
   - src: pacific-northwest-2018/img_1288.jpg
     width: 4000
     height: 2667
@@ -784,6 +881,14 @@ photos:
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4.5 · 1/4000s · ISO 800"
+  - src: pacific-northwest-2018/img_1363.jpg
+    width: 4000
+    height: 2667
+    alt: "A man in sunglasses laughing on a grassy slope."
+    taken: "2018-05-27"
+    camera: "Canon EOS 6D"
+    lens: "EF24-105mm f/4L IS USM"
+    settings: "105mm · f/5.6 · 1/4000s · ISO 1600"
   - src: pacific-northwest-2018/img_1318.jpg
     width: 4000
     height: 2667
