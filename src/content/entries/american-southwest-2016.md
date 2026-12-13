@@ -37,8 +37,8 @@ route:
     rows:
       - [southwest-1, southwest-2]
       - [southwest-3, southwest-4]
-      - video: dv-badwater.mp4
-        poster: dv-badwater.jpg
+      - video: dv-badwater-film.mp4
+        poster: dv-badwater-film.jpg
         alt: "Two of us walking across the white salt flats under a heavy grey sky, filmed at arm's length."
         caption: "Out on the salt flats."
       - [southwest-5, southwest-6]
@@ -96,8 +96,8 @@ route:
     rows:
       - southwest-52
       - [southwest-53, southwest-55]
-      - video: nv-open-road.mp4
-        poster: nv-open-road.jpg
+      - video: nv-open-road-film.mp4
+        poster: nv-open-road-film.jpg
         alt: "A straight two-lane road running to the horizon through flat sagebrush under a clear sky, filmed from the hood."
         caption: "Open road across Nevada."
       - [southwest-56, southwest-57]
@@ -129,8 +129,8 @@ route:
       - [southwest-84, southwest-85]
       - [southwest-87, southwest-88]
       - [southwest-89, southwest-90]
-      - video: zion-tunnel.mp4
-        poster: zion-tunnel.jpg
+      - video: zion-tunnel-film.mp4
+        poster: zion-tunnel-film.jpg
         alt: "Driving through a long dark tunnel, light coming through openings in the rock wall, then out into daylight."
         caption: "Out of the canyon through the tunnel."
   - place: Bryce Canyon
@@ -143,8 +143,8 @@ route:
     rows:
       - southwest-91
       - [southwest-92, southwest-93]
-      - video: bryce-hoodoos.mp4
-        poster: bryce-hoodoos.jpg
+      - video: bryce-hoodoos-film.mp4
+        poster: bryce-hoodoos-film.jpg
         alt: "A hiker walking a dusty trail between pale hoodoo walls and tall firs."
         caption: "On the trail among the hoodoos."
       - [southwest-94, southwest-95]
@@ -183,8 +183,8 @@ route:
       - southwest-127
       - [southwest-129, southwest-130]
       - text: "Up early for sunrise over the Mittens."
-      - video: mv-valley-drive.mp4
-        poster: mv-valley-drive.jpg
+      - video: mv-valley-drive-film.mp4
+        poster: mv-valley-drive-film.jpg
         alt: "Driving the dirt road through the valley toward the Mittens, with the low sun ahead."
         caption: "The valley road in the morning, from the hood of the car."
       - [southwest-131, southwest-132]

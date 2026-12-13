@@ -70,8 +70,9 @@ Nothing family-only goes in this bucket: it is public.
 ## Video
 
 Footage lives on Derek's drive `/Volumes/VIDEO 2TB`, mostly under
-`Originals (working)/` (for example `Southwest GOPRO`). GoPro dates are wrong
-(the camera clock was never set), so match clips to stops by what they show.
+`Originals (working)/` (for example `Southwest GOPRO`). The Southwest GoPro dates
+are wrong (the camera clock was never set), so match those clips to stops by
+what they show; the PNW GoPro (GX files, 4K HEVC) has correct dates.
 To browse, grab frames from each clip with AVFoundation rather than opening
 the files whole; they run to gigabytes.
 
@@ -90,6 +91,15 @@ original with:
 ```bash
 swift scripts/clip.swift <original> <out.mp4> --start <s> --duration <s> [--flip]
 ```
+
+Every clip is graded in the same pass, in the site's look, `film` (Derek chose it
+on 2026-12-13 to match his photo edits): a white-balance and tone correction
+measured once per clip, then softer contrast, lifted blacks, quieter colour,
+and blues moved toward teal and muted. The look is defined in `LOOKS` at the
+top of the script; `--look none` keeps the camera's colour, `--lut f.cube`
+adds a LUT exported from Final Cut Pro or Lightroom, and `--still` writes just
+the graded frame at `--start`, to compare looks. Any change to the look means
+re-cutting every clip under new file names (the cache, below).
 
 H.264 at 1920 wide, 4 Mbps, 30 fps, no sound and no metadata, about 5 MB for
 12 seconds; `--flip` turns upside-down hood-mounted GoPro footage the right

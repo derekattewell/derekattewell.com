@@ -33,8 +33,8 @@ route:
     rows:
       - [img_9914, img_9921]
       - img_9953
-      - video: vancouver-seawall.mp4
-        poster: vancouver-seawall.jpg
+      - video: vancouver-seawall-film.mp4
+        poster: vancouver-seawall-film.jpg
         alt: "Cycling the seawall under a grey sky, the cliff on one side and the water on the other, toward the rock standing off the shore."
         caption: "Round the seawall by bike."
       - text: "The next evening, Bram and Susie's wedding, out on the river."
@@ -50,10 +50,14 @@ route:
     dates: 22 May
     text: "An evening on the grass, looking back at the city."
     rows:
+      - video: pike-place.mp4
+        poster: pike-place.jpg
+        alt: "Through the crowds at Pike Place Market, past the fish counters and the stalls of fruit and vegetables."
+        caption: "Pike Place, earlier in the day."
       - img_0314
       - [img_0308, img_0322]
-      - video: seattle-gas-works.mp4
-        poster: seattle-gas-works.jpg
+      - video: seattle-gas-works-film.mp4
+        poster: seattle-gas-works-film.jpg
         alt: "Sitting on a grassy hill above the lake, people scattered on the grass below and the city skyline across the water."
         caption: "On the grass, looking back at the city."
   - place: Olympic Peninsula
@@ -66,8 +70,8 @@ route:
     rows:
       - img_0462
       - [img_0361, img_0382]
-      - video: hurricane-ridge.mp4
-        poster: hurricane-ridge.jpg
+      - video: hurricane-ridge-film.mp4
+        poster: hurricane-ridge-film.jpg
         alt: "A dirt trail along a grassy ridge, snow-streaked mountains beyond and big clouds overhead."
         caption: "Along the ridge."
       - [img_0392, img_0399, img_0404]
@@ -77,10 +81,18 @@ route:
       - [img_0493, img_0519]
       - img_0510
       - text: "Down into the forest for the evening, and a first night in the tent."
+      - video: forest-camp.mp4
+        poster: forest-camp.jpg
+        alt: "Looking up from the campsite at tall mossy trees, low sun coming through the forest."
+        caption: "Camp among the big trees."
       - [img_0563-edit, img_0581-edit]
       - [img_0593, img_0615]
       - text: "And in the morning, the falls in the rainforest."
       - [img_0618, img_0627, img_0640]
+      - video: sol-duc-falls.mp4
+        poster: sol-duc-falls.jpg
+        alt: "Looking over a wooden railing into a misty gorge, a waterfall pouring through the green forest."
+        caption: "Sol Duc Falls."
       - [img_0652, img_0661, img_0732]
   - place: Ruby Beach
     lat: 47.71
@@ -92,8 +104,8 @@ route:
     rows:
       - [img_0734, img_0742]
       - img_0757
-      - video: ruby-beach.mp4
-        poster: ruby-beach.jpg
+      - video: ruby-beach-film.mp4
+        poster: ruby-beach-film.jpg
         alt: "Walking across the wide flat sand at low tide toward the sea stacks, in bright sun."
         caption: "Out across the beach at low tide."
       - [img_0772, img_0783]
@@ -109,6 +121,10 @@ route:
     dates: 24 May
     text: "South into Oregon, and a grey evening under Haystack Rock."
     rows:
+      - video: astoria-bridge.mp4
+        poster: astoria-bridge.jpg
+        alt: "Driving across the green steel arches of the Astoria bridge under a grey sky."
+        caption: "Over the Columbia into Oregon."
       - img_0917
       - [img_0866, img_0894]
       - [img_0882, img_0902]
@@ -127,6 +143,10 @@ route:
       - [img_1025, img_1042]
       - [img_1065, img_1069]
       - [img_1078, img_1088, img_1096]
+      - video: gorge-falls-trail.mp4
+        poster: gorge-falls-trail.jpg
+        alt: "Following a friend over rocks to the foot of a tall waterfall in the sun, a thinner fall beside it."
+        caption: "Down to the foot of the falls."
       - [img_1102, img_1118]
       - text: "Mount Hood, and the evening on the river."
       - img_1183
@@ -139,8 +159,16 @@ route:
     dates: 26 May
     text: "An afternoon among the rhododendrons, and a portrait of everyone."
     rows:
+      - video: portland-waterfront.mp4
+        poster: portland-waterfront.jpg
+        alt: "Riding orange hire bikes along the riverside path, the river and a bridge beyond."
+        caption: "Along the waterfront by bike."
       - [img_3760, img_3771]
       - [img_3792, img_3801]
+      - video: japanese-garden.mp4
+        poster: japanese-garden.jpg
+        alt: "A path of stepping stones beside a still pond, friends walking ahead through maples and moss."
+        caption: "The Japanese Garden."
       - [img_3820, img_3834, img_3845]
       - img_3852
   - place: Cape Perpetua
@@ -153,13 +181,17 @@ route:
     rows:
       - img_1288
       - [img_1223, img_1229]
-      - video: cape-perpetua.mp4
-        poster: cape-perpetua.jpg
+      - video: cape-perpetua-film.mp4
+        poster: cape-perpetua-film.jpg
         alt: "The sea surging white into a channel in the black rock."
         caption: "The sea pouring in."
       - [img_1255, img_1350]
       - [img_1311, img_1363]
       - [img_1318, img_1322]
+      - video: coast-highway.mp4
+        poster: coast-highway.jpg
+        alt: "Driving the coast road south in bright sun, a green headland on one side and the sea on the other."
+        caption: "South down the coast road."
   - place: Oregon Dunes
     lat: 43.8
     lon: -124.12
@@ -170,8 +202,8 @@ route:
     rows:
       - img_1424
       - [img_1373, img_1377]
-      - video: oregon-dunes.mp4
-        poster: oregon-dunes.jpg
+      - video: oregon-dunes-film.mp4
+        poster: oregon-dunes-film.jpg
         alt: "Following a figure across rippled sand into the sun, long shadows trailing behind."
         caption: "Across the dunes."
       - [img_1396, img_1399]
@@ -186,8 +218,8 @@ route:
     rows:
       - img_1494
       - [img_1528, img_1535]
-      - video: sunset-bay.mp4
-        poster: sunset-bay.jpg
+      - video: sunset-bay-film.mp4
+        poster: sunset-bay-film.jpg
         alt: "Walking along the water's edge at sunset, the bay and the dark headlands beyond."
         caption: "Along the water at sunset."
       - [img_1563, img_1572]
@@ -196,6 +228,10 @@ route:
       - [img_1639, img_1640, img_1650]
       - text: "The next morning."
       - [img_1660, img_1673, img_1677]
+      - video: sunset-bay-morning.mp4
+        poster: sunset-bay-morning.jpg
+        alt: "Climbing over rocks and along a sculpted sandstone ledge beside the water, toward the beach."
+        caption: "Over the rocks in the morning."
       - [img_1675, img_1689]
       - [img_1707, img_1713]
       - [img_1727, img_1730]
@@ -210,11 +246,15 @@ route:
     rows:
       - img_1739
       - [img_1762, img_1767]
-      - video: boardman-arch.mp4
-        poster: boardman-arch.jpg
+      - video: boardman-arch-film.mp4
+        poster: boardman-arch-film.jpg
         alt: "Looking down from the cliff top at a tree-covered sea stack and arches, green water surging below."
         caption: "From the cliff top."
       - [img_1784, img_1831]
+      - video: boardman-sea-stacks.mp4
+        poster: boardman-sea-stacks.jpg
+        alt: "Looking down from a cliff edge to sea stacks standing in the white surf below."
+        caption: "Sea stacks from the cliff edge."
       - [img_1799, img_1818, img_1827]
   - place: Prairie Creek
     lat: 41.36
@@ -224,10 +264,14 @@ route:
     dates: 28–29 May
     text: "Elk in the meadow at dusk, then in among the redwoods."
     rows:
+      - video: redwood-highway.mp4
+        poster: redwood-highway.jpg
+        alt: "Driving the highway through tall redwoods, sun breaking through overhead."
+        caption: "Into the redwoods."
       - [img_1847, img_1857]
       - [img_1877, img_1898, img_1914]
-      - video: prairie-creek.mp4
-        poster: prairie-creek.jpg
+      - video: prairie-creek-film.mp4
+        poster: prairie-creek-film.jpg
         alt: "Walking a trail through ferns among the redwoods, then looking up into the canopy."
         caption: "In among the redwoods."
       - [img_1929, img_1952]
@@ -244,10 +288,18 @@ route:
     dates: 29 May
     text: "Into California, foggy at first, then a beach of sea glass."
     rows:
+      - video: avenue-of-giants.mp4
+        poster: avenue-of-giants.jpg
+        alt: "Driving the narrow road between giant redwoods."
+        caption: "The Avenue of the Giants."
       - img_2135
       - [img_2170, img_2180]
       - [img_2187, img_2198, img_2205]
       - [img_2207, img_2213]
+      - video: coast-road.mp4
+        poster: coast-road.jpg
+        alt: "Driving a winding coast road through dry grass and cypress trees, the sea in glimpses."
+        caption: "On down the coast."
   - place: Sonoma Coast
     lat: 38.45
     lon: -123.12
@@ -257,9 +309,13 @@ route:
     text: "Down the coast road into the evening haze."
     rows:
       - [img_2218, img_2232]
+      - video: sonoma-shore.mp4
+        poster: sonoma-shore.jpg
+        alt: "Looking out over honeycombed sandstone to a blue sea and white surf."
+        caption: "The rocks along the shore."
       - [img_2239, img_2254]
-      - video: sonoma-road.mp4
-        poster: sonoma-road.jpg
+      - video: sonoma-road-film.mp4
+        poster: sonoma-road-film.jpg
         alt: "Driving a quiet road through golden hills in the evening light."
         caption: "Evening on the road."
       - [img_2270, img_2284]
@@ -274,11 +330,15 @@ route:
     rows:
       - img_2322
       - [img_2332, img_2359]
-      - video: golden-gate.mp4
-        poster: golden-gate.jpg
+      - video: golden-gate-film.mp4
+        poster: golden-gate-film.jpg
         alt: "Driving across the Golden Gate Bridge toward a tower under a clear blue sky."
         caption: "Across the Golden Gate."
       - [img_2377, img_2380, img_2402]
+      - video: lombard-street.mp4
+        poster: lombard-street.jpg
+        alt: "Cars winding down the brick bends of Lombard Street between the flower beds, the city beyond."
+        caption: "Down Lombard Street."
       - img_2446
       - [img_2537, img_2551, img_2558]
       - img_2579
