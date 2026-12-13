@@ -7,14 +7,14 @@ date: 2018-05-19
 place: Pacific Northwest
 draft: false
 cover:
-  src: pacific-northwest-2018/img_0462.jpg
+  src: pacific-northwest-2018/img_1424.jpg
   width: 4000
   height: 2667
-  alt: "Two hikers small on a ridge path below a long wall of snowy Olympic peaks."
-  taken: "2018-05-23"
+  alt: "A figure on a dune crest against the sun, their long shadow across the ripples."
+  taken: "2018-05-27"
   camera: "Canon EOS 6D"
   lens: "EF24-105mm f/4L IS USM"
-  settings: "95mm · f/9 · 1/100s · ISO 125"
+  settings: "24mm · f/10 · 1/200s · ISO 100"
 map: pacific-coast
 # Names on the map that are not stops.
 landmarks:
