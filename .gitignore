@@ -8,3 +8,5 @@ dist/
 .DS_Store
 .verify/
 .preview/
+# Clips under review before upload to R2 (see CLAUDE.md, Video). Media never goes in git.
+public/local-media/

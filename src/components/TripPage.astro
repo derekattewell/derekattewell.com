@@ -38,6 +38,12 @@ type Row =
 	| { kind: 'text'; text: string }
 	| { kind: 'video'; video: Video };
 // Clips and their posters live in R2 beside the entry's photos, at <entry>/<file>.
+// In development a copy in public/local-media/<entry>/ (never in git) wins, so
+// new clips can be reviewed before they are uploaded.
+const local = (file: string) =>
+	import.meta.env.DEV && fs.existsSync(path.join(process.cwd(), 'public/local-media', entry.id, file))
+		? `/local-media/${entry.id}/${file}`
+		: undefined;
 const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
 	if (typeof r === 'string') return { kind: 'photos', photos: [find(r)] };
 	if (Array.isArray(r)) return { kind: 'photos', photos: r.map(find) };
@@ -46,7 +52,11 @@ const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
 		const { video, poster, ...rest } = r;
 		return {
 			kind: 'video',
-			video: { src: mediaUrl(`${entry.id}/${video}`), poster: poster && imageUrl(`${entry.id}/${poster}`, 1600), ...rest },
+			video: {
+				src: local(video) ?? mediaUrl(`${entry.id}/${video}`),
+				poster: poster && (local(poster) ?? imageUrl(`${entry.id}/${poster}`, 1600)),
+				...rest,
+			},
 		};
 	}
 	return { kind: 'photos', photos: r.photos.map(find), caption: r.caption };

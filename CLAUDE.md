@@ -94,7 +94,10 @@ swift scripts/clip.swift <original> <out.mp4> --start <s> --duration <s> [--flip
 H.264 at 1920 wide, 4 Mbps, 30 fps, no sound and no metadata, about 5 MB for
 12 seconds; `--flip` turns upside-down hood-mounted GoPro footage the right
 way up. It also writes `<out>.jpg`, the first frame, as the poster. Keep clips
-to about 10 to 12 seconds. Upload both to R2 under the entry's slug:
+to about 10 to 12 seconds. Write them to `public/local-media/<slug>/` first
+(ignored by git): in `npm run dev` a clip found there is played instead of the
+R2 copy, so Derek can review new clips before they are public. Once he
+approves, upload both to R2 under the entry's slug and delete the local copies:
 
 ```bash
 npx wrangler r2 object put derekattewell-media/<slug>/<file> --file <file> --content-type video/mp4 --cache-control "public, max-age=31536000, immutable" --remote

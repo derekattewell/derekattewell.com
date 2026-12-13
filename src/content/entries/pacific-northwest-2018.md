@@ -33,6 +33,10 @@ route:
     rows:
       - [img_9914, img_9921]
       - img_9953
+      - video: vancouver-seawall.mp4
+        poster: vancouver-seawall.jpg
+        alt: "Cycling the seawall under a grey sky, the cliff on one side and the water on the other, toward the rock standing off the shore."
+        caption: "Round the seawall by bike."
       - text: "The next evening, Bram and Susie's wedding, out on the river."
       - [bram-14, bram-17]
       - bram-19
@@ -48,6 +52,10 @@ route:
     rows:
       - img_0314
       - [img_0308, img_0322]
+      - video: seattle-gas-works.mp4
+        poster: seattle-gas-works.jpg
+        alt: "Sitting on a grassy hill above the lake, people scattered on the grass below and the city skyline across the water."
+        caption: "On the grass, looking back at the city."
   - place: Olympic Peninsula
     lat: 47.969
     lon: -123.498
@@ -58,6 +66,10 @@ route:
     rows:
       - img_0462
       - [img_0361, img_0382]
+      - video: hurricane-ridge.mp4
+        poster: hurricane-ridge.jpg
+        alt: "A dirt trail along a grassy ridge, snow-streaked mountains beyond and big clouds overhead."
+        caption: "Along the ridge."
       - [img_0392, img_0399, img_0404]
       - [img_0415, img_0423]
       - [img_0434, img_0459]
@@ -80,6 +92,10 @@ route:
     rows:
       - [img_0734, img_0742]
       - img_0757
+      - video: ruby-beach.mp4
+        poster: ruby-beach.jpg
+        alt: "Walking across the wide flat sand at low tide toward the sea stacks, in bright sun."
+        caption: "Out across the beach at low tide."
       - [img_0772, img_0783]
       - [img_0787, img_0793]
       - [img_0838, img_0851]
@@ -137,6 +153,10 @@ route:
     rows:
       - img_1288
       - [img_1223, img_1229]
+      - video: cape-perpetua.mp4
+        poster: cape-perpetua.jpg
+        alt: "The sea surging white into a channel in the black rock."
+        caption: "The sea pouring in."
       - [img_1255, img_1350]
       - [img_1311, img_1363]
       - [img_1318, img_1322]
@@ -150,6 +170,10 @@ route:
     rows:
       - img_1424
       - [img_1373, img_1377]
+      - video: oregon-dunes.mp4
+        poster: oregon-dunes.jpg
+        alt: "Following a figure across rippled sand into the sun, long shadows trailing behind."
+        caption: "Across the dunes."
       - [img_1396, img_1399]
       - [img_1379, img_1452]
   - place: Sunset Bay
@@ -162,6 +186,10 @@ route:
     rows:
       - img_1494
       - [img_1528, img_1535]
+      - video: sunset-bay.mp4
+        poster: sunset-bay.jpg
+        alt: "Walking along the water's edge at sunset, the bay and the dark headlands beyond."
+        caption: "Along the water at sunset."
       - [img_1563, img_1572]
       - [img_1580, img_1600]
       - img_1613
@@ -182,6 +210,10 @@ route:
     rows:
       - img_1739
       - [img_1762, img_1767]
+      - video: boardman-arch.mp4
+        poster: boardman-arch.jpg
+        alt: "Looking down from the cliff top at a tree-covered sea stack and arches, green water surging below."
+        caption: "From the cliff top."
       - [img_1784, img_1831]
       - [img_1799, img_1818, img_1827]
   - place: Prairie Creek
@@ -194,6 +226,10 @@ route:
     rows:
       - [img_1847, img_1857]
       - [img_1877, img_1898, img_1914]
+      - video: prairie-creek.mp4
+        poster: prairie-creek.jpg
+        alt: "Walking a trail through ferns among the redwoods, then looking up into the canopy."
+        caption: "In among the redwoods."
       - [img_1929, img_1952]
       - [img_1958, img_1973]
       - [img_1983, img_2026]
@@ -222,6 +258,10 @@ route:
     rows:
       - [img_2218, img_2232]
       - [img_2239, img_2254]
+      - video: sonoma-road.mp4
+        poster: sonoma-road.jpg
+        alt: "Driving a quiet road through golden hills in the evening light."
+        caption: "Evening on the road."
       - [img_2270, img_2284]
       - [img_2288, img_2313]
   - place: San Francisco
@@ -234,6 +274,10 @@ route:
     rows:
       - img_2322
       - [img_2332, img_2359]
+      - video: golden-gate.mp4
+        poster: golden-gate.jpg
+        alt: "Driving across the Golden Gate Bridge toward a tower under a clear blue sky."
+        caption: "Across the Golden Gate."
       - [img_2377, img_2380, img_2402]
       - img_2446
       - [img_2537, img_2551, img_2558]
