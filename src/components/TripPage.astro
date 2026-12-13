@@ -3,6 +3,8 @@
 // a few lines, the map, then one chapter per numbered stop, each a short
 // paragraph and rows of photos. Rows keep every photo whole: the photos in a
 // row share one height and together fill the width.
+import fs from 'node:fs';
+import path from 'node:path';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import type { Entry } from '../lib/entries';
@@ -58,6 +60,15 @@ const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
 const month = data.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const cameras = [...new Set(data.photos.map((p) => p.camera).filter(Boolean))];
 const pad2 = (v: number) => String(v).padStart(2, '0');
+
+// Under the map: how the trip travelled (ferries dashed) and the basemap's credit.
+const credit: string =
+	JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8')).credit ?? '';
+const MODES = { road: 'by road', rail: 'by rail', air: 'by air', foot: 'on foot', ferry: 'by ferry (dashed)' } as const;
+const modes = [...new Set(data.route.slice(1).map((s) => s.by))]
+	.sort((a, b) => Number(a === 'ferry') - Number(b === 'ferry'))
+	.map((b) => MODES[b]);
+const howCaption = `The route${modes.length ? ', ' + modes.join(' and ') : ''}.`;
 
 // Every photo opens the slideshow, at that photo, with its details beside it.
 // Without JavaScript each is a link to the photo, large.
@@ -120,7 +131,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 		<figure class="trip-overview">
 			<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} />
 			<figcaption class="meta">
-				The route, by road and by ferry (dashed). Coastline © ISTAT, CC BY 4.0.
+				{howCaption} {credit}
 			</figcaption>
 		</figure>
 

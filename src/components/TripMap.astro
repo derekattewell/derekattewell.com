@@ -28,14 +28,27 @@ interface Props {
 }
 const { route, map, current, variant = 'full', links = [], landmarks = [] } = Astro.props;
 
-type Basemap = { bounds: number[]; land: number[][][]; outline: number[][][]; source: string };
+type Basemap = {
+	bounds: number[];
+	land: number[][][];
+	outline: number[][][];
+	source: string;
+	/** Inland maps: lakes, roads and borders, drawn under the route. */
+	water?: number[][][];
+	roads?: number[][][];
+	borders?: number[][][];
+	/** Width over height of the map; wide by default, taller for a north-south trip. */
+	aspect?: number;
+	/** Margin around the route, as a share of its width. */
+	pad?: number;
+};
 const base: Basemap = JSON.parse(
 	fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8'),
 );
 
 // The view: every point of the route, padded, stretched to one shape so the
 // overview and the chapter maps line up.
-const ASPECT = 2.1;
+const ASPECT = base.aspect ?? 2.1;
 const pts = route.flatMap((s) => [[s.lat, s.lon], ...s.via]);
 const lats = pts.map((p) => p[0]);
 const lons = pts.map((p) => p[1]);
@@ -43,7 +56,7 @@ const midLat = (Math.min(...lats) + Math.max(...lats)) / 2;
 const k = Math.cos((midLat * Math.PI) / 180);
 let x0 = Math.min(...lons) * k, x1 = Math.max(...lons) * k;
 let y0 = -Math.max(...lats), y1 = -Math.min(...lats);
-const pad = (x1 - x0) * 0.12;
+const pad = (x1 - x0) * (base.pad ?? 0.12);
 x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
 const want = (x1 - x0) / ASPECT;
 if (y1 - y0 < want) {
@@ -60,9 +73,33 @@ const X = (lon: number) => (lon * k - x0) * s;
 const Y = (lat: number) => (-lat - y0) * s;
 const f = (n: number) => n.toFixed(1);
 
-const land = base.land
-	.map((ring) => 'M' + ring.map(([lon, lat]) => `${f(X(lon))} ${f(Y(lat))}`).join('L') + 'Z')
-	.join('');
+// Everything outside the view is left out, and points closer than the map can
+// show are dropped (more on the small chapter maps), so a big basemap stays a
+// small page. A lake too small to see at all is left out.
+const detail = variant === 'full' ? 1.2 : 4;
+function draw(rings: number[][][] = [], close = true) {
+	let d = '';
+	for (const ring of rings) {
+		const pts = ring.map(([lon, lat]) => [X(lon), Y(lat)]);
+		const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+		const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+		if (maxX < -20 || minX > W + 20 || maxY < -20 || minY > H + 20) continue;
+		if (close && Math.max(maxX - minX, maxY - minY) < detail * 1.5) continue;
+		const kept = [pts[0]];
+		for (const p of pts.slice(1, -1)) {
+			const q = kept[kept.length - 1];
+			if (Math.hypot(p[0] - q[0], p[1] - q[1]) >= detail) kept.push(p);
+		}
+		kept.push(pts[pts.length - 1]);
+		if (close && kept.length < 4) continue;
+		d += 'M' + kept.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + (close ? 'Z' : '');
+	}
+	return d;
+}
+const land = draw(base.land);
+const water = draw(base.water);
+const roads = draw(base.roads, false);
+const borders = draw(base.borders, false);
 
 // A smooth line through the points (Catmull-Rom as cubic Béziers).
 function smooth(p: [number, number][]): string {
@@ -133,7 +170,10 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 				</mask>
 			</defs>
 		)}
-		<path class="trip-map-land" d={land} />
+		{land && <path class="trip-map-land" d={land} />}
+		{water && <path class="trip-map-water" d={water} />}
+		{roads && <path class="trip-map-road" d={roads} />}
+		{borders && <path class="trip-map-border" d={borders} />}
 		<g mask={variant === 'full' ? `url(#${uid})` : undefined}>
 			{legs.map((l) => (
 				<path class:list={['trip-map-leg', `is-${l.by}`, { 'is-ahead': !l.done }]} d={l.d} />

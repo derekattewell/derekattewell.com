@@ -102,8 +102,10 @@ rows of photos. Rows name photos by file name and keep every photo whole: a
 row's photos share one height and every row fills the full width, so the
 edges line up. A row taller than it is wide (a portrait alone) fails the
 build: pair it. The map (`TripMap.astro`) is SVG drawn at build time from a basemap in
-`src/data/maps/`, made with `scripts/basemap.py` from ISTAT boundaries (credit
-ISTAT under the map). Stops are typed in by hand at town level; never use
+`src/data/maps/`: coastlines with `scripts/basemap.py` from ISTAT boundaries,
+inland trips with `scripts/basemap-overture.py` (OpenStreetMap lakes and
+roads via Overture Maps, Natural Earth borders). Each basemap carries its own
+`credit`, shown under the map. Stops are typed in by hand at town level; never use
 photo GPS on a map. Keep the words light and in Derek's voice, describe only
 what the photos show, and leave anything personal for him to write.
 
@@ -131,7 +133,8 @@ src/layouts/Base.astro      the shell: white sidebar (top bar and drawer on phon
 src/components/GalleryPage.astro  full-screen photo gallery for the home page and series pages
 src/components/TripPage.astro     journal entries with a route: map, chapters, rows of photos
 src/components/TripMap.astro      the route map, drawn at build time from src/data/maps/
-scripts/basemap.py          makes a basemap from ISTAT boundaries (needs shapely)
+scripts/basemap.py          makes a coastline basemap from ISTAT boundaries (needs shapely)
+scripts/basemap-overture.py makes an inland basemap: lakes, roads, borders (needs pyarrow, shapely)
 src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
 wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains
