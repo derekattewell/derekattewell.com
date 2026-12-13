@@ -132,6 +132,7 @@ web-design-guidelines) apply to any design work here.
 BRIEF.md                    strategy and decisions: read first
 src/content.config.ts       the content model: one `entries` collection, six kinds
 src/content/entries/        one Markdown file per entry; the file name is the URL
+src/content/fixtures/       test entries for npm run verify only
 src/lib/entries.ts          the only place that decides which entries a page may use
 src/lib/media.ts            photo key -> resized URL and srcset
 scripts/photos.mjs          strip metadata, upload to R2, write the photo list
@@ -156,7 +157,11 @@ wrangler.jsonc              Cloudflare: the Worker, its static assets and both c
 worker/index.js             www -> bare domain redirect; everything else from dist/
 ```
 
-The `example-*` entries are drafts that exercise every kind and visibility;
-they never reach a production build. Delete them once real entries cover the
-same ground, and keep `npm run verify` meaningful by leaving at least one
-unlisted and one family entry (draft is fine).
+`src/content/fixtures/` holds two test entries, one family and one unlisted,
+that only `npm run verify` builds (`VERIFY_FIXTURES=1`), so the visibility
+rules are always exercised; verify fails if either is missing. Never put real
+content there.
+
+The sidebar's Journal item lists the newest public journal entries
+(`latest` in `src/site.ts`, by `short` name or title), plus the entry being
+read, then "All entries" to `/journal/`.

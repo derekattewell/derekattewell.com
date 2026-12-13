@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
+import { entryUrl, journalEntries } from '../lib/entries';
 import { NAV, SECONDARY, SOCIAL, type NavItem } from '../site';
 import '../styles/site.css';
 
@@ -19,6 +20,17 @@ const path = Astro.url.pathname;
 
 const isCurrent = (item: NavItem) => !!item.href && item.href === path;
 const holdsCurrent = (item: NavItem) => !!item.children?.some(isCurrent);
+
+// An item with `latest` lists the newest journal entries, plus the one being
+// read if it is older, then a link to the full index.
+const journal = await journalEntries();
+const nav: NavItem[] = NAV.map((item) => {
+	if (!item.latest || !item.href) return item;
+	const shown = journal.filter((e, i) => i < item.latest! || entryUrl(e) === path);
+	const children: NavItem[] = shown.map((e) => ({ label: e.data.short ?? e.data.title, href: entryUrl(e) }));
+	const more = journal.length > shown.length ? `All ${journal.length} entries` : 'All entries';
+	return { ...item, children: [...children, { label: more, href: item.href, latest: -1 }] };
+});
 const external = (href: string) => /^https?:/.test(href);
 ---
 
@@ -49,14 +61,14 @@ const external = (href: string) => /^https?:/.test(href);
 			<div class="menu" id="site-menu">
 				<nav class="primary" aria-label="Site">
 					<ul>
-						{NAV.map((item) => (
+						{nav.map((item) => (
 							<li>
 								{item.children ? (
 									<details open={holdsCurrent(item)}>
 										<summary>{item.label}</summary>
 										<ul>
 											{item.children.map((child) => (
-												<li>
+												<li class:list={{ all: child.latest === -1 }}>
 													{child.href ? (
 														<a href={child.href} aria-current={isCurrent(child) ? 'page' : undefined}>{child.label}</a>
 													) : (

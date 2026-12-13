@@ -1,19 +1,20 @@
 ---
 kind: journal
 title: The American Southwest
+short: American Southwest
 summary: Nine days on the road with Brian King in October 2016, from Death Valley and Yosemite across Nevada to Zion, Bryce, Monument Valley and the Grand Canyon.
 date: 2016-10-22
 place: American Southwest
-draft: true
+draft: false
 cover:
-  src: american-southwest-2016/southwest-133.jpg
+  src: american-southwest-2016/southwest-13.jpg
   width: 4000
   height: 2667
-  alt: "The sun coming up beside the buttes of Monument Valley."
-  taken: "2016-10-29"
+  alt: "A tiny figure on the top of a dune against dark cloud."
+  taken: "2016-10-23"
   camera: "Canon EOS 6D"
   lens: "EF24-105mm f/4L IS USM"
-  settings: "24mm · f/10 · 1/80s · ISO 100"
+  settings: "105mm · f/10 · 1/100s · ISO 100"
 map: american-southwest
 # Names on the map that are not stops.
 landmarks:
@@ -40,8 +41,8 @@ route:
       - [southwest-7, southwest-8]
       - [southwest-9, southwest-10]
       - text: "Out to the dunes, with a storm sitting over the mountains."
-      - southwest-11
-      - [southwest-12, southwest-13]
+      - [southwest-11, southwest-12]
+      - southwest-13
       - [southwest-15, southwest-16]
       - southwest-17
       - [southwest-18, southwest-19]

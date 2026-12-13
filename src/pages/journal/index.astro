@@ -1,14 +1,44 @@
 ---
-import EntryList from '../../components/EntryList.astro';
 import Base from '../../layouts/Base.astro';
-import { listedEntries } from '../../lib/entries';
+import { entryUrl, journalEntries } from '../../lib/entries';
+import { imageSrcset, imageUrl } from '../../lib/media';
 
-const entries = await listedEntries();
+// Every public journal entry, newest first, each with its cover.
+const entries = await journalEntries();
+const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<Base title="Journal">
-	<div class="prose">
-	<h1>Journal</h1>
-	<EntryList entries={entries} />
+<Base title="Journal" description="Trips, told stop by stop, with a map and the photos from each place.">
+	<div class="journal">
+		<h1>Journal</h1>
+		{entries.length === 0 && <p class="meta">Nothing here yet.</p>}
+		<ol class="journal-list">
+			{entries.map((e, i) => (
+				<li>
+					<a class="journal-item" href={entryUrl(e)}>
+						{e.data.cover && (
+							<img
+								src={imageUrl(e.data.cover.src, 1200)}
+								srcset={imageSrcset(e.data.cover.src, e.data.cover.width)}
+								sizes="(min-width: 48em) min(36rem, 52vw), 100vw"
+								width={e.data.cover.width}
+								height={e.data.cover.height}
+								alt=""
+								loading={i < 2 ? undefined : 'lazy'}
+							/>
+						)}
+						<div class="journal-text">
+							<p class="meta">
+								<time datetime={e.data.date.toISOString().slice(0, 10)}>{month(e.data.date)}</time>
+								{e.data.place && ` · ${e.data.place}`}
+								{e.data.draft && ' · draft'}
+							</p>
+							<h2>{e.data.title}</h2>
+							<p class="journal-summary">{e.data.summary}</p>
+						</div>
+					</a>
+				</li>
+			))}
+		</ol>
 	</div>
 </Base>

@@ -2,6 +2,7 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 
 export type Entry = CollectionEntry<'entries'>;
 export type Kind = Entry['data']['kind'];
+export type JournalEntry = Entry & { data: Extract<Entry['data'], { kind: 'journal' }> };
 
 // Words the site uses for each kind. Placeholders until the design settles
 // the names.
@@ -49,6 +50,11 @@ export async function allEntries(): Promise<Entry[]> {
 /** Public entries: the only ones any index, feed or sitemap may list. */
 export async function listedEntries(): Promise<Entry[]> {
 	return (await allEntries()).filter((e) => e.data.visibility === 'public');
+}
+
+/** Public journal entries, newest first: the journal index and the sidebar. */
+export async function journalEntries(): Promise<JournalEntry[]> {
+	return (await listedEntries()).filter((e): e is JournalEntry => e.data.kind === 'journal');
 }
 
 /** Featured public entries: the portfolio. */

@@ -70,8 +70,18 @@ const stop = z.object({
 	rows: z.array(row).default([]),
 });
 
+// `npm run verify` adds the test entries in src/content/fixtures/ (one
+// family, one unlisted) so the visibility rules are always exercised. No
+// other build reads that folder.
+const fixtures = process.env.VERIFY_FIXTURES === '1';
+
 const entries = defineCollection({
-	loader: glob({ base: './src/content/entries', pattern: '*.{md,mdx}' }),
+	loader: glob({
+		base: './src/content',
+		pattern: fixtures ? ['entries/*.{md,mdx}', 'fixtures/*.{md,mdx}'] : 'entries/*.{md,mdx}',
+		// The id (and so the URL) is the file name, whichever folder it is in.
+		generateId: ({ entry }) => entry.replace(/^.*\//, '').replace(/\.mdx?$/, ''),
+	}),
 	schema: z.discriminatedUnion('kind', [
 		z.object({
 			kind: z.literal('project'),
@@ -99,6 +109,8 @@ const entries = defineCollection({
 		z.object({
 			kind: z.literal('journal'),
 			...common,
+			// The name in the sidebar's Journal list, when the title is too long.
+			short: z.string().optional(),
 			place: z.string().optional(),
 			photos: z.array(photo).default([]),
 			// With a route, the entry is laid out as a trip: a map, then one

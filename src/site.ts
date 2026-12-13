@@ -6,6 +6,10 @@ export interface NavItem {
 	label: string;
 	href?: string;
 	children?: NavItem[];
+	/** List this many of the newest journal entries under the item, then a
+	 * link to `href` for all of them, so the list stays short however many
+	 * there are. The entry being read is always shown. */
+	latest?: number;
 }
 
 export const NAV: NavItem[] = [
@@ -19,6 +23,7 @@ export const NAV: NavItem[] = [
 		label: 'Projects',
 		children: [{ label: 'ConvenienceTO' }, { label: 'Sparrow' }, { label: 'Subtle' }],
 	},
+	{ label: 'Journal', href: '/journal/', latest: 5 },
 ];
 
 export const SECONDARY: NavItem[] = [

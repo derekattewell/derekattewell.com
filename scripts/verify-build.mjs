@@ -1,6 +1,6 @@
 // Checks a finished build against the visibility rules in BRIEF.md.
-// Run through `npm run verify`, which builds WITH drafts into .verify/ so
-// the example entries exercise every rule.
+// Run through `npm run verify`, which builds WITH drafts and the test
+// entries in src/content/fixtures/ into .verify/, so every rule is exercised.
 //
 //   family    served only at /family/<slug>/, never at /<slug>/, never
 //             linked from outside /family/, never in the sitemap
@@ -14,8 +14,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const out = process.argv[2] ?? 'dist';
-const contentDir = 'src/content/entries';
 const includeDrafts = out !== 'dist';
+const contentDirs = includeDrafts ? ['src/content/entries', 'src/content/fixtures'] : ['src/content/entries'];
 
 function frontmatter(text) {
 	const m = text.match(/^---\n([\s\S]*?)\n---/);
@@ -38,10 +38,10 @@ function htmlFiles(dir) {
 	return files;
 }
 
-const entries = readdirSync(contentDir)
-	.filter((f) => /\.mdx?$/.test(f))
-	.map((f) => {
-		const fm = frontmatter(readFileSync(join(contentDir, f), 'utf8'));
+const entries = contentDirs
+	.flatMap((dir) => readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).map((f) => [dir, f]))
+	.map(([dir, f]) => {
+		const fm = frontmatter(readFileSync(join(dir, f), 'utf8'));
 		return { slug: f.replace(/\.mdx?$/, ''), visibility: fm.visibility || 'public', draft: fm.draft === 'true' };
 	})
 	.filter((e) => includeDrafts || !e.draft);
@@ -95,6 +95,10 @@ for (const p of pages) {
 	}
 }
 if (/\/family\//.test(sitemap)) fail('the sitemap lists a /family/ URL');
+
+for (const v of ['family', 'unlisted']) {
+	if (includeDrafts && !entries.some((e) => e.visibility === v)) fail(`no ${v} entry to check: keep the one in src/content/fixtures/`);
+}
 
 const counts = entries.reduce((c, e) => ((c[e.visibility] = (c[e.visibility] ?? 0) + 1), c), {});
 console.log(`checked ${entries.length} entries (${Object.entries(counts).map(([k, v]) => `${v} ${k}`).join(', ')}) across ${pages.length} pages in ${out}/`);

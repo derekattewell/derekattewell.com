@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify": "SHOW_DRAFTS=1 astro build --outDir .verify && node scripts/verify-build.mjs .verify",
+    "verify": "SHOW_DRAFTS=1 VERIFY_FIXTURES=1 astro build --outDir .verify && node scripts/verify-build.mjs .verify",
     "astro": "astro",
     "photos": "NODE_USE_ENV_PROXY=1 node scripts/photos.mjs"
   },

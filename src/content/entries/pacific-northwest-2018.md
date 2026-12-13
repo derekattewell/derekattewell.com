@@ -1,10 +1,11 @@
 ---
 kind: journal
 title: The Pacific Northwest
+short: Pacific Northwest
 summary: Two weeks down the coast in May 2018, from Bram and Susie's wedding in Vancouver through the Olympics, the Columbia River Gorge, the Oregon coast and the redwoods to San Francisco.
 date: 2018-05-19
 place: Pacific Northwest
-draft: true
+draft: false
 cover:
   src: pacific-northwest-2018/img_0462.jpg
   width: 4000
