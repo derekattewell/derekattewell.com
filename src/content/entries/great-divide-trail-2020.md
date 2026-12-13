@@ -21,12 +21,12 @@ landmarks:
   - { name: Alberta, lat: 50.8, lon: -115.0 }
   - { name: British Columbia, lat: 50.72, lon: -116.0 }
 route:
-  - place: Kananaskis
-    lat: 50.628
-    lon: -115.14
+  - place: Mount Shark
+    lat: 50.846
+    lon: -115.405
     label: below
     dates: 29–30 August
-    text: "The start, from the Kananaskis side on a grey afternoon, and a first night by a lake under a pointed peak."
+    text: "In from the Mount Shark trailhead in Kananaskis on a grey afternoon, and a first night by a lake under a pointed peak."
     rows:
       - gdt-1
       - [gdt-2, gdt-3]
@@ -38,7 +38,7 @@ route:
     lat: 50.878
     lon: -115.556
     by: foot
-    via: [[50.71, -115.33], [50.8, -115.46]]
+    via: [[50.851, -115.428], [50.862, -115.49]]
     label: right
     dates: 30–31 August
     text: "A long day of forest, creeks and very blue water, then a camp in the trees."

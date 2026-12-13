@@ -643,7 +643,8 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.trip-map-inset, .trip-map-landmark { display: none; }
 	.trip-map--full .trip-map-mark.is-passing .trip-map-name { display: none; }
 	.trip-overview .trip-map { margin-inline: -1.25rem; }
-	.trip-map--full .at-left .trip-map-name { top: calc(100% + 0.3rem); right: auto; left: 50%; transform: translateX(-50%); }
+	/* A name left of a dot near the left edge goes under it instead, so it stays on screen. */
+	.trip-map--full .at-left.near-left .trip-map-name { top: calc(100% + 0.3rem); right: auto; left: 50%; transform: translateX(-50%); }
 	.trip-chapter { scroll-margin-top: calc(var(--bar) + 1rem); }
 	.trip-end { flex-direction: column; }
 }

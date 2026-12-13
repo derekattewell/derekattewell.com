@@ -199,7 +199,7 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 			const Tag = href ? 'a' : 'span';
 			return (
 				<li
-					class:list={['trip-map-mark', `at-${m.label}`, { 'is-passing': m.passing, 'is-current': m.isCurrent, 'is-ahead': !m.reached }]}
+					class:list={['trip-map-mark', `at-${m.label}`, { 'near-left': m.left < 30 }, { 'is-passing': m.passing, 'is-current': m.isCurrent, 'is-ahead': !m.reached }]}
 					style={`left: ${m.left.toFixed(2)}%; top: ${m.top.toFixed(2)}%; --at: ${m.i}`}
 				>
 					<Tag class="trip-map-dot" href={href}>
