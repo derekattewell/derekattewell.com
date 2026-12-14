@@ -1,6 +1,10 @@
 // Uploads a folder of exported photos to R2 for one entry.
 //
-//   node scripts/photos.mjs <folder> --entry <slug> [--dry-run] [--wrangler]
+//   node scripts/photos.mjs <folder> --entry <slug> [--family] [--dry-run] [--wrangler]
+//
+// --family is for an entry with visibility: family. Its photos go to the
+// private bucket derekattewell-family instead, which has no public address,
+// and their keys start family/ so the site serves them only after sign-in.
 //
 // For each JPEG in the folder, in natural filename order:
 //   1. reads the details worth keeping (date taken, camera, lens, settings,
@@ -25,15 +29,15 @@ import { basename, join } from 'node:path';
 import exifr from 'exifr';
 
 const ACCOUNT = '98fbce6e29389bb3bfc554c87d141ff4';
-const BUCKET = 'derekattewell-media';
-
 const args = process.argv.slice(2);
+const family = args.includes('--family');
+const BUCKET = family ? 'derekattewell-family' : 'derekattewell-media';
 const folder = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--entry');
 const entry = args[args.indexOf('--entry') + 1];
 const dryRun = args.includes('--dry-run');
 const viaWrangler = args.includes('--wrangler');
 if (!folder || !entry || args.indexOf('--entry') === -1) {
-	console.error('usage: node scripts/photos.mjs <folder> --entry <slug> [--dry-run]');
+	console.error('usage: node scripts/photos.mjs <folder> --entry <slug> [--family] [--dry-run]');
 	process.exit(2);
 }
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry)) {
@@ -175,9 +179,9 @@ for (const f of files) {
 	const key = `${entry}/${basename(f).toLowerCase().replace(/\s+/g, '-')}`;
 
 	if (!dryRun) await upload(key, clean);
-	console.error(`${dryRun ? 'would upload' : 'uploaded'} ${key}  ${width}x${height}  ${(original.length / 1e6).toFixed(1)} MB -> ${(clean.length / 1e6).toFixed(1)} MB`);
+	console.error(`${dryRun ? 'would upload' : 'uploaded'} ${BUCKET}/${key}  ${width}x${height}  ${(original.length / 1e6).toFixed(1)} MB -> ${(clean.length / 1e6).toFixed(1)} MB`);
 
-	lines.push(`  - src: ${key}`, `    width: ${width}`, `    height: ${height}`, `    alt: ${yaml(d.alt ?? '')}`);
+	lines.push(`  - src: ${family ? 'family/' : ''}${key}`, `    width: ${width}`, `    height: ${height}`, `    alt: ${yaml(d.alt ?? '')}`);
 	for (const k of ['title', 'caption', 'taken', 'camera', 'lens', 'settings']) {
 		if (d[k]) lines.push(`    ${k}: ${yaml(d[k])}`);
 	}

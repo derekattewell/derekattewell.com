@@ -7,6 +7,7 @@
 //   unlisted  served at /<slug>/ with noindex, linked from nowhere, never
 //             in the sitemap
 //   public    served at /<slug>/, in the sitemap
+//   photos    a family-only photo (/family/media/) is on /family/ pages only
 //
 // Exits nonzero on any failure.
 
@@ -90,6 +91,8 @@ for (const e of entries) {
 }
 
 for (const p of pages) {
+	// Family photos are served only under /family/: no other page may show one.
+	if (!p.path.startsWith('family/') && p.html.includes('/family/media/')) fail(`${p.path} shows a family-only photo`);
 	if (p.path.startsWith('family/') && !p.html.includes('name="robots" content="noindex')) {
 		fail(`${p.path} is under /family/ without noindex`);
 	}

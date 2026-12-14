@@ -20,5 +20,17 @@
 	"workers_dev": false,
 	// Branch builds get a preview URL on workers.dev. The /family/ sign-in
 	// does not cover it, so preview builds leave family entries out.
-	"preview_urls": true
+	"preview_urls": true,
+	// Family photos: a private bucket with no public address. The Worker
+	// serves them at /family/media/, only to a signed-in visitor, resized
+	// through the Images binding.
+	"r2_buckets": [{ "binding": "FAMILY_MEDIA", "bucket_name": "derekattewell-family" }],
+	"images": { "binding": "IMAGES" },
+	// The Cloudflare Access sign-in in front of /family/. The Worker checks
+	// its token on every /family/ request and refuses all of them while
+	// these are empty, so nothing family-only is served before sign-in works.
+	"vars": {
+		"ACCESS_TEAM_DOMAIN": "",
+		"ACCESS_AUD": ""
+	}
 }

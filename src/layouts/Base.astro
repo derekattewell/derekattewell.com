@@ -53,7 +53,8 @@ const external = (href: string) => /^https?:/.test(href);
 		<meta property="og:title" content={title ?? 'Derek Attewell'} />
 		{description && <meta property="og:description" content={description} />}
 		<meta property="og:url" content={canonical} />
-		{image && (
+		{/* A family photo can't be a link preview: the preview's server can't sign in. */}
+		{image && !image.src.startsWith('family/') && (
 			<>
 				<meta property="og:image" content={shareImageUrl(image.src)} />
 				<meta property="og:image:width" content={String(SHARE_WIDTH)} />
