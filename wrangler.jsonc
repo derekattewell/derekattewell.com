@@ -30,7 +30,7 @@
 	// its token on every /family/ request and refuses all of them while
 	// these are empty, so nothing family-only is served before sign-in works.
 	"vars": {
-		"ACCESS_TEAM_DOMAIN": "",
-		"ACCESS_AUD": ""
+		"ACCESS_TEAM_DOMAIN": "muddy-snow-0c17.cloudflareaccess.com",
+		"ACCESS_AUD": "f418482c1bb6bde340ab967766ae2d791baa88f04bcbe84af5b9f6b160e16639"
 	}
 }
