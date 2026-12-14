@@ -8,6 +8,8 @@
 //             in the sitemap
 //   public    served at /<slug>/, in the sitemap
 //   photos    a family-only photo (/family/media/) is on /family/ pages only
+//   whole     a public trip with family-only photos is also built, whole,
+//             at /family/<slug>/, and its public page links there
 //
 // Exits nonzero on any failure.
 
@@ -42,8 +44,10 @@ function htmlFiles(dir) {
 const entries = contentDirs
 	.flatMap((dir) => readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).map((f) => [dir, f]))
 	.map(([dir, f]) => {
-		const fm = frontmatter(readFileSync(join(dir, f), 'utf8'));
-		return { slug: f.replace(/\.mdx?$/, ''), visibility: fm.visibility || 'public', draft: fm.draft === 'true' };
+		const text = readFileSync(join(dir, f), 'utf8');
+		const fm = frontmatter(text);
+		const familyPhotos = /^\s*-?\s*src: family\//m.test(text);
+		return { slug: f.replace(/\.mdx?$/, ''), visibility: fm.visibility || 'public', draft: fm.draft === 'true', familyPhotos };
 	})
 	.filter((e) => includeDrafts || !e.draft);
 
@@ -73,8 +77,11 @@ for (const e of entries) {
 		fail(`${e.visibility} entry "${e.slug}" is not built at /${e.slug}/`);
 		continue;
 	}
-	if (existsSync(join(out, familyOwn))) fail(`${e.visibility} entry "${e.slug}" is built under /family/`);
 	const page = pages.find((p) => p.path === own);
+	if (e.familyPhotos) {
+		if (!existsSync(join(out, familyOwn))) fail(`"${e.slug}" has family-only photos but no whole page at /family/${e.slug}/`);
+		if (!linksTo(page.html, `/family/${e.slug}/`)) fail(`"${e.slug}" has family-only photos but its page doesn't say where to see them`);
+	} else if (existsSync(join(out, familyOwn))) fail(`${e.visibility} entry "${e.slug}" is built under /family/`);
 
 	if (e.visibility === 'unlisted') {
 		if (!page.html.includes('name="robots" content="noindex')) fail(`unlisted entry "${e.slug}" has no noindex`);

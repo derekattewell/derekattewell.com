@@ -14,8 +14,12 @@ import TripMap from './TripMap.astro';
 
 interface Props {
 	entry: Entry;
+	// The full page at /family/<slug>/, behind sign-in: every row, the
+	// family-only photos (src family/...) included. Without it, the public
+	// page: any row with a family-only photo is left out.
+	family?: boolean;
 }
-const { entry } = Astro.props;
+const { entry, family = false } = Astro.props;
 const data = entry.data;
 if (data.kind !== 'journal') throw new Error(`${entry.id}: only journal entries are trips.`);
 const { Content } = await render(entry);
@@ -31,6 +35,11 @@ const find = (name: string): Photo => {
 	return p;
 };
 const ratio = (p: Photo) => (p.width && p.height ? p.width / p.height : 1.5);
+const familyOnly = (p: { src: string }) => p.src.startsWith('family/');
+if (data.cover && familyOnly(data.cover)) throw new Error(`${entry.id}: the cover can't be a family-only photo.`);
+// Is there more to see behind sign-in? Then the public page says so.
+const hasFamily = data.visibility !== 'family' && data.photos.some(familyOnly);
+const shown = (row: Row) => family || row.kind !== 'photos' || !row.photos.some(familyOnly);
 
 type Video = { src: string; poster?: string; alt: string; caption?: string; width: number; height: number };
 type Row =
@@ -73,9 +82,9 @@ const checkRow = (row: Row): Row => {
 const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 let n = 0;
 const chapters = data.route.flatMap((stop, i) =>
-	stop.passing || data.route.findIndex((s) => s.place === stop.place) !== i
+	stop.passing || data.route.findIndex((s) => s.place === stop.place && !s.passing) !== i
 		? []
-		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map((r) => checkRow(toRow(r))) }],
+		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map((r) => checkRow(toRow(r))).filter(shown) }],
 );
 const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
 
@@ -189,8 +198,8 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 <Base
 	title={data.title}
 	description={data.summary}
-	noindex={data.visibility !== 'public'}
-	image={data.visibility === 'family' ? undefined : data.cover}
+	noindex={family || data.visibility !== 'public'}
+	image={family || data.visibility === 'family' ? undefined : data.cover}
 >
 	<article class="trip">
 		<header class="trip-head">
@@ -220,7 +229,20 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 		)}
 
 		<section class:list={['trip-intro', { 'has-tall-map': tall }]}>
-			<div class="trip-lede"><Content /></div>
+			<div class="trip-lede">
+				<Content />
+				{hasFamily && !family && (
+					<p class="trip-family">
+						There are more photos from this trip, with the kids in them, for family and friends.
+						<a class="trip-family-link" href={`/family/${entry.id}/`}>Sign in with your email to see the whole page</a>
+					</p>
+				)}
+				{hasFamily && family && (
+					<p class="trip-family">
+						The whole page, for family and friends, with the photos of the kids. <a href={`/${entry.id}/`}>The public page</a> leaves them out.
+					</p>
+				)}
+			</div>
 			<ol class="trip-stops" aria-label="The route">
 				{chapters.map((c) => (
 					<>

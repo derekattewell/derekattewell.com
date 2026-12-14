@@ -8,8 +8,11 @@ import TripPage from './TripPage.astro';
 
 interface Props {
 	entry: Entry;
+	// Rendered at /family/<slug>/: a family entry, or the whole page of a
+	// public trip that has family-only photos.
+	family?: boolean;
 }
-const { entry } = Astro.props;
+const { entry, family = false } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const noindex = data.visibility !== 'public';
@@ -18,7 +21,7 @@ const share = data.visibility === 'family' ? undefined : (data.cover ?? (data.ki
 ---
 
 {data.kind === 'journal' && data.route.length > 0 ? (
-	<TripPage entry={entry} />
+	<TripPage entry={entry} family={family} />
 ) : data.kind === 'series' && data.photos.length > 0 ? (
 	<GalleryPage
 		title={data.title}

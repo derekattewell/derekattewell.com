@@ -1,11 +1,13 @@
 ---
 import EntryPage from '../../components/EntryPage.astro';
-import { type Entry, familyEntries } from '../../lib/entries';
+import { type Entry, familyEditions, familyEntries } from '../../lib/entries';
 
+// Family entries, and the whole pages of public trips that have photos of
+// the kids (the public page leaves those out).
 export async function getStaticPaths() {
-	return (await familyEntries()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+	return [...(await familyEntries()), ...(await familyEditions())].map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props as { entry: Entry };
 ---
 
-<EntryPage entry={entry} />
+<EntryPage entry={entry} family />

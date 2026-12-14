@@ -67,6 +67,13 @@ export async function pageEntries(): Promise<Entry[]> {
 	return (await allEntries()).filter((e) => e.data.visibility !== 'family');
 }
 
+/** Public and unlisted trips with family-only photos (src family/...): their
+ *  whole page is also served at /family/<slug>/, behind sign-in. */
+export async function familyEditions(): Promise<Entry[]> {
+	if (isPreview) return [];
+	return (await pageEntries()).filter((e) => e.data.kind === 'journal' && e.data.photos.some((p) => p.src.startsWith('family/')));
+}
+
 /** Entries served at /family/<slug>/, behind sign-in. */
 export async function familyEntries(): Promise<Entry[]> {
 	if (isPreview) return [];

@@ -176,10 +176,13 @@ const legs = route.slice(1).map((stop, i) => {
 const drawn = [...legs.filter((l) => !l.done), ...legs.filter((l) => l.done)];
 
 // Numbered stops, once each: a place visited twice keeps its first number.
+// A place passed through before the stop that has its chapter (a trip that
+// starts in the city it comes back to) takes its mark from that later stop.
 let n = start - 1;
 const seen = new Map<string, number>();
 const marks = route.flatMap((stop, i) => {
 	if (seen.has(stop.place)) return [];
+	if (stop.passing && route.some((s, j) => j > i && s.place === stop.place && !s.passing)) return [];
 	const num = stop.passing || plain ? undefined : ++n;
 	seen.set(stop.place, i);
 	const isCurrent = current === i;
