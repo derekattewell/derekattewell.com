@@ -36,6 +36,7 @@ route:
       - [IMG_8004, IMG_8029]
   - place: Aletsch Glacier
     by: rail
+    via: [[46.949, 7.439], [46.294, 7.881], [46.319, 7.988]]
     lat: 46.381
     lon: 8.026
     label: below
@@ -55,12 +56,13 @@ route:
       - [IMG_8310, IMG_8328]
       - [IMG_8334, IMG_8379]
   - place: Berlin
-    by: rail
+    by: road
+    via: [[47.377, 8.540]]
     lat: 52.520
     lon: 13.405
     label: right
     dates: 8–13 July
-    text: "Most of a week in Berlin. The memorial, the Reichstag and what is left of the Wall, a barbecue on the old airfield at Tempelhof, and the World Cup final on the fan mile behind the Brandenburg Gate, the night Germany won it."
+    text: "The long bus ride north from Zurich, then most of a week in Berlin. The memorial, the Reichstag and what is left of the Wall, a barbecue on the old airfield at Tempelhof, and the World Cup final on the fan mile behind the Brandenburg Gate, the night Germany won it."
     rows:
       - [IMG_8462, IMG_8483]
       - [IMG_8499, IMG_8530]
@@ -76,12 +78,12 @@ route:
       - IMG_8781
       - [IMG_8787, IMG_8814]
   - place: Prague
-    by: rail
+    by: road
     lat: 50.087
     lon: 14.421
     label: right
     dates: 14–16 July
-    text: "Prague: the cathedral on the castle hill, the red roofs of the Lesser Town, beer on a terrace high over the river, and the market along the embankment."
+    text: "Into a rented car and south to Prague: the cathedral on the castle hill, the red roofs of the Lesser Town, beer on a terrace high over the river, and the market along the embankment."
     rows:
       - IMG_8870
       - [IMG_8875, IMG_8919]
@@ -89,7 +91,7 @@ route:
       - [IMG_9010, IMG_9031, IMG_9044]
       - IMG_9066
   - place: Vienna
-    by: rail
+    by: road
     lat: 48.208
     lon: 16.373
     label: right
@@ -106,7 +108,7 @@ route:
       - [IMG_9309, IMG_9312]
       - IMG_9345
   - place: Ljubljana
-    by: rail
+    by: road
     lat: 46.051
     lon: 14.506
     label: below
@@ -144,7 +146,7 @@ route:
       - [IMG_9805, IMG_9810]
       - [IMG_9830, IMG_9844]
   - place: Innsbruck
-    by: rail
+    by: road
     lat: 47.269
     lon: 11.404
     label: above

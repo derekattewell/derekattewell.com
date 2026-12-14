@@ -2,9 +2,10 @@
 
     python3 scripts/route.py <entry slug> [cache dir]
 
-For each leg of the entry's `route` that goes by road or on foot, this finds
-the likeliest way from the stop before, through the leg's `via` points, to
-the stop: the quickest by road, the shortest on foot (trails before roads).
+For each leg of the entry's `route` that goes by road, rail or on foot, this
+finds the likeliest way from the stop before, through the leg's `via` points,
+to the stop: the quickest by road, the shortest by rail (through the stations
+given as vias), the shortest on foot (trails before roads).
 The network is OpenStreetMap's, from Overture Maps (ODbL: credit
 OpenStreetMap wherever the map is shown), read from its public S3 bucket in
 tiles that are cached (default /tmp/route-cache) so a second run is quick.
@@ -16,7 +17,8 @@ changing them.
 Vias are waypoints the route must pass: put them on the road or trail that
 was taken (a town on the highway, a pass on the trail), not just somewhere
 near it. A via is matched to the nearest highway or trail, a stop to the
-nearest road or trail of any kind. Ferry, rail and air legs are not routed:
+nearest road or trail of any kind (by rail, both to the nearest track: a
+stop up a cable car joins the line where the cable car leaves it). Ferry and air legs are not routed:
 the map draws them as before.
 
 Needs pyarrow, shapely, networkx and pyyaml (pip install ...), used only here.
@@ -87,6 +89,47 @@ def tile(ix, iy):
         print(f'  fetched tile {w:g},{s:g}: {t.num_rows} segments', flush=True)
     return pq.read_table(f)
 
+# A long drive (Berlin to Prague, wider than LONG degrees) is found on the
+# motorways and trunk roads alone, in bigger tiles, with every road only
+# within NEAR degrees of its stops and vias: all of them across a country
+# would be millions of streets the quickest way never uses.
+LONG, NEAR, BIG = 1.0, 0.5, 2.0
+MAJOR = ['motorway', 'trunk']
+
+# By rail: mainline and narrow-gauge track, the shortest way. Trams, metros
+# and funiculars are left out: a city's tramlines are not the way a train went.
+RAIL = ['standard_gauge', 'narrow_gauge']
+
+def rail_tile(ix, iy):
+    """The railway lines touching one big tile, cached."""
+    f = os.path.join(cache, f'rail_{ix}_{iy}.parquet')
+    if not os.path.exists(f):
+        w, s = ix * BIG, iy * BIG
+        e, n = w + BIG, s + BIG
+        inside = ((pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'xmin') < e)
+                  & (pc.field('bbox', 'ymax') > s) & (pc.field('bbox', 'ymin') < n))
+        t = segments().to_table(columns=['id', 'class', 'names', 'routes', 'connectors', 'geometry'],
+                                filter=inside & (pc.field('subtype') == 'rail') & pc.field('class').isin(RAIL))
+        pq.write_table(t, f + '.part')
+        os.replace(f + '.part', f)
+        print(f'  fetched railways {w:g},{s:g}: {t.num_rows} segments', flush=True)
+    return pq.read_table(f)
+
+def major_tile(ix, iy):
+    """The motorways and trunk roads touching one big tile, cached."""
+    f = os.path.join(cache, f'major_{ix}_{iy}.parquet')
+    if not os.path.exists(f):
+        w, s = ix * BIG, iy * BIG
+        e, n = w + BIG, s + BIG
+        inside = ((pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'xmin') < e)
+                  & (pc.field('bbox', 'ymax') > s) & (pc.field('bbox', 'ymin') < n))
+        t = segments().to_table(columns=['id', 'class', 'names', 'routes', 'connectors', 'geometry'],
+                                filter=inside & (pc.field('subtype') == 'road') & pc.field('class').isin(MAJOR))
+        pq.write_table(t, f + '.part')
+        os.replace(f + '.part', f)
+        print(f'  fetched main roads {w:g},{s:g}: {t.num_rows} segments', flush=True)
+    return pq.read_table(f)
+
 def metres(a, b):
     k = math.cos(math.radians((a[1] + b[1]) / 2))
     return math.hypot((a[0] - b[0]) * k, a[1] - b[1]) * 111_320
@@ -121,17 +164,38 @@ def network(waypoints, by, stops):
     m = max(0.06 if by == 'foot' else 0.25, span * 0.2)
     w, e, s, n = min(lons) - m, max(lons) + m, min(lats) - m, max(lats) + m
     rows, seen = [], set()
-    for ix in range(math.floor(w / TILE), math.floor(e / TILE) + 1):
-        for iy in range(math.floor(s / TILE), math.floor(n / TILE) + 1):
-            for r in tile(ix, iy).to_pylist():
-                if r['id'] not in seen:
-                    seen.add(r['id'])
-                    rows.append(r)
+    def take(t):
+        for r in t.to_pylist():
+            if r['id'] not in seen:
+                seen.add(r['id'])
+                rows.append(r)
+    if by == 'rail':
+        for ix in range(math.floor(w / BIG), math.floor(e / BIG) + 1):
+            for iy in range(math.floor(s / BIG), math.floor(n / BIG) + 1):
+                take(rail_tile(ix, iy))
+    elif by == 'road' and span > LONG:
+        for ix in range(math.floor(w / BIG), math.floor(e / BIG) + 1):
+            for iy in range(math.floor(s / BIG), math.floor(n / BIG) + 1):
+                take(major_tile(ix, iy))
+        near = set()
+        for lat, lon in waypoints:
+            for ix in range(math.floor((lon - NEAR) / TILE), math.floor((lon + NEAR) / TILE) + 1):
+                for iy in range(math.floor((lat - NEAR) / TILE), math.floor((lat + NEAR) / TILE) + 1):
+                    near.add((ix, iy))
+        for ix, iy in sorted(near):
+            take(tile(ix, iy))
+    else:
+        for ix in range(math.floor(w / TILE), math.floor(e / TILE) + 1):
+            for iy in range(math.floor(s / TILE), math.floor(n / TILE) + 1):
+                take(tile(ix, iy))
     G = nx.Graph()
     for r in rows:
         cls = r['class']
         if by == 'foot':
             if cls not in FOOT:
+                continue
+        elif by == 'rail':
+            if cls not in RAIL:
                 continue
         else:
             speed = ROAD.get(cls) or LOCAL.get(cls)
@@ -141,7 +205,7 @@ def network(waypoints, by, stops):
         if len(conns) < 2:
             continue
         coords = list(shapely.from_wkb(r['geometry']).coords)
-        if by != 'foot' and cls in LOCAL and min(metres(coords[0], (p[1], p[0])) for p in stops) > LOCAL_KM * 1000:
+        if by == 'road' and cls in LOCAL and min(metres(coords[0], (p[1], p[0])) for p in stops) > LOCAL_KM * 1000:
             continue
         cum = np.concatenate([[0], np.cumsum([metres(a, b) for a, b in zip(coords, coords[1:])])])
         for a, b in zip(conns, conns[1:]):
@@ -149,7 +213,7 @@ def network(waypoints, by, stops):
                 continue
             part = cut(coords, cum, a['at'], b['at'])
             length = (b['at'] - a['at']) * cum[-1]
-            wgt = length * foot_factor(r) if by == 'foot' else length / (speed / 3.6)
+            wgt = length * foot_factor(r) if by == 'foot' else length if by == 'rail' else length / (speed / 3.6)
             u, v = a['connector_id'], b['connector_id']
             if u == v:
                 continue
@@ -215,7 +279,7 @@ def leg_path(a, b, by):
     waypoints = [[a['lat'], a['lon']], *b.get('via', []), [b['lat'], b['lon']]]
     stops = [waypoints[0], waypoints[-1]]
     G = network(waypoints, by, stops)
-    anything = set(FOOT) if by == 'foot' else set(ROAD) | set(LOCAL)
+    anything = set(FOOT) if by == 'foot' else set(RAIL) if by == 'rail' else set(ROAD) | set(LOCAL)
     # The connected part of the network that runs closest to every waypoint:
     # usually the biggest, but not always (on the Haast Pass road a web of
     # farm roads over the divide outnumbers the one highway down the coast).
@@ -230,7 +294,7 @@ def leg_path(a, b, by):
     nodes = []
     for i, p in enumerate(waypoints):
         end = i in (0, len(waypoints) - 1)
-        node, km = snap(G, part, p, anything if end else (TRAILS if by == 'foot' else set(ROAD)))
+        node, km = snap(G, part, p, anything if end else (TRAILS if by == 'foot' else set(RAIL) if by == 'rail' else set(ROAD)))
         flag = '  <- far' if km > (0.3 if by == 'foot' else 1) else ''
         print(f'    {"stop" if end else "via "} {p[0]:.3f},{p[1]:.3f} -> {km:.2f} km off{flag}')
         nodes.append(node)
@@ -269,7 +333,7 @@ scales = {i: scale(idx) for idx in runs for i in idx}
 legs, modes = [None], set()
 for i, (a, b) in enumerate(zip(route, route[1:]), 1):
     by = b.get('by', 'road')
-    if by not in ('road', 'foot'):
+    if by not in ('road', 'rail', 'foot'):
         legs.append(None)
         continue
     print(f'{a["place"]} -> {b["place"]} ({by})', flush=True)
@@ -281,7 +345,8 @@ for i, (a, b) in enumerate(zip(route, route[1:]), 1):
     modes.add(by)
     legs.append({'by': by, 'from': [a['lat'], a['lon']], 'via': b.get('via', []), 'to': [b['lat'], b['lon']], 'path': path})
 
-what = ' and '.join(x for x, m in (('roads', 'road'), ('trails', 'foot')) if m in modes)
+what = ', '.join(x for x, m in (('roads', 'road'), ('railways', 'rail'), ('trails', 'foot')) if m in modes)
+what = ' and '.join(what.rsplit(', ', 1))
 out = {
     'source': 'Roads and trails from OpenStreetMap via Overture Maps (ODbL), routed by scripts/route.py',
     'credit': f'The route follows {what} © OpenStreetMap contributors.',

@@ -85,13 +85,13 @@ const pad2 = (v: number) => String(v).padStart(2, '0');
 
 // Under the map: how the trip travelled (ferries dashed) and the basemap's credit.
 const basemap = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${map}.json`), 'utf8'));
-// The way each leg went on real roads and trails (scripts/route.py), checked
+// The way each leg went on real roads, railways and trails (scripts/route.py), checked
 // against the stops so a changed stop or via can't ship with an old line.
 const routeFile = path.join(process.cwd(), 'src/data/routes', `${entry.id}.json`);
 const routed = fs.existsSync(routeFile) ? JSON.parse(fs.readFileSync(routeFile, 'utf8')) : undefined;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const paths = data.route.map((stop, i): [number, number][] | undefined => {
-	if (!routed || i === 0 || (stop.by !== 'road' && stop.by !== 'foot')) return undefined;
+	if (!routed || i === 0 || (stop.by !== 'road' && stop.by !== 'rail' && stop.by !== 'foot')) return undefined;
 	const leg = routed.legs[i];
 	const from = data.route[i - 1];
 	if (!leg || leg.by !== stop.by || !same(leg.from, [from.lat, from.lon]) || !same(leg.to, [stop.lat, stop.lon]) || !same(leg.via, stop.via)) {
