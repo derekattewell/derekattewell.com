@@ -2,7 +2,7 @@
 kind: journal
 title: The American South
 short: American South
-summary: "Nine days with friends in March 2015, from Palm Coast on the foggy Florida coast up through Savannah and Charleston to the Great Smoky Mountains, then Atlanta, the Gulf at Panama City Beach, and back."
+summary: "Nine days with friends in March 2015, from Palm Coast on the foggy Florida coast up through Savannah and Charleston to the Great Smoky Mountains, then Nashville, New Orleans, the Gulf at Panama City Beach, and back."
 date: 2015-03-21
 place: American South
 cover:
@@ -21,7 +21,10 @@ landmarks:
   - { name: Georgia, lat: 32.4, lon: -83.5 }
   - { name: South Carolina, lat: 34.0, lon: -81.0 }
   - { name: North Carolina, lat: 35.6, lon: -79.6 }
-  - { name: Tennessee, lat: 35.9, lon: -86.0 }
+  - { name: Tennessee, lat: 35.3, lon: -87.6 }
+  - { name: Alabama, lat: 32.6, lon: -86.8 }
+  - { name: Mississippi, lat: 32.4, lon: -89.7 }
+  - { name: Louisiana, lat: 30.9, lon: -92.0 }
 route:
   - place: Palm Coast
     lat: 29.585
@@ -63,35 +66,53 @@ route:
     rows:
       - IMG_2751
       - [IMG_2882, IMG_2893, IMG_2925]
+  - place: Asheville
+    by: road
+    passing: true
+    lat: 35.595
+    lon: -82.551
+    label: right
   - place: Great Smoky Mountains
     by: road
     lat: 35.611
     lon: -83.425
-    label: left
+    label: below
     dates: 24–25 March
-    text: "Inland to the Great Smoky Mountains, still in their winter browns. The view from a lookout at the end of the day, a night round the fire between the tents, and a morning hike up through the fog."
+    text: "Inland by way of Asheville to the Great Smoky Mountains, still in their winter browns. The view from a lookout at the end of the day, a night round the fire between the tents, and a morning hike up through the fog."
     rows:
       - IMG_3052
       - IMG_3165
       - [IMG_3184, IMG_3197]
       - [IMG_3205, IMG_3224]
-  - place: Atlanta
+  - place: Nashville
     by: road
-    lat: 33.749
-    lon: -84.388
+    passing: true
+    lat: 36.162
+    lon: -86.781
+    label: left
+  - place: New Orleans
+    by: road
+    lat: 29.951
+    lon: -90.071
     label: left
     dates: 27 March
-    text: "A day in Atlanta: graffiti on the old warehouses, and the rail lines curving under the highways."
+    text: "West through Nashville, then the long drive south to New Orleans. A day by the river: graffiti on the old warehouses, the rail lines curving through the floodwall under the highway, and a half moon out in the afternoon."
     rows:
       - IMG_3285
       - [IMG_3339, IMG_3396]
+  - place: Mobile
+    by: road
+    passing: true
+    lat: 30.694
+    lon: -88.043
+    label: below
   - place: Panama City Beach
     by: road
     lat: 30.177
     lon: -85.806
-    label: below
+    label: above
     dates: 28–29 March
-    text: "Down to the Gulf at Panama City Beach for the last two days: white sand and the high-rises along the shore, evening light on the water, and a walk through the longleaf pines at the end."
+    text: "East along the Gulf through Mobile to Panama City Beach for the last two days: white sand and the high-rises along the shore, evening light on the water, and a walk through the longleaf pines at the end."
     rows:
       - [IMG_3444, IMG_3462]
       - IMG_3468
@@ -283,7 +304,7 @@ photos:
   - src: american-south-2015/img_3339.jpg
     width: 3201
     height: 2134
-    alt: "Rail tracks curving between rusted walls under a highway."
+    alt: "Rail tracks curving through a gap in a rusted floodwall under a highway, palms beyond."
     taken: "2015-03-27"
     camera: "Canon EOS REBEL T3i"
     lens: "EF70-300mm f/4-5.6 IS USM"
@@ -362,4 +383,4 @@ photos:
     settings: "30mm · f/8 · 1/50s · ISO 100"
 ---
 
-Nine days in the American South in March 2015, with friends and a rented minivan. It started at Palm Coast on the Florida coast in a sea fog, then went north through Savannah and the Lowcountry to Charleston, inland to camp in the Great Smoky Mountains, through Atlanta, and down to the white sand of the Gulf coast before the drive back to Palm Coast.
+Nine days in the American South in March 2015, with friends and a rented minivan. It started at Palm Coast on the Florida coast in a sea fog, then went north through Savannah and the Lowcountry to Charleston, inland by way of Asheville to camp in the Great Smoky Mountains, west to Nashville, south to New Orleans, and along to the white sand of the Gulf coast before the drive back to Palm Coast.
