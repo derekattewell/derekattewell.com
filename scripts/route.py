@@ -248,12 +248,23 @@ def leg_path(a, b, by):
     km = sum(metres(p, q) for p, q in zip(coords, coords[1:])) / 1000
     return coords, km
 
-# Simplify to what the map can show: a 3000th of the trip's width.
-lats = [s['lat'] for s in route]
-lons = [s['lon'] for s in route]
-k0 = math.cos(math.radians((min(lats) + max(lats)) / 2))
-tol = (max(lons) - min(lons)) * k0 / 3000
-digits = 5 if tol < 0.001 else 4
+# Simplify to what the map can show: a 3000th of the width of the stops it
+# is drawn with. A flight starts a new run of stops (a trip in parts: each
+# island has its own map), so an island's roads keep an island's detail.
+runs, run = [], []
+for i, s in enumerate(route):
+    if i and s.get('by') == 'air':
+        runs.append(run)
+        run = []
+    run.append(i)
+runs.append(run)
+def scale(idx):
+    lats = [route[i]['lat'] for i in idx]
+    lons = [route[i]['lon'] for i in idx]
+    k = math.cos(math.radians((min(lats) + max(lats)) / 2))
+    tol = max((max(lons) - min(lons)) * k / 3000, 0.00002)
+    return k, tol, 5 if tol < 0.001 else 4
+scales = {i: scale(idx) for idx in runs for i in idx}
 
 legs, modes = [None], set()
 for i, (a, b) in enumerate(zip(route, route[1:]), 1):
@@ -263,6 +274,7 @@ for i, (a, b) in enumerate(zip(route, route[1:]), 1):
         continue
     print(f'{a["place"]} -> {b["place"]} ({by})', flush=True)
     coords, km = leg_path(a, b, by)
+    k0, tol, digits = scales[i]
     line = LineString([(x * k0, y) for x, y in coords]).simplify(tol)
     path = [[round(x / k0, digits), round(y, digits)] for x, y in line.coords]
     print(f'    {km:.0f} km, {len(path)} points')

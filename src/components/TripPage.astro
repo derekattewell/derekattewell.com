@@ -113,6 +113,63 @@ const modes = [...new Set(data.route.slice(1).map((s) => s.by))]
 	.sort((a, b) => Number(a === 'ferry') - Number(b === 'ferry'))
 	.map((b) => MODES[b]);
 const howCaption = `The route${modes.length ? ', ' + modes.join(' and ') : ''}.`;
+const howOf = (stops: typeof data.route) => {
+	const m = [...new Set(stops.slice(1).map((s) => s.by))]
+		.sort((a, b) => Number(a === 'ferry') - Number(b === 'ferry'))
+		.map((b) => MODES[b]);
+	return `The route${m.length ? ', ' + m.join(' and ') : ''}.`;
+};
+const readMap = (name: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/data/maps', `${name}.json`), 'utf8'));
+const creditOf = (b: { credit?: string }) =>
+	[b.credit, routed && !String(b.credit ?? '').includes('OpenStreetMap') ? routed.credit : ''].filter(Boolean).join(' ');
+
+// A trip in parts: each part is the run of stops from the one that names it
+// to the next, with its own map; the overview has one mark per part, joined
+// by air. Without parts the page is one map and its chapters, as before.
+const names = data.parts.map((p) => p.name);
+for (const s of data.route) {
+	if (s.part && !names.includes(s.part)) throw new Error(`${entry.id}: ${s.place} starts a part "${s.part}" that is not in \`parts\`.`);
+}
+if (data.parts.length && !data.route[0].part) throw new Error(`${entry.id}: the first stop must name its part.`);
+const parts = data.parts.map((p, k) => {
+	const from = data.route.findIndex((s) => s.part === p.name);
+	if (from < 0) throw new Error(`${entry.id}: no stop starts the part "${p.name}".`);
+	const after = data.parts[k + 1];
+	const to = after ? data.route.findIndex((s) => s.part === after.name) : data.route.length;
+	if (to <= from) throw new Error(`${entry.id}: the parts are not in the order of the route.`);
+	const stops = data.route.slice(from, to);
+	const marked = stops.filter((s) => !s.passing);
+	const mid = (f: (s: (typeof stops)[number]) => number) => marked.reduce((a, s) => a + f(s), 0) / marked.length;
+	const own = p.map ? readMap(p.map) : undefined;
+	return {
+		...p,
+		k,
+		from,
+		to,
+		stops,
+		id: `part-${slug(p.name)}`,
+		lat: p.lat ?? mid((s) => s.lat),
+		lon: p.lon ?? mid((s) => s.lon),
+		chapters: chapters.filter((c) => c.i >= from && c.i < to),
+		links: links.slice(from, to),
+		// The leg into the part's first stop belongs to the overview.
+		paths: [undefined, ...paths.slice(from + 1, to)],
+		how: howOf(stops),
+		credit: own ? creditOf(own) : '',
+		tall: own ? (own.aspect ?? 2.1) < 1 : tall,
+		// A part that is one stop of the same name and has no map (Lisbon at the
+		// end of Portugal) shows only the chapter: its heading would repeat it.
+		solo: !p.map && marked.length === 1 && marked[0].place === p.name,
+	};
+});
+const overview = parts.length
+	? parts.map((p, k) => ({ place: p.name, lat: p.lat, lon: p.lon, by: k ? ('air' as const) : ('road' as const), via: [] as [number, number][], passing: false, label: p.label }))
+	: data.route;
+const overviewLinks = parts.length ? parts.map((p) => p.id) : links;
+const overviewPaths = parts.length ? [] : paths;
+const overviewCaption = parts.length ? `The parts, by air. ${basemap.credit ?? ''}` : `${howCaption} ${credit}`;
+const partOf = (i: number) => parts.find((p) => i >= p.from && i < p.to);
+const Heading = parts.length ? 'h3' : 'h2';
 
 // Every photo opens the slideshow, at that photo, with its details beside it.
 // Without JavaScript each is a link to the photo, large.
@@ -166,20 +223,23 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 			<div class="trip-lede"><Content /></div>
 			<ol class="trip-stops" aria-label="The route">
 				{chapters.map((c) => (
-					<li>
-						<a href={`#${c.id}`}>
-							<span class="trip-stops-num">{pad2(c.num)}</span>
-							<span class="trip-stops-place">{c.place}</span>
-							{c.dates && <span class="trip-stops-dates">{c.dates}</span>}
-						</a>
-					</li>
+					<>
+						{parts.some((p) => p.chapters[0] === c) && <li class="trip-stops-part">{partOf(c.i)!.name}</li>}
+						<li>
+							<a href={`#${c.id}`}>
+								<span class="trip-stops-num">{pad2(c.num)}</span>
+								<span class="trip-stops-place">{c.place}</span>
+								{c.dates && <span class="trip-stops-dates">{c.dates}</span>}
+							</a>
+						</li>
+					</>
 				))}
 			</ol>
 			{tall && (
 				<figure class="trip-overview is-tall">
-					<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} paths={paths} />
+					<TripMap route={overview} map={map} links={overviewLinks} landmarks={data.landmarks} paths={overviewPaths} plain={parts.length > 0} inset={parts.length === 0} />
 					<figcaption class="meta">
-						{howCaption} {credit}
+						{overviewCaption}
 					</figcaption>
 				</figure>
 			)}
@@ -187,25 +247,53 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 
 		{!tall && (
 			<figure class="trip-overview">
-				<TripMap route={data.route} map={map} links={links} landmarks={data.landmarks} paths={paths} />
+				<TripMap route={overview} map={map} links={overviewLinks} landmarks={data.landmarks} paths={overviewPaths} plain={parts.length > 0} inset={parts.length === 0} />
 				<figcaption class="meta">
-					{howCaption} {credit}
+					{overviewCaption}
 				</figcaption>
 			</figure>
 		)}
 
-		{chapters.map((c) => (
+		{chapters.map((c) => {
+			const p = partOf(c.i);
+			const opens = p && p.chapters[0] === c;
+			return (
+			<>
+			{opens && (
+				<section class:list={['trip-part', { 'is-solo': p.solo }]} id={p.id} aria-labelledby={`${p.id}-title`}>
+					<header class:list={['part-head', { 'visually-hidden': p.solo }]}>
+						<h2 id={`${p.id}-title`}>{p.name}</h2>
+						{p.dates && <p class="part-dates">{p.dates}</p>}
+					</header>
+					{p.map && (
+						<figure class="trip-overview part-map">
+							<TripMap route={p.stops} map={p.map} links={p.links} landmarks={p.landmarks} paths={p.paths} start={c.num} />
+							<figcaption class="meta">{p.how} {p.credit}</figcaption>
+						</figure>
+					)}
+				</section>
+			)}
 			<section class="trip-chapter" id={c.id} aria-labelledby={`${c.id}-title`}>
 				<header class="chapter-head">
 					<p class="chapter-num" aria-hidden="true">{pad2(c.num)}</p>
 					<div class="chapter-title">
-						<h2 id={`${c.id}-title`}>{c.place}</h2>
+						<Heading id={`${c.id}-title`}>{c.place}</Heading>
 						{c.dates && <p class="chapter-dates">{c.dates}</p>}
 					</div>
 					{c.text && <p class="chapter-text">{c.text}</p>}
-					<div class:list={['chapter-map', { 'is-tall': tall }]}>
-						<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} paths={paths} />
-					</div>
+					{p?.map ? (
+						<div class:list={['chapter-map', { 'is-tall': p.tall }]}>
+							<TripMap route={p.stops} map={p.map} current={c.i - p.from} variant="mini" links={p.links} paths={p.paths} start={p.chapters[0].num} />
+						</div>
+					) : p ? (
+						<div class:list={['chapter-map', { 'is-tall': tall }]}>
+							<TripMap route={overview} map={map} current={p.k} variant="mini" links={overviewLinks} plain />
+						</div>
+					) : (
+						<div class:list={['chapter-map', { 'is-tall': tall }]}>
+							<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} paths={paths} />
+						</div>
+					)}
 				</header>
 
 				{c.rows.map((row) =>
@@ -252,7 +340,9 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 					),
 				)}
 			</section>
-		))}
+			</>
+			);
+		})}
 
 		<footer class="trip-end">
 			<p class="meta">

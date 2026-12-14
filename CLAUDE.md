@@ -166,7 +166,14 @@ roads via Overture Maps, Natural Earth borders), long coastal road trips
 with `scripts/basemap-ne.py` (Natural Earth alone; a basemap with `aspect`
 below 1 is drawn tall and set beside the list of stops); for a whole
 country, such as Ireland, give it a small `pad` (0.1), `national` borders
-only, and whole countries for the inset (`"Ireland,United Kingdom"`); a long country with many stops (New Zealand) reads better full width, at `aspect` 1.25 and `pad` 0.15, where the labels have room (check none overlap). For a topographic map
+only, and whole countries for the inset (`"Ireland,United Kingdom"`); a long country with many stops (New Zealand) reads better full width, at `aspect` 1.25 and `pad` 0.15, where the labels have room (check none overlap, at phone width too). A trip
+over water in separate places (Portugal: São Miguel, Madeira, Lisbon) is in
+`parts`: the entry's map shows one dot per part joined by flights, each part
+with a `map` gets its own map and heading, and a stop starts a part with
+`part:` (a flight into it is `by: air`). An island's map comes from
+`scripts/basemap-island.py` (OpenStreetMap coastline, lakes and main roads via
+Overture, Natural Earth for the inset). A name near a map's right edge can
+sit under its dot and end there (`label: below-left`). For a topographic map
 `scripts/relief.py` adds shaded relief and contours from the Copernicus DEM as
 one image in R2 under `maps/`. Each basemap carries its own `credit`, shown
 under the map. Stops are typed in by hand at town level; never use
@@ -209,6 +216,7 @@ src/components/TripMap.astro      the route map, drawn at build time from src/da
 scripts/basemap.py          makes a coastline basemap from ISTAT boundaries (needs shapely)
 scripts/basemap-overture.py makes an inland basemap: lakes, roads, borders (needs pyarrow, shapely)
 scripts/basemap-ne.py       makes a long coastal basemap from Natural Earth (needs shapely)
+scripts/basemap-island.py   makes an island basemap: coastline, lakes, main roads (needs pyarrow, shapely)
 scripts/relief.py           adds a topographic relief image to a basemap (needs rasterio, matplotlib)
 scripts/route.py            routes a trip's legs along real roads and trails (needs pyarrow, shapely, networkx, pyyaml)
 src/data/routes/            one file per trip: the way each leg went, drawn by TripMap

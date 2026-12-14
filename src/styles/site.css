@@ -376,6 +376,11 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .at-left .trip-map-name { right: calc(100% + 0.45rem); top: 50%; transform: translateY(-50%); }
 .at-above .trip-map-name { bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); }
 .at-below .trip-map-name { top: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); }
+/* Under the dot and ending at it: for a stop near a map's right edge. */
+.at-below-left .trip-map-name { top: calc(100% + 0.3rem); right: -0.25rem; }
+/* Unnumbered marks (a trip's parts on its overview): a small solid dot, so
+   the island under it stays visible. */
+.trip-map-mark.is-plain .trip-map-dot { width: 0.625rem; height: 0.625rem; border: 0; background: var(--ink); }
 .trip-map-mark.is-passing .trip-map-dot { width: 0.5rem; height: 0.5rem; border: 0; background: var(--muted); }
 .trip-map-mark.is-passing .trip-map-name { color: var(--muted); font-size: 0.75rem; font-weight: 400; }
 
@@ -391,7 +396,7 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .trip-map-scale span { position: absolute; right: 0; bottom: calc(100% + 0.2rem); color: var(--muted); font-size: 0.6875rem; white-space: nowrap; }
 .trip-map-inset { position: absolute; right: 0; top: 2%; width: clamp(3.5rem, 9%, 7rem); height: auto; }
 .trip-map-inset path { fill: #eef1f4; stroke: #c6cdd5; stroke-width: 0.75; vector-effect: non-scaling-stroke; }
-.trip-map-inset rect { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.trip-map-inset rect, .trip-map-inset circle { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
 /* The chapter maps: the same map, small, framed, with this stop marked. */
 .trip-map--mini { border: 1px solid var(--rule); }
@@ -413,8 +418,18 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 }
 .chapter-num { grid-column: 1; padding-top: 0.2rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .chapter-title { grid-column: 2 / span 4; }
-.chapter-title h2 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
+.chapter-title h2, .chapter-title h3 { margin: 0; font-size: clamp(1.875rem, 3.4vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.02; text-wrap: balance; }
 .chapter-dates { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }
+/* A trip in parts: each part opens with its name, its dates and its own map. */
+.trip-part { margin-top: clamp(6rem, 12vw, 10rem); padding-top: 1.25rem; border-top: 1px solid var(--ink); scroll-margin-top: 1.5rem; }
+.part-head h2 { margin: 0; font-size: clamp(2.5rem, 5.2vw, 4.5rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+.part-dates { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+.trip-overview.part-map { margin-top: clamp(2rem, 4vw, 3rem); }
+.trip-part + .trip-chapter { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.trip-part.is-solo { margin: 0; padding: 0; border: 0; }
+.trip-part.is-solo + .trip-chapter { margin-top: clamp(6rem, 12vw, 10rem); }
+.trip-stops li.trip-stops-part { padding: 1.1rem 0 0.45rem; color: var(--muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.trip-stops li.trip-stops-part:first-child { padding-top: 0.45rem; }
 .chapter-text { grid-column: 6 / span 4; padding-top: 0.2rem; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; }
 .chapter-map { grid-column: 10 / span 3; padding-top: 0.35rem; }
 .chapter-map.is-tall { grid-column: 11 / span 2; }

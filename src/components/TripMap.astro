@@ -13,7 +13,7 @@ type Stop = {
 	by: 'road' | 'ferry' | 'rail' | 'air' | 'foot';
 	via: [number, number][];
 	passing: boolean;
-	label: 'right' | 'left' | 'above' | 'below';
+	label: 'right' | 'left' | 'above' | 'below' | 'below-left';
 };
 
 interface Props {
@@ -28,8 +28,14 @@ interface Props {
 	landmarks?: { name: string; lat: number; lon: number }[];
 	/** By route index, the way each leg went on real roads or trails, [lon, lat] (scripts/route.py). */
 	paths?: ([number, number][] | undefined)[];
+	/** The number of the first numbered stop: a part of a trip carries on from the part before. */
+	start?: number;
+	/** Marks without numbers, still linked: the overview of a trip in parts. */
+	plain?: boolean;
+	/** Draw the locator inset (default). A trip's overview leaves it out when each part's map has its own. */
+	inset?: boolean;
 }
-const { route, map, current, variant = 'full', links = [], landmarks = [], paths = [] } = Astro.props;
+const { route, map, current, variant = 'full', links = [], landmarks = [], paths = [], start = 1, plain = false, inset: showInset = true } = Astro.props;
 
 type Basemap = {
 	bounds: number[];
@@ -170,11 +176,11 @@ const legs = route.slice(1).map((stop, i) => {
 const drawn = [...legs.filter((l) => !l.done), ...legs.filter((l) => l.done)];
 
 // Numbered stops, once each: a place visited twice keeps its first number.
-let n = 0;
+let n = start - 1;
 const seen = new Map<string, number>();
 const marks = route.flatMap((stop, i) => {
 	if (seen.has(stop.place)) return [];
-	const num = stop.passing ? undefined : ++n;
+	const num = stop.passing || plain ? undefined : ++n;
 	seen.set(stop.place, i);
 	const isCurrent = current === i;
 	const reached = current === undefined || i <= current;
@@ -196,6 +202,8 @@ const oH = (Math.max(...oLat) - Math.min(...oLat)) * os;
 const outline = base.outline
 	.map((ring) => 'M' + ring.map(([lon, lat]) => `${f(OX(lon))} ${f(OY(lat))}`).join('L') + 'Z')
 	.join('');
+// The map's box on the inset; an island too small to show a box on it gets a
+// ring around it instead.
 const inset = {
 	x: OX(x0 / k), y: OY(-y0),
 	w: OX(x1 / k) - OX(x0 / k), h: OY(-y1) - OY(-y0),
@@ -228,11 +236,12 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 	</svg>
 	<ol class="trip-map-marks">
 		{marks.map((m) => {
-			const href = m.num !== undefined ? links[m.i] : undefined;
+			const id = m.num !== undefined || (plain && !m.passing) ? links[m.i] : undefined;
+			const href = id ? `#${id}` : undefined;
 			const Tag = href ? 'a' : 'span';
 			return (
 				<li
-					class:list={['trip-map-mark', `at-${m.label}`, { 'near-left': m.left < 30 }, { 'is-passing': m.passing, 'is-current': m.isCurrent, 'is-ahead': !m.reached }]}
+					class:list={['trip-map-mark', `at-${m.label}`, { 'near-left': m.left < 30 }, { 'is-plain': plain, 'is-passing': m.passing, 'is-current': m.isCurrent, 'is-ahead': !m.reached }]}
 					style={`left: ${m.left.toFixed(2)}%; top: ${m.top.toFixed(2)}%; --at: ${m.i}`}
 				>
 					<Tag class="trip-map-dot" href={href}>
@@ -249,10 +258,16 @@ const uid = `m${Math.abs([...JSON.stringify(route)].reduce((h, c) => (h * 31 + c
 				<span class="trip-map-landmark" style={`left: ${((X(l.lon) / W) * 100).toFixed(2)}%; top: ${((Y(l.lat) / H) * 100).toFixed(2)}%`}>{l.name}</span>
 			))}
 			<div class="trip-map-scale" style={`width: ${kmPct.toFixed(2)}%`}><span>{scaleKm} km</span></div>
-			<svg class="trip-map-inset" viewBox={`-4 -4 108 ${f(oH + 8)}`} aria-hidden="true" focusable="false">
-				<path d={outline} />
-				<rect x={f(inset.x)} y={f(inset.y)} width={f(inset.w)} height={f(inset.h)} />
-			</svg>
+			{showInset && (
+				<svg class="trip-map-inset" viewBox={`-4 -4 108 ${f(oH + 8)}`} aria-hidden="true" focusable="false">
+					<path d={outline} />
+					{Math.max(inset.w, inset.h) >= 6 ? (
+						<rect x={f(inset.x)} y={f(inset.y)} width={f(inset.w)} height={f(inset.h)} />
+					) : (
+						<circle cx={f(inset.x + inset.w / 2)} cy={f(inset.y + inset.h / 2)} r="7" />
+					)}
+				</svg>
+			)}
 		</>
 	)}
 </div>

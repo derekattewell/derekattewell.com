@@ -75,10 +75,27 @@ const stop = z.object({
 	// Passed through: on the map, but no number and no chapter.
 	passing: z.boolean().default(false),
 	// Which side of the dot the map puts the name.
-	label: z.enum(['right', 'left', 'above', 'below']).default('right'),
+	label: z.enum(['right', 'left', 'above', 'below', 'below-left']).default('right'),
+	// On a trip in parts (below), the part this stop starts: it and the stops
+	// after it belong to that part until the next stop that names one.
+	part: z.string().optional(),
 	dates: z.string().optional(),
 	text: z.string().optional(),
 	rows: z.array(row).default([]),
+});
+// A trip to places far apart (islands, a city at the end) is told in parts.
+// Each part has its own map, and the entry's `map` is the overview, with
+// one mark per part. A part without a map uses the overview for its chapters.
+const part = z.object({
+	name: z.string(),
+	map: z.string().optional(),
+	dates: z.string().optional(),
+	// Where the part's mark goes on the overview; the middle of its stops by default.
+	lat: z.number().min(-90).max(90).optional(),
+	lon: z.number().min(-180).max(180).optional(),
+	label: z.enum(['right', 'left', 'above', 'below']).default('right'),
+	// Names on the part's map that are not stops.
+	landmarks: z.array(z.object({ name: z.string(), lat: z.number(), lon: z.number() })).default([]),
 });
 
 // `npm run verify` adds the test entries in src/content/fixtures/ (one
@@ -130,6 +147,7 @@ const entries = defineCollection({
 			map: z.string().optional(),
 			// Names on the map that are not stops: seas, islands, ranges.
 			landmarks: z.array(z.object({ name: z.string(), lat: z.number(), lon: z.number() })).default([]),
+			parts: z.array(part).default([]),
 		}),
 		z.object({
 			kind: z.literal('link'),
