@@ -166,64 +166,64 @@ route:
       - [IMG_5598, IMG_5621]
 photos:
   - src: family/california-2024/img_0209.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "Friends at a long outdoor table with the children and a dog, the hills behind in evening light."
     taken: "2024-04-11"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "65mm · f/9 · 1/1000s · ISO 400"
   - src: family/california-2024/img_0212.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A mother holding a baby beside two little girls eating pizza at the outdoor table."
     taken: "2024-04-11"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "75mm · f/4 · 1/1000s · ISO 250"
   - src: family/california-2024/img_0215.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A mother with the baby on her lap at the table, a little girl beside her, in the low sun."
     taken: "2024-04-11"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "50mm · f/4 · 1/1000s · ISO 125"
   - src: family/california-2024/img_0216.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "Children eating pizza from the box at the outdoor table, a mother behind them."
     taken: "2024-04-11"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "50mm · f/4 · 1/1000s · ISO 250"
   - src: family/california-2024/img_4779.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "Friends and children round the pool at sunset, the low sun behind the pool house."
     taken: "2024-04-11"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/6800s · ISO 100"
   - src: family/california-2024/img_4782.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "Children and parents at the edge of the lawn under a big oak, the hills beyond in the evening haze."
     taken: "2024-04-11"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 9mm f/2.8"
     settings: "9mm · f/2.8 · 1/125s · ISO 32"
   - src: family/california-2024/img_0217.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The pool at sunset, families gathered at the far end by the pool house."
     taken: "2024-04-11"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "40mm · f/4 · 1/1000s · ISO 200"
   - src: family/california-2024/img_4787.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "The big open living room of the ranch house, children playing on the rug."
     taken: "2024-04-12"
     camera: "Apple iPhone 14 Pro"
@@ -254,48 +254,48 @@ photos:
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/4400s · ISO 100"
   - src: family/california-2024/img_0227.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A father on a rope swing under an oak with a child on his lap."
     taken: "2024-04-12"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/800s · ISO 320"
   - src: family/california-2024/img_4795.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "Looking down on the pool on a sunny morning, a parent and child on the deck."
     taken: "2024-04-12"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/4700s · ISO 50"
   - src: family/california-2024/img_0241.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The baby lying on a green and white striped towel, looking off to the side."
     taken: "2024-04-12"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/800s · ISO 100"
   - src: family/california-2024/img_0247.jpg
-    width: 5077
-    height: 3385
+    width: 3200
+    height: 2133
     alt: "Children playing with paddling pools in front of the ranch house porch."
     taken: "2024-04-12"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "70mm · f/4 · 1/800s · ISO 125"
   - src: family/california-2024/img_4819.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A little girl running down a path between low clipped hedges under the trees."
     taken: "2024-04-12"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/400s · ISO 40"
   - src: family/california-2024/img_0268.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman in sunglasses holding a smiling blond toddler in a garden."
     taken: "2024-04-12"
     camera: "Canon EOS 6D"
@@ -310,56 +310,56 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/220s · ISO 25"
   - src: family/california-2024/img_4831.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "Three little girls standing together on a gravel courtyard under string lights."
     taken: "2024-04-12"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/160s · ISO 64"
   - src: family/california-2024/img_4838.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "Children sitting on floor cushions watching a film projected on the wall."
     taken: "2024-04-13"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/60s · ISO 200"
   - src: family/california-2024/img_4845.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "Three little girls on a sofa under a plaid blanket."
     taken: "2024-04-13"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/40s · ISO 320"
   - src: family/california-2024/img_0286.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "Two little girls cuddled together on a sofa, in black and white."
     taken: "2024-04-13"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/500s · ISO 12800"
   - src: family/california-2024/img_0314.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A woman in glasses sitting with the baby on a blanket on the floor."
     taken: "2024-04-13"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/500s · ISO 12800"
   - src: family/california-2024/img_0322.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A little blond girl walking across the gravel in front of the ranch house."
     taken: "2024-04-13"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/500s · ISO 100"
   - src: family/california-2024/img_4858.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "Parents and children walking in long grass under the oaks with a dog."
     taken: "2024-04-13"
     camera: "Apple iPhone 14 Pro"
@@ -374,40 +374,40 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/950s · ISO 25"
   - src: family/california-2024/img_0332.jpg
-    width: 5226
-    height: 3484
+    width: 3200
+    height: 2133
     alt: "Both families lined up for a group photo by the pool, the hills behind."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "102mm · f/5 · 1/500s · ISO 100"
   - src: family/california-2024/img_0351.jpg
-    width: 5357
-    height: 3571
+    width: 3200
+    height: 2133
     alt: "The family on a dune above the beach, Morro Rock across the water."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "84mm · f/9 · 1/1250s · ISO 250"
   - src: family/california-2024/img_0357.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman and two little girls standing on the dune by the sea."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/1250s · ISO 320"
   - src: family/california-2024/img_0366.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A friend in sunglasses holding the baby on the beach, green hills behind."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/1250s · ISO 100"
   - src: family/california-2024/img_4888.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A selfie of a man, a woman and the baby on a clifftop above a cove."
     taken: "2024-04-14"
     camera: "Apple iPhone 14 Pro"
@@ -438,16 +438,16 @@ photos:
     lens: "iPhone 14 Pro back triple camera 9mm f/2.8"
     settings: "9mm · f/2.8 · 1/2000s · ISO 32"
   - src: family/california-2024/img_0393.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A little girl in a cap pointing off into the distance by a railing."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "70mm · f/4 · 1/2500s · ISO 250"
   - src: family/california-2024/img_0400.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The family walking a path under dark cypress trees towards the sea."
     taken: "2024-04-14"
     camera: "Canon EOS 6D"
@@ -470,16 +470,16 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/1250s · ISO 100"
   - src: family/california-2024/img_4927.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A selfie of a man, a woman and a little girl on the trail, the mountains behind."
     taken: "2024-04-15"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/850s · ISO 25"
   - src: family/california-2024/img_0415.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A mother and little girl on the trail down into the green valley below a rocky peak."
     taken: "2024-04-15"
     camera: "Canon EOS 6D"
@@ -518,72 +518,72 @@ photos:
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/1400s · ISO 64"
   - src: family/california-2024/img_0437.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman carrying the baby along a path through a green meadow."
     taken: "2024-04-15"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/2000s · ISO 800"
   - src: family/california-2024/img_0449.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman with the baby on her front by the creek, the rocky peaks behind."
     taken: "2024-04-15"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/2000s · ISO 1250"
   - src: family/california-2024/img_4959.jpg
-    width: 8064
-    height: 6048
+    width: 3200
+    height: 2400
     alt: "A woman and little girl in the car park of a diner under a palm tree."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/6000s · ISO 100"
   - src: family/california-2024/img_4961.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A woman and two little girls on a bench in a diner with a red tiled floor."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/100s · ISO 64"
   - src: family/california-2024/img_4964.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "A woman with the baby and the little girl on her lap in the diner."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/320s · ISO 80"
   - src: family/california-2024/img_4973.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "Lunch in the diner, the little girl reaching for a drink."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/100s · ISO 40"
   - src: family/california-2024/img_0461.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman with the baby and the little girl at a diner table, in black and white."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/1000s · ISO 1600"
   - src: family/california-2024/img_0469.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The little girl smiling up at the camera from a wooden chair."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/1000s · ISO 4000"
   - src: family/california-2024/img_4993.jpg
-    width: 8064
-    height: 6048
+    width: 3200
+    height: 2400
     alt: "A woman and the little girl dangling their feet in the plunge pool in the desert."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
@@ -606,32 +606,32 @@ photos:
     lens: "iPhone 14 Pro back triple camera 9mm f/2.8"
     settings: "9mm · f/2.8 · 1/230s · ISO 32"
   - src: family/california-2024/img_0473.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The little girl in a flowered swimsuit splashing at the edge of the plunge pool."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/800s · ISO 100"
   - src: family/california-2024/img_0477.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The little girl lying on the edge of the plunge pool, scowling at the camera."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/1600s · ISO 100"
   - src: family/california-2024/img_0497.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman and a child in the plunge pool, the desert hills behind, in black and white."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "65mm · f/9 · 1/2000s · ISO 1250"
   - src: family/california-2024/img_0560.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman holding the baby in the evening light."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
@@ -670,16 +670,16 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/40s · ISO 100"
   - src: family/california-2024/img_0570.jpg
-    width: 5310
-    height: 3540
+    width: 3200
+    height: 2133
     alt: "A woman holding the baby in silhouette against the sunset, framed by the house."
     taken: "2024-04-16"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "88mm · f/4 · 1/1250s · ISO 100"
   - src: family/california-2024/img_5028.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "Dinner on a low wooden table in the desert house, the little girl beside it."
     taken: "2024-04-16"
     camera: "Apple iPhone 14 Pro"
@@ -694,16 +694,16 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/9 · 1/4000s · ISO 2500"
   - src: family/california-2024/img_5062.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "The little girl in sunglasses beside the baby in a pushchair in the desert."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/4400s · ISO 100"
   - src: family/california-2024/img_5066.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A selfie on the trail, the woman carrying the baby and the little girl behind, boulders beyond."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
@@ -718,32 +718,32 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/1150s · ISO 25"
   - src: family/california-2024/img_0616.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman with the baby walking a sandy trail through the boulders, the little girl ahead."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/2500s · ISO 1600"
   - src: family/california-2024/img_0621.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The baby in a sun hat in the carrier, in black and white."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/9 · 1/2500s · ISO 3200"
   - src: family/california-2024/img_0648.jpg
-    width: 5180
-    height: 3453
+    width: 3200
+    height: 2133
     alt: "A parent and the little girl walking the trail towards a pile of boulders."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/2500s · ISO 2500"
   - src: family/california-2024/img_0659.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The family small among the huge boulders."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
@@ -798,8 +798,8 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "73mm · f/9 · 1/2500s · ISO 1600"
   - src: family/california-2024/img_0708.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "The family by the car beside a Joshua tree."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
@@ -814,8 +814,8 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/1500s · ISO 25"
   - src: family/california-2024/img_0717.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A parent and the little girl walking up to Skull Rock."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
@@ -838,72 +838,72 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "32mm · f/8 · 1/50s · ISO 12800"
   - src: family/california-2024/img_0745.jpg
-    width: 5443
-    height: 3629
+    width: 3200
+    height: 2133
     alt: "The family walking among the boulders, the rock piles stretching away."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "50mm · f/9 · 1/2000s · ISO 1600"
   - src: family/california-2024/img_5117.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "The little girl standing in the plunge pool beside a row of cups."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/10900s · ISO 64"
   - src: family/california-2024/img_5128.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman and the little girl sitting at the edge of the pool, the mountains behind."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/8900s · ISO 64"
   - src: family/california-2024/img_5134.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "The little girl laughing on the edge of the pool in her flowered swimsuit."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/5300s · ISO 64"
   - src: family/california-2024/img_5139.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman with both girls on a white sofa in the desert house."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/120s · ISO 80"
   - src: family/california-2024/img_5147.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "A man holding the baby beside the little girl on a path in the evening."
     taken: "2024-04-17"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/640s · ISO 80"
   - src: family/california-2024/img_0765.jpg
-    width: 4017
-    height: 2678
+    width: 3200
+    height: 2133
     alt: "A man lifting a child high in the air beside the house, in black and white."
     taken: "2024-04-17"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/320s · ISO 1250"
   - src: family/california-2024/img_5207.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman and the girls in the wildflowers in front of the desert house."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/8000s · ISO 64"
   - src: family/california-2024/img_5211.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "The little girl and her mother walking down a dusty western street under the trees."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
@@ -918,24 +918,24 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/1500s · ISO 25"
   - src: family/california-2024/img_0838.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The little girl walking by the railing at the observatory, a woman pushing the pushchair."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "47mm · f/9 · 1/4000s · ISO 1250"
   - src: family/california-2024/img_5240.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "The little girl looking out over the city from the observatory."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/6000s · ISO 64"
   - src: family/california-2024/img_0868.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman and the girls sitting on the lawn by the observatory beside the pushchair."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
@@ -950,24 +950,24 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "73mm · f/9 · 1/4000s · ISO 1250"
   - src: family/california-2024/img_5256.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A selfie of the family on the hill, downtown Los Angeles in the haze behind."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/1150s · ISO 25"
   - src: family/california-2024/img_0874.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "The little girl running across the plaza in front of the observatory dome."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "24mm · f/9 · 1/2000s · ISO 400"
   - src: family/california-2024/img_5259.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman in sunglasses holding the baby, the city behind them."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
@@ -982,8 +982,8 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/850s · ISO 25"
   - src: family/california-2024/img_0879.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "The view from the observatory terrace over the city, the family at the wall."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
@@ -1006,40 +1006,40 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "67mm · f/4 · 1/4000s · ISO 400"
   - src: family/california-2024/img_0895.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman holding the little girl at the wall, looking out over the city."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "102mm · f/9 · 1/2000s · ISO 1000"
   - src: family/california-2024/img_0906.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman in sunglasses holding up the smiling baby, the city in the haze behind."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "92mm · f/4 · 1/2000s · ISO 250"
   - src: family/california-2024/img_0914.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A woman and the baby looking out over the hazy city."
     taken: "2024-04-18"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/1600s · ISO 100"
   - src: family/california-2024/img_5274.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman and the little girl at a restaurant table full of dishes."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/120s · ISO 200"
   - src: family/california-2024/img_5277.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "A woman and the little girl walking a sidewalk at sunset, palms down the street."
     taken: "2024-04-18"
     camera: "Apple iPhone 14 Pro"
@@ -1054,8 +1054,8 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/120s · ISO 20"
   - src: family/california-2024/img_5388.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "Lunch under a big tree, the girls at a long table, a woman behind them."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
@@ -1110,40 +1110,40 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/230s · ISO 25"
   - src: family/california-2024/img_5394.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A friend helping the girls with lunch at an outdoor table under the trees."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/620s · ISO 40"
   - src: family/california-2024/img_5397.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "Looking down on the long lunch table, plates everywhere and children round it."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/750s · ISO 40"
   - src: family/california-2024/img_5402.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A woman holding the baby, the little girl reaching across the table."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/750s · ISO 64"
   - src: family/california-2024/img_5408.jpg
-    width: 8064
-    height: 6048
+    width: 3200
+    height: 2400
     alt: "Friends laughing at the lunch table with the baby and a little girl."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/1500s · ISO 80"
   - src: family/california-2024/img_5424.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A selfie on the beach with a friend, the girls and a beach ball."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
@@ -1182,16 +1182,16 @@ photos:
     lens: "iPhone 14 Pro back triple camera 9mm f/2.8"
     settings: "9mm · f/2.8 · 1/2000s · ISO 32"
   - src: family/california-2024/img_5426.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A friend and a little girl at the edge of the waves."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/12000s · ISO 64"
   - src: family/california-2024/img_0971.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A friend and two little girls at the edge of the sea."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
@@ -1214,40 +1214,40 @@ photos:
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/2000s · ISO 200"
   - src: family/california-2024/img_0972.jpg
-    width: 5232
-    height: 3488
+    width: 3200
+    height: 2133
     alt: "A little girl in pink running along the wet sand."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "55mm · f/4 · 1/2000s · ISO 100"
   - src: family/california-2024/img_0975.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A little girl with her arms out facing the waves."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/2000s · ISO 100"
   - src: family/california-2024/img_0979.jpg
-    width: 3522
-    height: 5283
+    width: 2133
+    height: 3200
     alt: "A friend walking a little girl through the shallows."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "92mm · f/4 · 1/2000s · ISO 100"
   - src: family/california-2024/img_0982.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A little girl thrown up into the air, laughing, against a pale sky."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
     lens: "EF24-105mm f/4L IS USM"
     settings: "105mm · f/4 · 1/2000s · ISO 100"
   - src: family/california-2024/img_0998.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "Two little girls playing with a beach ball on the sand."
     taken: "2024-04-20"
     camera: "Canon EOS 6D"
@@ -1262,8 +1262,8 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/2200s · ISO 25"
   - src: family/california-2024/img_5443.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman walking hand in hand with two little girls along the Venice boardwalk."
     taken: "2024-04-20"
     camera: "Apple iPhone 14 Pro"
@@ -1286,16 +1286,16 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/1250s · ISO 25"
   - src: family/california-2024/img_5529.jpg
-    width: 8064
-    height: 6048
+    width: 3200
+    height: 2400
     alt: "The families camped on the beach by an orange sun shelter."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/15000s · ISO 100"
   - src: family/california-2024/img_5548.jpg
-    width: 6048
-    height: 8064
+    width: 2400
+    height: 3200
     alt: "A woman with the baby in a carrier and the little girl on the beach."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
@@ -1342,24 +1342,24 @@ photos:
     lens: "iPhone 14 Pro back triple camera 9mm f/2.8"
     settings: "9mm · f/2.8 · 1/1000s · ISO 32"
   - src: family/california-2024/img_5551.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman laughing with the baby on her front, the little girl beside her."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/5600s · ISO 64"
   - src: family/california-2024/img_5552.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman with the baby on her front and the little girl laughing, in black and white."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/5000s · ISO 64"
   - src: family/california-2024/img_5557.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "A selfie of both families on the beach."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
@@ -1374,128 +1374,128 @@ photos:
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1041.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A little blond girl in a patterned swimsuit smiling on the beach."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1044.jpg
-    width: 3399
-    height: 5099
+    width: 2133
+    height: 3200
     alt: "A woman laughing with the baby in a pink hood in a carrier on her front."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1054.jpg
-    width: 3393
-    height: 5089
+    width: 2133
+    height: 3200
     alt: "A little girl in a patterned swimsuit dancing on the sand."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1068.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A woman with the baby, the little girl shouting at the camera, in black and white."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1082.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "The little girl laughing with her eyes squeezed shut, holding a hand."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/640s · ISO 100"
   - src: family/california-2024/img_1098.jpg
-    width: 4821
-    height: 3214
+    width: 3200
+    height: 2133
     alt: "A woman crouched on the sand with the baby and two little girls."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/3200s · ISO 320"
   - src: family/california-2024/img_1117.jpg
-    width: 3296
-    height: 4944
+    width: 2133
+    height: 3200
     alt: "Both families posing on the beach, in black and white."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/3200s · ISO 640"
   - src: family/california-2024/img_1120.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A friend, his wife and their children standing on the beach."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/3200s · ISO 640"
   - src: family/california-2024/img_1122.jpg
-    width: 5472
-    height: 3648
+    width: 3200
+    height: 2133
     alt: "A friend and his wife holding their children by the sea."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/3200s · ISO 640"
   - src: family/california-2024/img_1142.jpg
-    width: 5209
-    height: 3473
+    width: 3200
+    height: 2133
     alt: "Two women holding the babies on the beach."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/4 · 1/3200s · ISO 250"
   - src: family/california-2024/img_1161.jpg
-    width: 3532
-    height: 5298
+    width: 2133
+    height: 3200
     alt: "Two little girls hugging on the sand."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/5 · 1/3200s · ISO 1000"
   - src: family/california-2024/img_1165.jpg
-    width: 3648
-    height: 5472
+    width: 2133
+    height: 3200
     alt: "A baby in a green fleece in a blue beach chair."
     taken: "2024-04-21"
     camera: "Canon EOS 6D"
     lens: "EF50mm f/1.8 II"
     settings: "50mm · f/3.5 · 1/3200s · ISO 500"
   - src: family/california-2024/img_5574.jpg
-    width: 4032
-    height: 3024
+    width: 3200
+    height: 2400
     alt: "Dinner on a covered patio, the children round the table."
     taken: "2024-04-21"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/100s · ISO 100"
   - src: family/california-2024/img_5577.jpg
-    width: 8064
-    height: 6048
+    width: 3200
+    height: 2400
     alt: "The baby in a car seat and the little girl on a bench at a window."
     taken: "2024-04-22"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 6.86mm f/1.78"
     settings: "7mm · f/1.8 · 1/290s · ISO 80"
   - src: family/california-2024/img_5582.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "Lunch at a counter by the window, a woman and the little girl."
     taken: "2024-04-22"
     camera: "Apple iPhone 14 Pro"
     lens: "iPhone 14 Pro back triple camera 2.22mm f/2.2"
     settings: "2mm · f/2.2 · 1/120s · ISO 160"
   - src: family/california-2024/img_5586.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "A woman and the little girl walking a sidewalk past a wall of green."
     taken: "2024-04-22"
     camera: "Apple iPhone 14 Pro"
@@ -1510,8 +1510,8 @@ photos:
     lens: "iPhone 14 Pro front camera 2.69mm f/1.9"
     settings: "3mm · f/1.9 · 1/320s · ISO 25"
   - src: family/california-2024/img_5617.jpg
-    width: 3024
-    height: 4032
+    width: 2400
+    height: 3200
     alt: "The little girl running across a plaza under the palms."
     taken: "2024-04-22"
     camera: "Apple iPhone 14 Pro"

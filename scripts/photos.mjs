@@ -5,6 +5,9 @@
 // --family is for an entry with visibility: family. Its photos go to the
 // private bucket derekattewell-family instead, which has no public address,
 // and their keys start family/ so the site serves them only after sign-in.
+// Family photos are scaled to at most 3200 px on the long side first (macOS
+// sips), the largest size the site shows: the Worker resizes them itself, and
+// a page of 10 MB originals asked for all at once breaks some of them.
 //
 // For each JPEG in the folder, in natural filename order:
 //   1. reads the details worth keeping (date taken, camera, lens, settings,
@@ -170,9 +173,19 @@ if (files.length === 0) {
 }
 
 const lines = ['photos:'];
+const FAMILY_MAX = 3200;
+const scratch = family ? mkdtempSync(join(tmpdir(), 'photos-')) : null;
+function scaled(path, buf) {
+	const { width, height } = dimensions(strip(buf));
+	if (!family || Math.max(width, height) <= FAMILY_MAX) return buf;
+	const out = join(scratch, basename(path));
+	execFileSync('sips', ['-Z', String(FAMILY_MAX), '-s', 'formatOptions', '90', path, '--out', out], { stdio: 'ignore' });
+	return readFileSync(out);
+}
+
 for (const f of files) {
 	const original = readFileSync(join(folder, f));
-	const clean = strip(original);
+	const clean = strip(scaled(join(folder, f), original));
 	if (await hasMetadata(clean)) throw new Error(`${f}: metadata survived stripping`);
 	const { width, height } = dimensions(clean);
 	const d = await details(original);
@@ -188,6 +201,7 @@ for (const f of files) {
 	if (d.keywords?.length) lines.push(`    keywords: ${yaml(d.keywords)}`);
 }
 
+if (scratch) rmSync(scratch, { recursive: true, force: true });
 const out = lines.join('\n') + '\n';
 writeFileSync(join(folder, 'photos.yaml'), out);
 console.log(out);
