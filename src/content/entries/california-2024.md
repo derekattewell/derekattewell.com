@@ -26,11 +26,12 @@ route:
     label: right
   - place: Paso Robles
     by: road
+    via: [[34.278, -119.293], [34.414, -119.694]]
     lat: 35.627
     lon: -120.691
     label: right
     dates: 11–14 April
-    text: "Into Los Angeles and north to four days at a ranch house in the oak hills outside Paso Robles, sharing it with friends: long evenings outside, the hills going gold, the pool, and dinners at the long table."
+    text: "Into Los Angeles and up the coast through Ventura and Santa Barbara to four days at a ranch house in the oak hills outside Paso Robles, sharing it with friends: long evenings outside, the hills going gold, the pool, and dinners at the long table."
     rows:
       - [IMG_0209, IMG_0212]
       - [IMG_0215, IMG_0216]
