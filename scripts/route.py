@@ -34,6 +34,7 @@ import pyarrow.fs as pafs
 import pyarrow.parquet as pq
 import shapely
 import yaml
+from shapely import STRtree
 from shapely.geometry import LineString
 from shapely.ops import substring
 
@@ -157,6 +158,17 @@ def network(waypoints, by, stops):
                 G.add_edge(u, v, w=wgt, coords=part, start=u, cls=cls)
             G.nodes[u]['xy'] = part[0]
             G.nodes[v]['xy'] = part[-1]
+    # Two roads that end at the same point but were never joined in the data
+    # (the Milford Road north of Te Anau is one) are joined here.
+    at = {}
+    for n, d in G.nodes(data=True):
+        if 'xy' in d:
+            at.setdefault((round(d['xy'][0], 6), round(d['xy'][1], 6)), []).append(n)
+    for ns in at.values():
+        for u, v in zip(ns, ns[1:]):
+            if not G.has_edge(u, v):
+                xy = G.nodes[u]['xy']
+                G.add_edge(u, v, w=0, coords=[xy, xy], start=u, cls='join')
     return G
 
 def snap(G, part, point, classes):
@@ -204,7 +216,17 @@ def leg_path(a, b, by):
     stops = [waypoints[0], waypoints[-1]]
     G = network(waypoints, by, stops)
     anything = set(FOOT) if by == 'foot' else set(ROAD) | set(LOCAL)
-    part = max(nx.connected_components(G), key=len)
+    # The connected part of the network that runs closest to every waypoint:
+    # usually the biggest, but not always (on the Haast Pass road a web of
+    # farm roads over the divide outnumbers the one highway down the coast).
+    def far(c):
+        k = math.cos(math.radians(waypoints[0][0]))
+        lines = [LineString([(x * k, y) for x, y in d['coords']]) for u, v, d in G.subgraph(c).edges(data=True)]
+        if not lines:
+            return math.inf
+        tree = STRtree(lines)
+        return max(lines[int(tree.nearest(shapely.Point(p[1] * k, p[0])))].distance(shapely.Point(p[1] * k, p[0])) for p in waypoints)
+    part = min(sorted(nx.connected_components(G), key=len, reverse=True)[:8], key=far)
     nodes = []
     for i, p in enumerate(waypoints):
         end = i in (0, len(waypoints) - 1)

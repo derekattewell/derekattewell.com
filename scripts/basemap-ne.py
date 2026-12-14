@@ -16,7 +16,9 @@ nvkelso/natural-earth-vector (geojson/):
 
 - The regions name the states or provinces drawn in the locator inset. A
   country's name (from ne_10m_admin_0_countries, such as `Ireland` or
-  `United Kingdom`) draws the whole country.
+  `United Kingdom`) draws the whole country. A region whose name another
+  country also uses takes its country after an @, as `West Coast@New
+  Zealand` (the Gambia has a West Coast too).
 - Road refs (default 5,101,1) are the route numbers of the highways to draw.
 - Aspect is the map's width over its height (below 1 for a north-south
   trip, which the page then lays out beside the list of stops); pad is the
@@ -84,6 +86,7 @@ border = (national if levels == 'national' else shapely.union_all([union('ne_10m
 region = shapely.union_all([
     shape(f['geometry']) for f in json.load(open(os.path.join(ne, 'ne_10m_admin_1_states_provinces.geojson')))['features']
     if f['properties'].get('name') in regions
+    or f"{f['properties'].get('name')}@{f['properties'].get('admin')}" in regions
 ] + [
     shape(f['geometry']) for f in json.load(open(os.path.join(ne, 'ne_10m_admin_0_countries.geojson')))['features']
     if f['properties'].get('ADMIN') in regions

@@ -69,6 +69,9 @@ write it.
 Storage: R2 bucket `derekattewell-media`, served at media.derekattewell.com.
 Keys are `<entry-slug>/<filename>`. Sizes are made on request through
 `/cdn-cgi/image/` (see `src/lib/media.ts`); never store resized copies.
+Transformations are on Cloudflare's paid plan; on the free plan they stop at
+5,000 a month with error 9422. Don't check photos by requesting every width
+of every photo: each new size counts.
 Nothing family-only goes in this bucket: it is public.
 
 ## Video
@@ -163,7 +166,7 @@ roads via Overture Maps, Natural Earth borders), long coastal road trips
 with `scripts/basemap-ne.py` (Natural Earth alone; a basemap with `aspect`
 below 1 is drawn tall and set beside the list of stops); for a whole
 country, such as Ireland, give it a small `pad` (0.1), `national` borders
-only, and whole countries for the inset (`"Ireland,United Kingdom"`), and for a topographic map
+only, and whole countries for the inset (`"Ireland,United Kingdom"`); a long country with many stops (New Zealand) reads better full width, at `aspect` 1.25 and `pad` 0.15, where the labels have room (check none overlap). For a topographic map
 `scripts/relief.py` adds shaded relief and contours from the Copernicus DEM as
 one image in R2 under `maps/`. Each basemap carries its own `credit`, shown
 under the map. Stops are typed in by hand at town level; never use
