@@ -232,15 +232,19 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 			<div class="trip-lede">
 				<Content />
 				{hasFamily && !family && (
-					<p class="trip-family">
-						There are more photos from this trip, with the kids in them, for family and friends.
-						<a class="trip-family-link" href={`/family/${entry.id}/`}>Sign in with your email to see the whole page</a>
-					</p>
+					<aside class="trip-family" aria-label="More photos for family and friends">
+						<span class="trip-family-icon"><Icon name="photo-heart" size={24} /></span>
+						<p class="trip-family-text">There are more photos from this trip, with the kids in them, for family and friends.</p>
+						<a class="button trip-family-link" href={`/family/${entry.id}/`}>
+							Sign in with your email to see the whole page <Icon name="arrow-right" size={18} />
+						</a>
+					</aside>
 				)}
 				{hasFamily && family && (
-					<p class="trip-family">
-						The whole page, for family and friends, with the photos of the kids. <a href={`/${entry.id}/`}>The public page</a> leaves them out.
-					</p>
+					<aside class="trip-family is-signed-in" aria-label="The whole page">
+						<span class="trip-family-icon"><Icon name="lock-open" size={24} /></span>
+						<p class="trip-family-text">The whole page, for family and friends, with the photos of the kids. <a href={`/${entry.id}/`}>The public page</a> leaves them out.</p>
+					</aside>
 				)}
 			</div>
 			<ol class="trip-stops" aria-label="The route">

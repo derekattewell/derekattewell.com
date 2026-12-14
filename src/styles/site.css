@@ -312,9 +312,23 @@ figcaption { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6
 }
 .trip-lede { grid-column: 1 / span 6; font-size: clamp(1.0625rem, 1.25vw, 1.1875rem); line-height: 1.6; text-wrap: pretty; }
 .trip-lede p + p { margin-top: 1rem; }
-.trip-lede .trip-family { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
-.trip-family-link { display: block; margin-top: 0.35rem; color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-.trip-family-link::after { content: ' \2192'; }
+.trip-family {
+	display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center;
+	margin-top: 2rem; padding: 1.25rem 1.5rem;
+	background: var(--wash); border-left: 3px solid var(--ink);
+}
+.trip-family-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--paper); color: var(--ink); }
+.trip-lede .trip-family-text { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.trip-family-link { grid-column: 2; justify-self: start; gap: 0.5rem; margin-top: 1rem; padding-block: 0.625rem; line-height: 1.35; }
+.trip-family-link svg { flex: none; transition: transform 160ms var(--ease); }
+.trip-family-link:hover svg { transform: translateX(3px); }
+.trip-family.is-signed-in { border-left-color: var(--rule); }
+.trip-lede .trip-family.is-signed-in .trip-family-text { color: var(--muted); font-size: 0.9375rem; }
+.trip-family.is-signed-in a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 40rem) {
+	.trip-family { padding: 1.25rem; }
+	.trip-family-link { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
+}
 .trip-stops { grid-column: 8 / span 5; list-style: none; margin: 0.35rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
 .trip-stops li { border-top: 1px solid var(--rule); }
 .trip-stops a { display: grid; grid-template-columns: 2.25rem 1fr auto; align-items: baseline; gap: 0.5rem; padding: 0.7rem 0; }
