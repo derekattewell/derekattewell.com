@@ -54,6 +54,10 @@ since the links are single-use) and runs:
 npm run photos -- <folder> --entry <slug> [--dry-run]
 ```
 
+On Derek's Mac, where wrangler is signed in, add `--wrangler` to upload with
+`wrangler r2 object put` instead of the API (the photos can also be copied
+from his local Dropbox folder, `~/Dropbox/Photos/Travel/<trip>`).
+
 It strips ALL metadata from each file except the colour profile, without
 re-encoding (pixel-identical, checked), so no GPS, camera serial numbers or
 Lightroom settings are ever public. It keeps the useful details (date, camera,
@@ -157,7 +161,9 @@ build: pair it. The map (`TripMap.astro`) is SVG drawn at build time from a base
 inland trips with `scripts/basemap-overture.py` (OpenStreetMap lakes and
 roads via Overture Maps, Natural Earth borders), long coastal road trips
 with `scripts/basemap-ne.py` (Natural Earth alone; a basemap with `aspect`
-below 1 is drawn tall and set beside the list of stops), and for a topographic map
+below 1 is drawn tall and set beside the list of stops); for a whole
+country, such as Ireland, give it a small `pad` (0.1), `national` borders
+only, and whole countries for the inset (`"Ireland,United Kingdom"`), and for a topographic map
 `scripts/relief.py` adds shaded relief and contours from the Copernicus DEM as
 one image in R2 under `maps/`. Each basemap carries its own `credit`, shown
 under the map. Stops are typed in by hand at town level; never use

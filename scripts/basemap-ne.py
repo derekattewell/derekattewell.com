@@ -1,7 +1,7 @@
 """Make a coastline basemap for a long trip from Natural Earth alone.
 
     python3 scripts/basemap-ne.py <out.json> <west> <south> <east> <north> \
-        <natural earth dir> "<Region>[,<Region>...]" [road refs] [aspect] [pad]
+        <natural earth dir> "<Region>[,<Region>...]" [road refs] [aspect] [pad] [borders]
 
 For trips that cover hundreds of kilometres of coast (scripts/basemap.py
 does one island from ISTAT, scripts/basemap-overture.py an inland valley).
@@ -14,11 +14,16 @@ nvkelso/natural-earth-vector (geojson/):
   ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces,
   ne_10m_admin_1_states_provinces_lines
 
-- The regions name the states or provinces drawn in the locator inset.
+- The regions name the states or provinces drawn in the locator inset. A
+  country's name (from ne_10m_admin_0_countries, such as `Ireland` or
+  `United Kingdom`) draws the whole country.
 - Road refs (default 5,101,1) are the route numbers of the highways to draw.
 - Aspect is the map's width over its height (below 1 for a north-south
   trip, which the page then lays out beside the list of stops); pad is the
   margin round the route as a share of its width.
+- Borders is `all` (default: state and province lines and national borders)
+  or `national` (only borders between countries, for a country whose
+  provinces or counties would crowd the map, such as Ireland).
 
 Needs shapely (pip install shapely), used only here.
 
@@ -34,6 +39,7 @@ ne, regions = sys.argv[6], sys.argv[7].split(',')
 refs = set((sys.argv[8] if len(sys.argv) > 8 else '5,101,1').split(','))
 aspect = float(sys.argv[9]) if len(sys.argv) > 9 else 0.55
 pad = float(sys.argv[10]) if len(sys.argv) > 10 else 1.0
+levels = sys.argv[11] if len(sys.argv) > 11 else 'all'
 clip = box(w, s, e, n)
 
 def features(name, keep=lambda p: True):
@@ -73,11 +79,14 @@ national = shapely.union_all([
     countries[a].boundary.intersection(countries[b].boundary)
     for i, a in enumerate(countries) for b in list(countries)[i + 1:]
 ]) if len(countries) > 1 else shapely.GeometryCollection()
-border = shapely.union_all([union('ne_10m_admin_1_states_provinces_lines'), national]).intersection(clip)
+border = (national if levels == 'national' else shapely.union_all([union('ne_10m_admin_1_states_provinces_lines'), national])).intersection(clip)
 
 region = shapely.union_all([
     shape(f['geometry']) for f in json.load(open(os.path.join(ne, 'ne_10m_admin_1_states_provinces.geojson')))['features']
     if f['properties'].get('name') in regions
+] + [
+    shape(f['geometry']) for f in json.load(open(os.path.join(ne, 'ne_10m_admin_0_countries.geojson')))['features']
+    if f['properties'].get('ADMIN') in regions
 ]).buffer(0)
 
 json.dump({

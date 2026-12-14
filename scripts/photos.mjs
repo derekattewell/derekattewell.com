@@ -1,6 +1,6 @@
 // Uploads a folder of exported photos to R2 for one entry.
 //
-//   node scripts/photos.mjs <folder> --entry <slug> [--dry-run]
+//   node scripts/photos.mjs <folder> --entry <slug> [--dry-run] [--wrangler]
 //
 // For each JPEG in the folder, in natural filename order:
 //   1. reads the details worth keeping (date taken, camera, lens, settings,
@@ -14,7 +14,12 @@
 //
 // Uploads go through the Cloudflare API; the session's network proxy adds
 // the token, so no key is read here.
+// On a Mac where wrangler is signed in (and no proxy), --wrangler uploads
+// the same stripped file with `wrangler r2 object put` instead.
 
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import exifr from 'exifr';
@@ -26,6 +31,7 @@ const args = process.argv.slice(2);
 const folder = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--entry');
 const entry = args[args.indexOf('--entry') + 1];
 const dryRun = args.includes('--dry-run');
+const viaWrangler = args.includes('--wrangler');
 if (!folder || !entry || args.indexOf('--entry') === -1) {
 	console.error('usage: node scripts/photos.mjs <folder> --entry <slug> [--dry-run]');
 	process.exit(2);
@@ -127,6 +133,17 @@ async function hasMetadata(buf) {
 // --- upload ------------------------------------------------------------------
 
 async function upload(key, body) {
+	if (viaWrangler) {
+		const dir = mkdtempSync(join(tmpdir(), 'photos-'));
+		const file = join(dir, 'photo.jpg');
+		try {
+			writeFileSync(file, body);
+			execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `${BUCKET}/${key}`, '--file', file, '--content-type', 'image/jpeg', '--remote'], { stdio: 'ignore' });
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+		return;
+	}
 	const url = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT}/r2/buckets/${BUCKET}/objects/${key.split('/').map(encodeURIComponent).join('/')}`;
 	const res = await fetch(url, {
 		method: 'PUT',
