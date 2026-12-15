@@ -13,7 +13,7 @@ export type Hike = {
 	walks: { name: string; date?: string; back: boolean; km: number; path: number[][] }[];
 	lakes: number[][][];
 	streams: number[][][];
-	labels: { name: string; kind: 'lake' | 'peak' | 'pass'; lat: number; lon: number }[];
+	labels: { name: string; kind: 'lake' | 'falls' | 'glacier' | 'peak' | 'pass' | 'view'; lat: number; lon: number }[];
 };
 
 interface Props {
@@ -32,6 +32,8 @@ const d = (pts: number[][], close = false) =>
 	pts.map(([lon, lat], i) => `${i ? 'L' : 'M'}${X(lon).toFixed(1)} ${Y(lat).toFixed(1)}`).join('') + (close ? 'Z' : '');
 const lakes = hike.lakes.map((r) => d(r, true)).join('');
 const pct = (lon: number, lat: number) => `left:${((X(lon) / W) * 100).toFixed(2)}%;top:${((Y(lat) / H) * 100).toFixed(2)}%`;
+// Points get a mark beside their name; lakes and glaciers carry the name on themselves.
+const marked = new Set(['falls', 'peak', 'pass', 'view']);
 const starts = [...new Map(hike.walks.map((wk) => [wk.path[0].join(','), wk.path[0]])).values()];
 ---
 
@@ -46,8 +48,8 @@ const starts = [...new Map(hike.walks.map((wk) => [wk.path[0].join(','), wk.path
 		{starts.map(([lon, lat]) => <circle class="hike-start" cx={X(lon).toFixed(1)} cy={Y(lat).toFixed(1)} r="7" />)}
 	</svg>
 	{hike.labels.map((l) => (
-		<span class:list={['hike-label', `is-${l.kind}`, { 'is-flipped': l.kind !== 'lake' && X(l.lon) > W * 0.72 }]} style={pct(l.lon, l.lat)} aria-hidden="true">
-			{l.kind !== 'lake' && <i class="hike-label-mark" />}
+		<span class:list={['hike-label', `is-${l.kind}`, { 'is-flipped': marked.has(l.kind) && X(l.lon) > W * 0.72 }]} style={pct(l.lon, l.lat)} aria-hidden="true">
+			{marked.has(l.kind) && <i class="hike-label-mark" />}
 			{l.name}
 		</span>
 	))}

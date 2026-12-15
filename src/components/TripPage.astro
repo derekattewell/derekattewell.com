@@ -121,7 +121,7 @@ const hiked = fs.existsSync(hikeFile) ? JSON.parse(fs.readFileSync(hikeFile, 'ut
 const hikeOf = (stop: (typeof data.route)[number]): (Hike & { credit: string }) | undefined => {
 	if (!stop.hike) return undefined;
 	const h = hiked?.hikes?.[slug(stop.place)];
-	const want = { box: stop.hike.box, labels: stop.hike.labels, walks: stop.hike.walks.map((w) => ({ name: w.name, ...(w.date ? { date: w.date } : {}), back: w.back, points: w.points })) };
+	const want = { box: stop.hike.box, labels: stop.hike.labels.map((l) => (typeof l === 'string' ? l : { name: l.name, kind: l.kind, at: l.at })), walks: stop.hike.walks.map((w) => ({ name: w.name, ...(w.date ? { date: w.date } : {}), back: w.back, points: w.points })) };
 	if (!h || !same(h.from, want)) throw new Error(`${entry.id}: the trail map for ${stop.place} is missing or out of date. Run: python3 scripts/hike.py ${entry.id}`);
 	return { ...h, credit: hiked.credit };
 };
@@ -357,7 +357,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 						</figure>
 					)}
 					{c.trail ? (
-						<figure class="chapter-hike">
+						<figure class="chapter-hike" style={`--aspect:${c.trail.aspect}`}>
 							<div class="chapter-hike-map">
 								<HikeMap hike={c.trail} place={c.place} />
 								{!p && (

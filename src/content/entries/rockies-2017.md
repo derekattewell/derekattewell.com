@@ -87,6 +87,16 @@ route:
       Coming down from the pass into Yoho, the first railway ran straight down the Big Hill, a 4.5% grade, the steepest of any main line in North America. Runaways and wrecks were common until 1909, when the Spiral Tunnels looped the line through the mountains on either side of the valley to ease it.
 
       Long freight trains are longer than the tunnels, so from the viewpoint on the highway you can see one coming out of the mountain above its own tail going in.
+    # A trail map of its own (scripts/hike.py): walks routed along the trails
+    # through waypoints typed by hand (trailheads, passes, lakes), never photo GPS.
+    hike:
+      box: [-116.425, 51.435, -116.335, 51.488]
+      labels: [Sherbrooke Lake, Wapta Lake, Paget Peak, Mount Ogden]
+      walks:
+        - name: Sherbrooke Lake and the valley above
+          date: 10 July
+          back: true
+          points: [[51.4413, -116.3525], [51.4640, -116.3885], [51.4790, -116.4025]]
     rows:
       - img_0682
       - [img_0602, img_0642]
@@ -112,6 +122,16 @@ route:
       It is fed by the Daly Glacier, on the Waputik Icefield above, so it runs hardest on hot summer afternoons and slows to a trickle by winter.
 
       Yoho is also a Cree expression of awe and wonder. Further up the valley, the Twin Falls Tea House was built by the Canadian Pacific Railway in 1923–24 and still runs without electricity.
+    # A trail map of its own (scripts/hike.py): walks routed along the trails
+    # through waypoints typed by hand (trailheads, passes, lakes), never photo GPS.
+    hike:
+      box: [-116.545, 51.493, -116.465, 51.552]
+      labels: [Takakkaw Falls, Point Lace Falls, Laughing Falls, Twin Falls, Lake Duchesnay, Marpole Lake, Takakkaw Peak]
+      walks:
+        - name: Laughing Falls and Twin Falls
+          date: 11 July
+          back: true
+          points: [[51.4977, -116.4830], [51.5300, -116.5075], [51.5425, -116.5265], [51.5452, -116.5337]]
     rows:
       - [img_1004, img_1016, img_1026]
       - [img_1033, img_1055]
@@ -238,6 +258,16 @@ route:
       The Athabasca Glacier, the tongue of it you can walk up to, has shrunk back more than 1.5 km in the last 125 years and is still losing several metres a year. Signs along the path mark where its edge was.
 
       Wilcox Pass is named after Walter Wilcox, who went over it in 1896. The glacier then reached across the valley floor, and the pass was the way around it.
+    # A trail map of its own (scripts/hike.py): walks routed along the trails
+    # through waypoints typed by hand (trailheads, passes, lakes), never photo GPS.
+    hike:
+      box: [-117.255, 52.203, -117.18, 52.241]
+      labels: [Wilcox Pass, Sunwapta Lake, {name: Athabasca Glacier, kind: glacier, at: [52.2055, -117.2425]}]
+      walks:
+        - name: Wilcox Pass
+          date: 13 July
+          back: true
+          points: [[52.2204, -117.1892], [52.2362, -117.2135]]
     rows:
       - img_2225
       - [img_2264, img_2267]
@@ -260,7 +290,7 @@ route:
     by: road
     label: below
     dates: 14–15 July
-    text: "Two days at Lake O'Hara: up to Lake McArthur, and the next day the Alpine Circuit, around the lake by its high ledges."
+    text: "Two days at Lake O'Hara: up to Lake McArthur and back around the bowl to Opabin Prospect, high over Mary Lake and Lake O'Hara, and the next day the Alpine Circuit, around the lake by its high ledges."
     about: |
       No private cars go up the road to Lake O'Hara. The way in is a Parks Canada bus with a strictly limited number of seats a day, or 11 km on foot, a limit that keeps the area as quiet and unworn as it is.
 
@@ -272,12 +302,11 @@ route:
     # through waypoints typed by hand (trailheads, passes, lakes), never photo GPS.
     hike:
       box: [-116.366, 51.329, -116.296, 51.371]
-      labels: [Lake O'Hara, Mary Lake, Schaffer Lake, Lake McArthur, Lake Oesa, Opabin Lake, Wiwaxy Gap, McArthur Pass, Yukness Mountain]
+      labels: [Lake O'Hara, Mary Lake, Schaffer Lake, Lake McArthur, Lake Oesa, Opabin Lake, Wiwaxy Gap, McArthur Pass, Yukness Mountain, {name: Opabin Prospect, kind: view, at: [51.3497, -116.3286]}]
       walks:
-        - name: Lake McArthur
+        - name: Lake McArthur and Opabin Prospect
           date: 14 July
-          back: true
-          points: [[51.3573, -116.3386], [51.3484, -116.3496], [51.3372, -116.3466]]
+          points: [[51.3573, -116.3386], [51.3484, -116.3496], [51.3372, -116.3466], [51.3492, -116.3494], [51.3469, -116.3400], [51.3467, -116.3291], [51.3497, -116.3286], [51.3530, -116.3341], [51.3558, -116.3410]]
         - name: The Alpine Circuit
           date: 15 July
           points: [[51.3573, -116.3386], [51.3654, -116.3246], [51.3617, -116.3156], [51.3555, -116.3089], [51.3512, -116.3208], [51.3432, -116.3162], [51.3494, -116.3232], [51.3545, -116.3355]]

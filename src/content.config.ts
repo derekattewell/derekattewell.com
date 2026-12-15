@@ -96,7 +96,19 @@ const stop = z.object({
 	hike: z
 		.object({
 			box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
-			labels: z.array(z.string()).default([]),
+			// A name OpenStreetMap has in the box, or one placed by hand.
+			labels: z
+				.array(
+					z.union([
+						z.string(),
+						z.object({
+							name: z.string(),
+							kind: z.enum(['lake', 'falls', 'glacier', 'peak', 'pass', 'view']),
+							at: z.tuple([z.number(), z.number()]),
+						}),
+					]),
+				)
+				.default([]),
 			walks: z.array(
 				z.object({
 					name: z.string(),

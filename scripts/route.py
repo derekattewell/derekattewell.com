@@ -254,6 +254,9 @@ def snap(G, part, point, classes):
     one, two = back(substring(line, 0, at)), back(substring(line, at, line.length))
     node = f'snap {point[0]},{point[1]}'
     frac = at / line.length
+    # The road is replaced by its two halves, so a second point snapped to the
+    # same road splits the half it falls on, and the two connect directly.
+    G.remove_edge(u, v)
     G.add_edge(a, node, w=d['w'] * frac, coords=one, start=a, cls=d['cls'])
     G.add_edge(node, b, w=d['w'] * (1 - frac), coords=two, start=node, cls=d['cls'])
     G.nodes[node]['xy'] = one[-1]

@@ -7,7 +7,9 @@ A stop's `hike` in the entry:
 
     hike:
       box: [west, south, east, north]       # the map's box, typed by hand
-      labels: [Lake O'Hara, Wiwaxy Gap]     # names to show, placed where OpenStreetMap has them
+      labels:                               # names to show, placed where OpenStreetMap has them
+        - Lake O'Hara                       #   (lakes, waterfalls, glaciers, peaks, passes)
+        - {name: Opabin Prospect, kind: view, at: [lat, lon]}   # or typed by hand
       walks:
         - name: Lake McArthur
           date: 14 July
@@ -169,10 +171,14 @@ def main():
         walks = []
         for wk in h['walks']:
             pts = wk['points']
-            a = {'lat': pts[0][0], 'lon': pts[0][1]}
-            b = {'lat': pts[-1][0], 'lon': pts[-1][1], 'via': pts[1:-1]}
             print(f'  walk: {wk["name"]}')
-            coords, km = R.leg_path(a, b, 'foot')
+            # One leg at a time, from each point to the next, so a walk can go
+            # out to somewhere and come back part of the way it went.
+            coords, km = [], 0
+            for p, q in zip(pts, pts[1:]):
+                c, d = R.leg_path({'lat': p[0], 'lon': p[1]}, {'lat': q[0], 'lon': q[1]}, 'foot')
+                coords += c if not coords else c[1:]
+                km += d
             if wk.get('back'):
                 km *= 2
             walks.append({'name': wk['name'], 'date': wk.get('date'), 'back': bool(wk.get('back')),
@@ -185,7 +191,9 @@ def main():
         for r in water:
             g = shapely.from_wkb(r['geometry'])
             name = (r['names'] or {}).get('primary')
-            if g.geom_type in ('Polygon', 'MultiPolygon'):
+            if r['class'] == 'waterfall' and name and g.geom_type == 'Point':
+                named.setdefault(name, ('falls', g))
+            elif g.geom_type in ('Polygon', 'MultiPolygon'):
                 if name and (name not in named or g.area > named[name][1].area):
                     named[name] = ('lake', g)
                 c = g.intersection(clip)
@@ -198,17 +206,22 @@ def main():
                         streams.append(line(list(p.coords), k, tol))
         land = dataset('theme=base/type=land').to_table(
             columns=['names', 'class', 'geometry', 'elevation'],
-            filter=inside(w, s, e, n) & pc.field('class').isin(['peak', 'saddle'])).to_pylist()
+            filter=inside(w, s, e, n) & pc.field('class').isin(['peak', 'saddle', 'glacier', 'viewpoint'])).to_pylist()
+        kinds = {'peak': 'peak', 'saddle': 'pass', 'glacier': 'glacier', 'viewpoint': 'view'}
         for r in land:
             name = (r['names'] or {}).get('primary')
-            if name:
-                named.setdefault(name, ('pass' if r['class'] == 'saddle' else 'peak', shapely.from_wkb(r['geometry'])))
+            g = shapely.from_wkb(r['geometry'])
+            if name and g.intersects(clip):
+                named.setdefault(name, (kinds[r['class']], g))
         labels = []
         for name in h.get('labels', []):
+            if isinstance(name, dict):
+                labels.append({'name': name['name'], 'kind': name['kind'], 'lat': name['at'][0], 'lon': name['at'][1]})
+                continue
             if name not in named:
                 sys.exit(f'  no "{name}" in OpenStreetMap inside the box; names there: {sorted(named)}')
             kind, g = named[name]
-            p = g.representative_point() if kind == 'lake' else g
+            p = g if g.geom_type == 'Point' else g.intersection(clip).representative_point()
             labels.append({'name': name, 'kind': kind, 'lat': round(p.y, 5), 'lon': round(p.x, 5)})
 
         png = os.path.join(R.cache, f'{slug}-{sid}.png')
@@ -225,7 +238,7 @@ def main():
             'relief': {'src': f'maps/{name}', 'width': width, 'height': height},
             'trails': trails, 'walks': walks, 'lakes': lakes, 'streams': streams, 'labels': labels,
             # What it was made from, so the page can tell when to run this again.
-            'from': {'box': h['box'], 'labels': h.get('labels', []), 'walks': [
+            'from': {'box': h['box'], 'labels': [l if isinstance(l, str) else {'name': l['name'], 'kind': l['kind'], 'at': l['at']} for l in h.get('labels', [])], 'walks': [
                 {'name': wk['name'], **({'date': wk['date']} if wk.get('date') else {}),
                  'back': bool(wk.get('back')), 'points': wk['points']} for wk in h['walks']]},
         }
