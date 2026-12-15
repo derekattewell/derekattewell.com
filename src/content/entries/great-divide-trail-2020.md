@@ -27,6 +27,23 @@ route:
     label: below
     dates: 29–30 August
     text: "In from the Mount Shark trailhead in Kananaskis on a grey afternoon, and a first night by a lake under a pointed peak."
+    about: |
+      The Mount Shark trailhead, at the south end of the Spray Lakes in Kananaskis, is the back door into Mount Assiniboine, and the way the Great Divide Trail goes in.
+
+      Mount Shark was named in 1917 for HMS Shark, a British destroyer sunk at the Battle of Jutland the year before. It is one of more than twenty peaks in this part of the Rockies named for the ships and admirals of that battle.
+
+      Just past Watridge Lake, Karst Spring pours out of a wall of rock at the northern tip of Mount Shark: water that has drained down through caves in the limestone beneath the mountain.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.44, 50.836, -115.368, 50.868]
+      labels:
+        - Watridge Lake
+        - Karst Spring
+      walks:
+        - name: Mount Shark trailhead to Watridge Lake
+          date: 29 August
+          points: [[50.8598, -115.3797], [50.8505, -115.4275]]
     rows:
       - gdt-1
       - [gdt-2, gdt-3]
@@ -51,6 +68,26 @@ route:
     label: right
     dates: 30–31 August
     text: "A long day of forest, creeks and very blue water, then a camp in the trees."
+    about: |
+      Marvel Lake fills a long, deep trough below the Continental Divide in Banff National Park, its colour from fine rock flour ground by glaciers and carried down in the meltwater.
+
+      The way in follows Bryant Creek, a long-used route to Mount Assiniboine, before the climb to Wonder Pass on the Alberta–British Columbia border.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.545, 50.843, -115.414, 50.902]
+      labels:
+        - Watridge Lake
+        - Owl Lake
+        - Marvel Lake
+        - Spray Lakes Reservoir
+        - Mount Turner
+        - Cone Mountain
+        - {name: Marvel Lake camp, kind: camp, at: [50.8928, -115.5177]}
+      walks:
+        - name: Watridge Lake to Marvel Lake
+          date: 30 August
+          points: [[50.8505, -115.4275], [50.8761, -115.4777], [50.8928, -115.5177]]
     rows:
       - [gdt-12, gdt-13]
       - video: marvel-meadow.mp4
@@ -83,6 +120,28 @@ route:
     label: left
     dates: 31 August
     text: "Over the top and down through the meadows to Lake Magog, Mount Assiniboine going in and out of the cloud."
+    about: |
+      At 3,618 m, Mount Assiniboine is the highest peak in the Canadian Rockies south of the Canadian Pacific Railway line, a sharp pyramid often compared to the Matterhorn.
+
+      George Dawson of the Geological Survey of Canada named it in 1885: the day he first saw it, a plume of cloud trailed from the summit like the smoke rising over the tipis of the Assiniboine people.
+
+      It was first climbed in 1901 by James Outram with the Swiss guides Christian Bohren and Christian Häsler. Assiniboine Lodge, built near Lake Magog in 1928 with the Canadian Pacific Railway, was the first backcountry ski lodge in the Canadian Rockies, and the park around it was set aside by British Columbia in 1922.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.654, 50.862, -115.503, 50.921]
+      labels:
+        - Marvel Lake
+        - Lake Gloria
+        - Wonder Pass
+        - Lake Magog
+        - Mount Assiniboine
+        - Wonder Peak
+        - {name: Lake Magog camp, kind: camp, at: [50.9044, -115.6392]}
+      walks:
+        - name: Over Wonder Pass to Lake Magog
+          date: 31 August
+          points: [[50.8928, -115.5177], [50.8925, -115.5944], [50.9044, -115.6392]]
     rows:
       - [gdt-27, gdt-29]
       - [gdt-28, gdt-30]
@@ -120,6 +179,28 @@ route:
     label: right
     dates: 1 September
     text: "Past the lakes under Sunburst Peak, up onto the ridge above them all, then down a long valley of grey rock to Og Lake."
+    about: |
+      The climb to the Nub gives the classic view of Mount Assiniboine: Lake Magog, Sunburst Lake and Cerulean Lake laid out below the peak.
+
+      Gog, Magog and Og, the names of the lakes and peaks here, come from the Bible: Og was a giant king of Bashan, and Gog and Magog a prince and his land in the Book of Ezekiel.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.693, 50.898, -115.594, 50.958]
+      labels:
+        - Lake Magog
+        - Sunburst Lake
+        - Cerulean Lake
+        - Elizabeth Lake
+        - Nub Peak
+        - Sunburst Peak
+        - Og Pass
+        - {name: Og Lake, kind: lake, at: [50.9488, -115.6323]}
+        - {name: Og Lake camp, kind: camp, at: [50.9517, -115.6347]}
+      walks:
+        - name: Over the Nub to Og Lake
+          date: 1 September
+          points: [[50.9044, -115.6392], [50.91, -115.65], [50.931, -115.658], [50.9517, -115.6347]]
     rows:
       - [gdt-49, gdt-50]
       - video: og-boardwalk.mp4
@@ -181,6 +262,28 @@ route:
     label: right
     dates: 2 September
     text: "Through the larches and over a pass, then miles of open meadow, boulders and small lakes."
+    about: |
+      From Og Lake the trail crosses the Valley of the Rocks, a long valley strewn with the boulders of an ancient rockslide, then climbs to Citadel Pass and back into Banff National Park.
+
+      Sunshine Meadows lie right on the Continental Divide, across the border of Alberta and British Columbia. Snow covers them from October to the middle of June, so the flowers have only a few weeks of summer.
+
+      Mount Howard Douglas, above the meadows, is named for Howard Douglas, superintendent of the park in the late 1890s, who did much to enlarge it.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.827, 50.938, -115.588, 51.081]
+      labels:
+        - {name: Og Lake, kind: lake, at: [50.9488, -115.6323]}
+        - {name: Valley of the Rocks, kind: area, at: [50.9668, -115.6427]}
+        - Citadel Pass
+        - Howard Douglas Lake
+        - Rock Isle Lake
+        - {name: Golden Valley, kind: area, at: [50.9848, -115.6906]}
+        - Fatigue Mountain
+      walks:
+        - name: Citadel Pass to Sunshine Meadows
+          date: 2 September
+          points: [[50.9517, -115.6347], [50.985, -115.67], [51.019, -115.711], [51.037, -115.7468], [51.0643, -115.7814]]
     rows:
       - [gdt-108, gdt-109]
       - gdt-110
@@ -220,6 +323,29 @@ route:
     label: below
     dates: 3–4 September
     text: "Another pass through the larches, down to a camp in a meadow under a wall of rock, and an evening wandering between the lakes."
+    about: |
+      Simpson Pass is named for Sir George Simpson, governor of the Hudson's Bay Company, whose party made the first recorded crossing of it in 1841, on his journey around the world.
+
+      Healy Pass was named by George Dawson in 1884 for John Jerome Healy, who with his partners staked copper claims along Healy Creek below. The larches on its slopes are subalpine larch, a conifer that turns gold and drops its needles every autumn.
+
+      Egypt Lake, Scarab Lake, Mummy Lake, the Pharaoh Peaks and the Sphinx: the names here all follow one Egyptian theme.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-115.912, 51.055, -115.767, 51.119]
+      labels:
+        - Rock Isle Lake
+        - Grizzly Lake
+        - Larix Lake
+        - Simpson Pass
+        - Healy Pass
+        - Egypt Lake
+        - Monarch Ramparts
+        - {name: Egypt Lake camp, kind: camp, at: [51.1086, -115.8981]}
+      walks:
+        - name: Healy Pass to Egypt Lake
+          date: 3 September
+          points: [[51.0643, -115.7814], [51.0796, -115.8306], [51.092, -115.867], [51.1086, -115.8981]]
     rows:
       - [gdt-142, gdt-143]
       - [gdt-144, gdt-145]
@@ -251,6 +377,28 @@ route:
     label: above
     dates: 4 September
     text: "The last day: up and over, down a long slope of scree to a still lake, over one more pass under a glacier, and the long walk out through burned forest to the road."
+    about: |
+      Ball Pass crosses the Continental Divide from Banff National Park in Alberta to Kootenay National Park in British Columbia, under Mount Ball and its glaciers.
+
+      James Hector of the Palliser expedition named Mount Ball for John Ball, the British under-secretary for the colonies, who helped the expedition get its funding and equipment.
+
+      The forest down Hawk Creek burned in 2003, in fires that took about an eighth of Kootenay National Park.
+    # A trail map of its own (scripts/hike.py): the day's walk routed along the
+    # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
+    hike:
+      box: [-116.077, 51.069, -115.879, 51.149]
+      labels:
+        - Egypt Lake
+        - Scarab Lake
+        - Haiduk Lake
+        - Ball Pass
+        - Haiduk Peak
+        - {name: Whistling Pass, kind: pass, at: [51.1105, -115.9285]}
+        - {name: Ball Pass Junction, kind: camp, at: [51.1352, -115.9689]}
+      walks:
+        - name: Whistling Pass and Ball Pass to the road
+          date: 4 September
+          points: [[51.1086, -115.8981], [51.11, -115.928], [51.12, -115.942], [51.1352, -115.9689], [51.126, -115.989], [51.084, -116.058]]
     rows:
       - video: ball-morning.mp4
         poster: ball-morning.jpg

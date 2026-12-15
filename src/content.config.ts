@@ -103,7 +103,7 @@ const stop = z.object({
 						z.string(),
 						z.object({
 							name: z.string(),
-							kind: z.enum(['lake', 'falls', 'glacier', 'peak', 'pass', 'view']),
+							kind: z.enum(['lake', 'falls', 'glacier', 'area', 'peak', 'pass', 'view', 'camp']),
 							at: z.tuple([z.number(), z.number()]),
 						}),
 					]),

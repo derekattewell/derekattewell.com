@@ -12,6 +12,7 @@ import { imageSrcset, imageUrl, mediaUrl } from '../lib/media';
 import Icon from './Icon.astro';
 import TripMap from './TripMap.astro';
 import HikeMap, { type Hike } from './HikeMap.astro';
+import { emptiest } from '../lib/hike';
 
 interface Props {
 	entry: Entry;
@@ -361,7 +362,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 							<div class="chapter-hike-map">
 								<HikeMap hike={c.trail} place={c.place} />
 								{!p && (
-									<div class:list={['hike-locator', { 'is-tall': tall }]}>
+									<div class:list={['hike-locator', `is-${emptiest(c.trail)}`, { 'is-tall': tall }]}>
 										<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} paths={paths} />
 									</div>
 								)}

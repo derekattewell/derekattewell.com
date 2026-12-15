@@ -8,8 +8,8 @@ A stop's `hike` in the entry:
     hike:
       box: [west, south, east, north]       # the map's box, typed by hand
       labels:                               # names to show, placed where OpenStreetMap has them
-        - Lake O'Hara                       #   (lakes, waterfalls, glaciers, peaks, passes)
-        - {name: Opabin Prospect, kind: view, at: [lat, lon]}   # or typed by hand
+        - Lake O'Hara                       #   (lakes, waterfalls and springs, glaciers, peaks, passes)
+        - {name: Opabin Prospect, kind: view, at: [lat, lon]}   # or typed by hand (also kind: camp)
       walks:
         - name: Lake McArthur
           date: 14 July
@@ -191,11 +191,14 @@ def main():
         for r in water:
             g = shapely.from_wkb(r['geometry'])
             name = (r['names'] or {}).get('primary')
-            if r['class'] == 'waterfall' and name and g.geom_type == 'Point':
+            if r['class'] in ('waterfall', 'spring') and name and g.geom_type == 'Point':
                 named.setdefault(name, ('falls', g))
             elif g.geom_type in ('Polygon', 'MultiPolygon'):
-                if name and (name not in named or g.area > named[name][1].area):
-                    named[name] = ('lake', g)
+                # The biggest piece of that name inside the map (a long lake or
+                # reservoir can come in pieces, most of them elsewhere).
+                inner = g.intersection(clip)
+                if name and not inner.is_empty and (name not in named or inner.area > named[name][1].area):
+                    named[name] = ('lake', inner)
                 c = g.intersection(clip)
                 if not c.is_empty:
                     lakes += rings(c, k, tol)
