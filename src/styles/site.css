@@ -510,12 +510,12 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .chapter-hike-map { position: relative; }
 .hike-locator { position: absolute; top: 0.6rem; right: 0.6rem; width: 26%; padding: 0.2rem; background: var(--paper); box-shadow: 0 1px 3px rgba(15, 27, 42, 0.18); }
 .hike-locator.is-tall { width: 19%; }
-.hike-map { position: relative; width: 100%; overflow: hidden; background: #ece6d8; }
+.hike-map { position: relative; width: 100%; overflow: hidden; background: var(--wash); }
 .hike-map svg { display: block; width: 100%; height: 100%; }
-.hike-lakes { fill: #b4cdd6; stroke: #7f9fac; stroke-width: 1.2; }
-.hike-stream { fill: none; stroke: #8fb0bc; stroke-width: 1.4; }
-.hike-trail { fill: none; stroke: #5e5446; stroke-width: 1.6; stroke-dasharray: 5 4; opacity: 0.55; }
-.hike-walk-halo { fill: none; stroke: rgba(255, 252, 245, 0.9); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+.hike-lakes { fill: #c2d4de; stroke: #8aa3b2; stroke-width: 1.2; }
+.hike-stream { fill: none; stroke: #9db4c1; stroke-width: 1.4; }
+.hike-trail { fill: none; stroke: #4f5b69; stroke-width: 1.6; stroke-dasharray: 5 4; opacity: 0.55; }
+.hike-walk-halo { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
 .hike-walk { fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
 .hike-walk.is-walk-1 { stroke: #b4441f; }
 .hike-walk.is-walk-2 { stroke: var(--ink); }
@@ -524,10 +524,10 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .hike-label {
 	position: absolute; transform: translate(-50%, -50%);
 	font-size: 0.6875rem; font-weight: 500; line-height: 1.1; white-space: nowrap; pointer-events: none;
-	text-shadow: 0 0 2px #f6f1e6, 0 0 3px #f6f1e6, 0 0 5px #f6f1e6;
+	text-shadow: 0 0 2px #f4f6f8, 0 0 3px #f4f6f8, 0 0 5px #f4f6f8;
 }
-.hike-label.is-lake { color: #2c5868; font-style: italic; }
-.hike-label.is-peak, .hike-label.is-pass { display: flex; align-items: center; gap: 0.3rem; transform: translate(-0.25rem, -50%); color: #463d31; }
+.hike-label.is-lake { color: #3a5a6c; font-style: italic; }
+.hike-label.is-peak, .hike-label.is-pass { display: flex; align-items: center; gap: 0.3rem; transform: translate(-0.25rem, -50%); color: var(--ink); }
 .hike-label.is-flipped { flex-direction: row-reverse; transform: translate(calc(-100% + 0.25rem), -50%); }
 .hike-label-mark { flex: none; width: 0; height: 0; border-left: 0.25rem solid transparent; border-right: 0.25rem solid transparent; border-bottom: 0.4375rem solid currentColor; }
 .hike-label.is-pass .hike-label-mark { width: 0.375rem; height: 0.375rem; border: 1.5px solid currentColor; transform: rotate(45deg); }

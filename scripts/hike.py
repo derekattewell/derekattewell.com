@@ -20,9 +20,10 @@ For each it writes, under the stop's id in src/data/hikes/<slug>.json:
   (scripts/route.py, trails before roads), and its length
 - the lakes and streams in the box
 - the labels, at the OpenStreetMap feature of that name
-- a relief image (Copernicus DEM, shaded in warm tones, contours every 50 m,
-  heavier every 250 m, glaciers), written to <cache>/<slug>-<stop>.png:
-  upload it to R2 at maps/<slug>-<stop>.png (served resized like a photo).
+- a relief image (Copernicus DEM, shaded, contours every 50 m,
+  heavier every 250 m, glaciers, in the site's greys), written to
+  <cache>/<slug>-<stop>-<hash>.png: upload it to R2 under maps/ with that
+  name (served resized like a photo). The hash changes when the image does.
 
 Trails, lakes and names are OpenStreetMap's, via Overture Maps (ODbL).
 Never route or place anything from photo GPS.
@@ -104,12 +105,12 @@ def relief(png, w, s, e, n, width=1600):
         columns=['geometry'], filter=inside(w, s, e, n) & (pc.field('class') == 'glacier')).to_pylist()]
     ice = shapely.union_all([g for g in ice if g.geom_type in ('Polygon', 'MultiPolygon')] or [shapely.Point()]).intersection(Box(w, s, e, n))
 
-    # Warm stone, darker with height, shadowed away from a northwest light:
-    # set apart from the cool grey of the road maps.
+    # The site's cool greys, darker with height, shadowed away from a
+    # northwest light: shaded and contoured, unlike the flat road maps.
     ls = LightSource(azdeg=315, altdeg=38)
     shade = ls.hillshade(dem, vert_exag=1.2, dx=cell, dy=cell)
     lo, hi = float(np.nanpercentile(dem, 2)), float(np.nanpercentile(dem, 98))
-    low, high = np.array([0xec, 0xe6, 0xd8]) / 255, np.array([0xc9, 0xbd, 0xa6]) / 255
+    low, high = np.array([0xf1, 0xf3, 0xf5]) / 255, np.array([0xc7, 0xcf, 0xd7]) / 255
     t = np.clip((dem - lo) / max(hi - lo, 1), 0, 1)[..., None]
     base = low * (1 - t) + high * t
     flat = math.sin(math.radians(38))
@@ -122,12 +123,12 @@ def relief(png, w, s, e, n, width=1600):
     for p in getattr(ice, 'geoms', [ice]):
         if p.geom_type == 'Polygon' and not p.is_empty:
             xs, ys = p.exterior.xy
-            ax.fill(xs, ys, facecolor=(0.99, 0.99, 0.985, 0.85), edgecolor='#a59c8c', lw=0.7)
+            ax.fill(xs, ys, facecolor=(1, 1, 1, 0.85), edgecolor='#9aa5b1', lw=0.7)
     smooth = gaussian_filter(dem, 2.0)
     lon = np.linspace(w, e, width); lat = np.linspace(n, s, height)
     a, b = math.floor(np.nanmin(smooth) / 50) * 50, math.ceil(np.nanmax(smooth) / 50) * 50
-    ax.contour(lon, lat, smooth, levels=[z for z in range(a, b + 1, 50) if z % 250], colors='#7d7262', linewidths=0.5, alpha=0.5)
-    ax.contour(lon, lat, smooth, levels=[z for z in range(a, b + 1, 50) if z % 250 == 0], colors='#62584a', linewidths=1.0, alpha=0.7)
+    ax.contour(lon, lat, smooth, levels=[z for z in range(a, b + 1, 50) if z % 250], colors='#6b7785', linewidths=0.5, alpha=0.5)
+    ax.contour(lon, lat, smooth, levels=[z for z in range(a, b + 1, 50) if z % 250 == 0], colors='#4f5b69', linewidths=1.0, alpha=0.65)
     ax.set_xlim(w, e); ax.set_ylim(s, n)
     fig.savefig(png, dpi=dpi)
     plt.close(fig)
@@ -212,10 +213,16 @@ def main():
 
         png = os.path.join(R.cache, f'{slug}-{sid}.png')
         width, height, zlo, zhi = relief(png, w, s, e, n)
-        print(f'  relief {png} {width}x{height}, {zlo}–{zhi} m')
+        # Named by its contents: a redrawn image gets a new address, so no
+        # cache anywhere can serve the old one in its place.
+        import hashlib
+        tag = hashlib.sha1(open(png, 'rb').read()).hexdigest()[:8]
+        name = f'{slug}-{sid}-{tag}.png'
+        os.replace(png, os.path.join(R.cache, name))
+        print(f'  relief {os.path.join(R.cache, name)} {width}x{height}, {zlo}–{zhi} m: upload to R2 at maps/{name}')
         out[sid] = {
             'box': [w, s, e, n], 'aspect': round((e - w) * k / (n - s), 4),
-            'relief': {'src': f'maps/{slug}-{sid}.png', 'width': width, 'height': height},
+            'relief': {'src': f'maps/{name}', 'width': width, 'height': height},
             'trails': trails, 'walks': walks, 'lakes': lakes, 'streams': streams, 'labels': labels,
             # What it was made from, so the page can tell when to run this again.
             'from': {'box': h['box'], 'labels': h.get('labels', []), 'walks': [
