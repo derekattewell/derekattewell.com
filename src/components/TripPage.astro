@@ -11,6 +11,7 @@ import type { Entry } from '../lib/entries';
 import { imageSrcset, imageUrl, mediaUrl } from '../lib/media';
 import Icon from './Icon.astro';
 import TripMap from './TripMap.astro';
+import HikeMap, { type Hike } from './HikeMap.astro';
 
 interface Props {
 	entry: Entry;
@@ -86,7 +87,7 @@ let n = 0;
 const chapters = data.route.flatMap((stop, i) =>
 	stop.passing || data.route.findIndex((s) => s.place === stop.place && !s.passing) !== i
 		? []
-		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map((r) => checkRow(toRow(r))).filter(shown) }],
+		: [{ ...stop, i, num: ++n, id: slug(stop.place), rows: stop.rows.map((r) => checkRow(toRow(r))).filter(shown), trail: undefined as ReturnType<typeof hikeOf> }],
 );
 const links = data.route.map((_, i) => chapters.find((c) => c.i === i)?.id);
 
@@ -113,6 +114,18 @@ const paths = data.route.map((stop, i): [number, number][] | undefined => {
 if (routed && routed.legs.length !== data.route.length) {
 	throw new Error(`${entry.id}: the route has changed. Run: python3 scripts/route.py ${entry.id}`);
 }
+// Trail maps for the stops where we walked (scripts/hike.py), checked against
+// each stop's `hike` so changed walks can't ship with old lines.
+const hikeFile = path.join(process.cwd(), 'src/data/hikes', `${entry.id}.json`);
+const hiked = fs.existsSync(hikeFile) ? JSON.parse(fs.readFileSync(hikeFile, 'utf8')) : undefined;
+const hikeOf = (stop: (typeof data.route)[number]): (Hike & { credit: string }) | undefined => {
+	if (!stop.hike) return undefined;
+	const h = hiked?.hikes?.[slug(stop.place)];
+	const want = { box: stop.hike.box, labels: stop.hike.labels, walks: stop.hike.walks.map((w) => ({ name: w.name, ...(w.date ? { date: w.date } : {}), back: w.back, points: w.points })) };
+	if (!h || !same(h.from, want)) throw new Error(`${entry.id}: the trail map for ${stop.place} is missing or out of date. Run: python3 scripts/hike.py ${entry.id}`);
+	return { ...h, credit: hiked.credit };
+};
+for (const c of chapters) c.trail = hikeOf(c);
 // The basemap's credit, then the route's, unless the basemap already credits OpenStreetMap.
 const credit = [basemap.credit, routed && !String(basemap.credit ?? '').includes('OpenStreetMap') ? routed.credit : '']
 	.filter(Boolean)
@@ -310,7 +323,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 				</section>
 			)}
 			<section class="trip-chapter" id={c.id} aria-labelledby={`${c.id}-title`}>
-				<header class:list={['chapter-head', { 'has-voice': c.voice }]}>
+				<header class:list={['chapter-head', { 'has-voice': c.voice && !c.trail, 'has-hike': c.trail }]}>
 					<p class="chapter-num" aria-hidden="true">{pad2(c.num)}</p>
 					<div class="chapter-title">
 						<Heading id={`${c.id}-title`}>{c.place}</Heading>
@@ -343,7 +356,30 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 							<figcaption>Derek</figcaption>
 						</figure>
 					)}
-					{p?.map ? (
+					{c.trail ? (
+						<figure class="chapter-hike">
+							<div class="chapter-hike-map">
+								<HikeMap hike={c.trail} place={c.place} />
+								{!p && (
+									<div class:list={['hike-locator', { 'is-tall': tall }]}>
+										<TripMap route={data.route} map={map} current={c.i} variant="mini" links={links} paths={paths} />
+									</div>
+								)}
+							</div>
+							<figcaption>
+								<ul class="hike-legend">
+									{c.trail.walks.map((wk, j) => (
+										<li>
+											<span class:list={['hike-swatch', `is-walk-${j + 1}`]} aria-hidden="true" />
+											<span class="hike-legend-name">{wk.name}</span>
+											<span class="hike-legend-meta">{[wk.date, `${wk.km.toLocaleString('en-CA')} km${wk.back ? ' there and back' : ''}`].filter(Boolean).join(' · ')}</span>
+										</li>
+									))}
+								</ul>
+								<p class="hike-credit">{c.trail.credit}</p>
+							</figcaption>
+						</figure>
+					) : p?.map ? (
 						<div class:list={['chapter-map', { 'is-tall': p.tall }]}>
 							<TripMap route={p.stops} map={p.map} current={c.i - p.from} variant="mini" links={p.links} paths={p.paths} start={p.chapters[0].num} />
 						</div>

@@ -268,6 +268,19 @@ route:
 
       Lake McArthur is named after J. J. McArthur, a Dominion Land Surveyor who mapped these mountains in the 1880s and 1890s.
     voice: "We knew Lake O'Hara was a bucket-list spot, but it's almost impossible to get a reservation for the bus in. Early in the trip we met a nice couple at a campsite who told us the trick was to be flexible and just keep calling for cancellations. We took their advice, and got in at the tail end of our trip."
+    # A trail map of its own (scripts/hike.py): walks routed along the trails
+    # through waypoints typed by hand (trailheads, passes, lakes), never photo GPS.
+    hike:
+      box: [-116.366, 51.329, -116.296, 51.371]
+      labels: [Lake O'Hara, Mary Lake, Schaffer Lake, Lake McArthur, Lake Oesa, Opabin Lake, Wiwaxy Gap, McArthur Pass, Yukness Mountain]
+      walks:
+        - name: Lake McArthur
+          date: 14 July
+          back: true
+          points: [[51.3573, -116.3386], [51.3484, -116.3496], [51.3372, -116.3466]]
+        - name: The Alpine Circuit
+          date: 15 July
+          points: [[51.3573, -116.3386], [51.3654, -116.3246], [51.3617, -116.3156], [51.3555, -116.3089], [51.3512, -116.3208], [51.3432, -116.3162], [51.3494, -116.3232], [51.3545, -116.3355]]
     rows:
       - [img_2694, img_2648]
       - [img_2713, img_2737, img_2755]

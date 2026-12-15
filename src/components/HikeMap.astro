@@ -1,0 +1,54 @@
+---
+// A trail map for one stop: where we walked, close in, drawn apart from the
+// trip's road maps. Warm shaded relief and contours underneath, the lakes and
+// streams, every trail faint, and our walks strong, each in its own colour.
+// Made by scripts/hike.py into src/data/hikes/<entry>.json.
+import { imageUrl } from '../lib/media';
+
+export type Hike = {
+	box: [number, number, number, number];
+	aspect: number;
+	relief: { src: string; width: number; height: number };
+	trails: number[][][];
+	walks: { name: string; date?: string; back: boolean; km: number; path: number[][] }[];
+	lakes: number[][][];
+	streams: number[][][];
+	labels: { name: string; kind: 'lake' | 'peak' | 'pass'; lat: number; lon: number }[];
+};
+
+interface Props {
+	hike: Hike;
+	place: string;
+}
+const { hike, place } = Astro.props;
+const [w, s, e, n] = hike.box;
+const k = Math.cos((((s + n) / 2) * Math.PI) / 180);
+const W = 1000;
+const H = W / hike.aspect;
+const sc = W / ((e - w) * k);
+const X = (lon: number) => (lon - w) * k * sc;
+const Y = (lat: number) => (n - lat) * sc;
+const d = (pts: number[][], close = false) =>
+	pts.map(([lon, lat], i) => `${i ? 'L' : 'M'}${X(lon).toFixed(1)} ${Y(lat).toFixed(1)}`).join('') + (close ? 'Z' : '');
+const lakes = hike.lakes.map((r) => d(r, true)).join('');
+const pct = (lon: number, lat: number) => `left:${((X(lon) / W) * 100).toFixed(2)}%;top:${((Y(lat) / H) * 100).toFixed(2)}%`;
+const starts = [...new Map(hike.walks.map((wk) => [wk.path[0].join(','), wk.path[0]])).values()];
+---
+
+<div class="hike-map" style={`aspect-ratio:${hike.aspect}`}>
+	<svg viewBox={`0 0 ${W} ${H.toFixed(1)}`} role="img" aria-label={`A trail map of ${place}: ${hike.walks.map((wk) => wk.name).join(', and ')}.`}>
+		<image href={imageUrl(hike.relief.src, 1600)} x="0" y="0" width={W} height={H.toFixed(1)} preserveAspectRatio="none" />
+		<path class="hike-lakes" d={lakes} fill-rule="evenodd" />
+		{hike.streams.map((p) => <path class="hike-stream" d={d(p)} />)}
+		{hike.trails.map((p) => <path class="hike-trail" d={d(p)} />)}
+		{hike.walks.map((wk) => <path class="hike-walk-halo" d={d(wk.path)} />)}
+		{hike.walks.map((wk, i) => <path class:list={['hike-walk', `is-walk-${i + 1}`]} d={d(wk.path)} />)}
+		{starts.map(([lon, lat]) => <circle class="hike-start" cx={X(lon).toFixed(1)} cy={Y(lat).toFixed(1)} r="7" />)}
+	</svg>
+	{hike.labels.map((l) => (
+		<span class:list={['hike-label', `is-${l.kind}`, { 'is-flipped': l.kind !== 'lake' && X(l.lon) > W * 0.72 }]} style={pct(l.lon, l.lat)} aria-hidden="true">
+			{l.kind !== 'lake' && <i class="hike-label-mark" />}
+			{l.name}
+		</span>
+	))}
+</div>

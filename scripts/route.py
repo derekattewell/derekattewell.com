@@ -59,12 +59,9 @@ TRAILS = {'path', 'footway', 'bridleway', 'track', 'steps', 'pedestrian', 'cycle
 ON_ROUTE, SCRAMBLE = 0.8, 4
 CLASSES = sorted(set(ROAD) | set(LOCAL) | set(FOOT))
 
-slug = sys.argv[1]
-cache = sys.argv[2] if len(sys.argv) > 2 else '/tmp/route-cache'
-os.makedirs(cache, exist_ok=True)
+# Tiles of roads and trails are cached here (scripts/hike.py shares them).
+cache = '/tmp/route-cache'
 root = os.path.join(os.path.dirname(__file__), '..')
-text = open(os.path.join(root, 'src/content/entries', f'{slug}.md')).read()
-route = yaml.safe_load(text.split('---')[1])['route']
 
 _dataset = None
 def segments():
@@ -312,47 +309,58 @@ def leg_path(a, b, by):
     km = sum(metres(p, q) for p, q in zip(coords, coords[1:])) / 1000
     return coords, km
 
-# Simplify to what the map can show: a 3000th of the width of the stops it
-# is drawn with. A flight starts a new run of stops (a trip in parts: each
-# island has its own map), so an island's roads keep an island's detail.
-runs, run = [], []
-for i, s in enumerate(route):
-    if i and s.get('by') == 'air':
-        runs.append(run)
-        run = []
-    run.append(i)
-runs.append(run)
-def scale(idx):
-    lats = [route[i]['lat'] for i in idx]
-    lons = [route[i]['lon'] for i in idx]
-    k = math.cos(math.radians((min(lats) + max(lats)) / 2))
-    tol = max((max(lons) - min(lons)) * k / 3000, 0.00002)
-    return k, tol, 5 if tol < 0.001 else 4
-scales = {i: scale(idx) for idx in runs for i in idx}
+def main():
+    global cache
+    slug = sys.argv[1]
+    cache = sys.argv[2] if len(sys.argv) > 2 else cache
+    os.makedirs(cache, exist_ok=True)
+    text = open(os.path.join(root, 'src/content/entries', f'{slug}.md')).read()
+    route = yaml.safe_load(text.split('---')[1])['route']
 
-legs, modes = [None], set()
-for i, (a, b) in enumerate(zip(route, route[1:]), 1):
-    by = b.get('by', 'road')
-    if by not in ('road', 'rail', 'foot'):
-        legs.append(None)
-        continue
-    print(f'{a["place"]} -> {b["place"]} ({by})', flush=True)
-    coords, km = leg_path(a, b, by)
-    k0, tol, digits = scales[i]
-    line = LineString([(x * k0, y) for x, y in coords]).simplify(tol)
-    path = [[round(x / k0, digits), round(y, digits)] for x, y in line.coords]
-    print(f'    {km:.0f} km, {len(path)} points')
-    modes.add(by)
-    legs.append({'by': by, 'from': [a['lat'], a['lon']], 'via': b.get('via', []), 'to': [b['lat'], b['lon']], 'path': path})
+    # Simplify to what the map can show: a 3000th of the width of the stops it
+    # is drawn with. A flight starts a new run of stops (a trip in parts: each
+    # island has its own map), so an island's roads keep an island's detail.
+    runs, run = [], []
+    for i, s in enumerate(route):
+        if i and s.get('by') == 'air':
+            runs.append(run)
+            run = []
+        run.append(i)
+    runs.append(run)
+    def scale(idx):
+        lats = [route[i]['lat'] for i in idx]
+        lons = [route[i]['lon'] for i in idx]
+        k = math.cos(math.radians((min(lats) + max(lats)) / 2))
+        tol = max((max(lons) - min(lons)) * k / 3000, 0.00002)
+        return k, tol, 5 if tol < 0.001 else 4
+    scales = {i: scale(idx) for idx in runs for i in idx}
 
-what = ', '.join(x for x, m in (('roads', 'road'), ('railways', 'rail'), ('trails', 'foot')) if m in modes)
-what = ' and '.join(what.rsplit(', ', 1))
-out = {
-    'source': 'Roads and trails from OpenStreetMap via Overture Maps (ODbL), routed by scripts/route.py',
-    'credit': f'The route follows {what} © OpenStreetMap contributors.',
-    'legs': legs,
-}
-dest = os.path.join(root, 'src/data/routes', f'{slug}.json')
-os.makedirs(os.path.dirname(dest), exist_ok=True)
-json.dump(out, open(dest, 'w'), separators=(',', ':'))
-print(f'wrote {dest}: {os.path.getsize(dest) // 1024} KB')
+    legs, modes = [None], set()
+    for i, (a, b) in enumerate(zip(route, route[1:]), 1):
+        by = b.get('by', 'road')
+        if by not in ('road', 'rail', 'foot'):
+            legs.append(None)
+            continue
+        print(f'{a["place"]} -> {b["place"]} ({by})', flush=True)
+        coords, km = leg_path(a, b, by)
+        k0, tol, digits = scales[i]
+        line = LineString([(x * k0, y) for x, y in coords]).simplify(tol)
+        path = [[round(x / k0, digits), round(y, digits)] for x, y in line.coords]
+        print(f'    {km:.0f} km, {len(path)} points')
+        modes.add(by)
+        legs.append({'by': by, 'from': [a['lat'], a['lon']], 'via': b.get('via', []), 'to': [b['lat'], b['lon']], 'path': path})
+
+    what = ', '.join(x for x, m in (('roads', 'road'), ('railways', 'rail'), ('trails', 'foot')) if m in modes)
+    what = ' and '.join(what.rsplit(', ', 1))
+    out = {
+        'source': 'Roads and trails from OpenStreetMap via Overture Maps (ODbL), routed by scripts/route.py',
+        'credit': f'The route follows {what} © OpenStreetMap contributors.',
+        'legs': legs,
+    }
+    dest = os.path.join(root, 'src/data/routes', f'{slug}.json')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    json.dump(out, open(dest, 'w'), separators=(',', ':'))
+    print(f'wrote {dest}: {os.path.getsize(dest) // 1024} KB')
+
+if __name__ == '__main__':
+    main()

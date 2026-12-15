@@ -91,6 +91,22 @@ const stop = z.object({
 	about: z.string().optional(),
 	// Derek's own words about this stop, beside his sketch (see the row above).
 	voice: z.string().optional(),
+	// Where we walked from this stop: a trail map of its own, made by
+	// scripts/hike.py into src/data/hikes/<entry>.json (see there).
+	hike: z
+		.object({
+			box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+			labels: z.array(z.string()).default([]),
+			walks: z.array(
+				z.object({
+					name: z.string(),
+					date: z.string().optional(),
+					back: z.boolean().default(false),
+					points: z.array(z.tuple([z.number(), z.number()])).min(2),
+				}),
+			).min(1),
+		})
+		.optional(),
 	rows: z.array(row).default([]),
 });
 // A trip to places far apart (islands, a city at the end) is told in parts.
