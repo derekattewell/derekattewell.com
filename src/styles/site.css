@@ -491,6 +491,13 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 .trip-voice blockquote { grid-column: 2; grid-row: 2; margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
 .chapter-text > .trip-voice:not(:first-child) { margin-top: 1.5rem; }
 .chapter-text > .trip-about:not(:first-child) { margin-top: 1.5rem; }
+/* Derek's note on a stop sits in the left column under the stop's name, so a
+   long note doesn't push the text column down. The text and map span every
+   row; the last row takes up any slack, so the note stays snug under the name. */
+.chapter-head.has-voice { grid-template-rows: auto auto 1fr; }
+.chapter-head.has-voice .chapter-num, .chapter-head.has-voice .chapter-title { grid-row: 1; }
+.chapter-head.has-voice .chapter-text, .chapter-head.has-voice .chapter-map { grid-row: 1 / -1; }
+.chapter-voice { grid-column: 2 / span 4; grid-row: 2; align-self: start; max-width: 28rem; margin-top: 2rem; }
 .trip-voice.is-row { max-width: 32rem; margin: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem) calc((100% + var(--col-gap)) * 5 / 12); }
 
 .trip-end {
@@ -503,6 +510,13 @@ a.trip-map-dot:hover .trip-map-name { color: var(--ink); text-decoration: underl
 @media (min-width: 48.01em) and (max-width: 80em) {
 	.chapter-text { grid-column: 6 / span 7; }
 	.chapter-map { grid-column: 2 / span 4; grid-row: 2; max-width: 15rem; margin-top: 1.5rem; }
+	.chapter-map.is-tall { grid-column: 2 / span 2; }
+	.chapter-head { grid-template-rows: auto 1fr; }
+	.chapter-text { grid-row: 1 / -1; }
+	.chapter-num, .chapter-title { grid-row: 1; }
+	.chapter-head.has-voice { grid-template-rows: auto auto auto 1fr; }
+	.chapter-head.has-voice .chapter-map { grid-row: 3; }
+	.chapter-head.has-voice .chapter-voice { margin-top: 1.5rem; }
 }
 
 /* ---------- Trip slideshow ---------- */
@@ -741,6 +755,9 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.has-tall-map .trip-stops { margin-top: 0.75rem; }
 	.has-tall-map .trip-overview { margin-top: 2.5rem; }
 	.trip-note, .trip-voice.is-row { margin-left: 0; }
+	.chapter-head.has-voice { grid-template-rows: none; }
+	.chapter-head.has-voice .chapter-num, .chapter-head.has-voice .chapter-title, .chapter-head.has-voice .chapter-text, .chapter-head.has-voice .chapter-map, .chapter-head.has-voice .chapter-voice { grid-row: auto; }
+	.chapter-voice { grid-column: 1 / -1; margin-top: 0.5rem; max-width: none; }
 	.trip-map-name { font-size: 0.75rem; }
 	.trip-map--full .trip-map-dot { width: 1.125rem; height: 1.125rem; }
 	.trip-map--full .trip-map-num { font-size: 0.625rem; }

@@ -310,22 +310,15 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 				</section>
 			)}
 			<section class="trip-chapter" id={c.id} aria-labelledby={`${c.id}-title`}>
-				<header class="chapter-head">
+				<header class:list={['chapter-head', { 'has-voice': c.voice }]}>
 					<p class="chapter-num" aria-hidden="true">{pad2(c.num)}</p>
 					<div class="chapter-title">
 						<Heading id={`${c.id}-title`}>{c.place}</Heading>
 						{c.dates && <p class="chapter-dates">{c.dates}</p>}
 					</div>
-					{(c.text || c.about || c.voice) && (
+					{(c.text || c.about) && (
 						<div class="chapter-text">
 							{c.text && <p>{c.text}</p>}
-							{c.voice && (
-								<figure class="trip-voice">
-									<img class="trip-voice-face" src={sketchSrc} srcset={sketchSrcset} width="40" height="40" alt="" loading="lazy" />
-									<blockquote><p>{c.voice}</p></blockquote>
-									<figcaption>Derek</figcaption>
-								</figure>
-							)}
 							{c.about && (() => {
 								const [lead, ...rest] = paras(c.about);
 								return (
@@ -342,6 +335,13 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 								);
 							})()}
 						</div>
+					)}
+					{c.voice && (
+						<figure class="trip-voice chapter-voice">
+							<img class="trip-voice-face" src={sketchSrc} srcset={sketchSrcset} width="40" height="40" alt="" loading="lazy" />
+							<blockquote><p>{c.voice}</p></blockquote>
+							<figcaption>Derek</figcaption>
+						</figure>
 					)}
 					{p?.map ? (
 						<div class:list={['chapter-map', { 'is-tall': p.tall }]}>
