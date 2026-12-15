@@ -48,6 +48,9 @@ const row = z.union([
 	z.object({ photos: z.array(z.string()).min(1), caption: z.string().optional() }),
 	// A line of text between photos.
 	z.object({ text: z.string() }),
+	// Derek's own words between photos, beside his sketch. Only what he wrote
+	// or told us, never written for him.
+	z.object({ voice: z.string() }),
 	// A short silent clip that plays on a loop, full width, like a photo that
 	// moves. `video` and `poster` are file names in R2 under the entry's slug,
 	// made with scripts/clip.swift (see CLAUDE.md, Video).
@@ -82,6 +85,12 @@ const stop = z.object({
 	part: z.string().optional(),
 	dates: z.string().optional(),
 	text: z.string().optional(),
+	// About the place itself: what it is, how it came to be. The first
+	// paragraph shows; the rest (paragraphs split by a blank line) opens
+	// behind "More about <place>". Facts only, checked, in the site's voice.
+	about: z.string().optional(),
+	// Derek's own words about this stop, beside his sketch (see the row above).
+	voice: z.string().optional(),
 	rows: z.array(row).default([]),
 });
 // A trip to places far apart (islands, a city at the end) is told in parts.

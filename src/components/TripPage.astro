@@ -45,6 +45,7 @@ type Video = { src: string; poster?: string; alt: string; caption?: string; widt
 type Row =
 	| { kind: 'photos'; photos: Photo[]; caption?: string }
 	| { kind: 'text'; text: string }
+	| { kind: 'voice'; text: string }
 	| { kind: 'video'; video: Video };
 // Clips and their posters live in R2 beside the entry's photos, at <entry>/<file>.
 // In development a copy in public/local-media/<entry>/ (never in git) wins, so
@@ -57,6 +58,7 @@ const toRow = (r: (typeof data.route)[number]['rows'][number]): Row => {
 	if (typeof r === 'string') return { kind: 'photos', photos: [find(r)] };
 	if (Array.isArray(r)) return { kind: 'photos', photos: r.map(find) };
 	if ('text' in r) return { kind: 'text', text: r.text };
+	if ('voice' in r) return { kind: 'voice', text: r.voice };
 	if ('video' in r) {
 		const { video, poster, ...rest } = r;
 		return {
@@ -180,6 +182,14 @@ const overviewCaption = parts.length ? `The parts, by air. ${basemap.credit ?? '
 const partOf = (i: number) => parts.find((p) => i >= p.from && i < p.to);
 const Heading = parts.length ? 'h3' : 'h2';
 
+// Notes about the places, and Derek's own words beside his sketch. A page with
+// either sets its chapter text a size smaller, so the three sit together.
+const paras = (t: string) => t.trim().split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' '));
+const hasNotes = data.route.some((s) => s.about || s.voice || s.rows.some((r) => typeof r === 'object' && !Array.isArray(r) && 'voice' in r));
+const sketch = 'about/headshot.webp';
+const sketchSrc = imageUrl(sketch, 96);
+const sketchSrcset = `${imageUrl(sketch, 96)} 1x, ${imageUrl(sketch, 192)} 2x`;
+
 // Every photo opens the slideshow, at that photo, with its details beside it.
 // Without JavaScript each is a link to the photo, large.
 const fmtDate = (d?: Date) =>
@@ -201,7 +211,7 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 	noindex={family || data.visibility !== 'public'}
 	image={family || data.visibility === 'family' ? undefined : data.cover}
 >
-	<article class="trip">
+	<article class:list={['trip', { 'has-notes': hasNotes }]}>
 		<header class="trip-head">
 			<p class="meta">
 				<a href="/journal/">Journal</a> · <time datetime={data.date.toISOString().slice(0, 10)}>{month}</time>
@@ -306,7 +316,33 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 						<Heading id={`${c.id}-title`}>{c.place}</Heading>
 						{c.dates && <p class="chapter-dates">{c.dates}</p>}
 					</div>
-					{c.text && <p class="chapter-text">{c.text}</p>}
+					{(c.text || c.about || c.voice) && (
+						<div class="chapter-text">
+							{c.text && <p>{c.text}</p>}
+							{c.voice && (
+								<figure class="trip-voice">
+									<img class="trip-voice-face" src={sketchSrc} srcset={sketchSrcset} width="40" height="40" alt="" loading="lazy" />
+									<blockquote><p>{c.voice}</p></blockquote>
+									<figcaption>Derek</figcaption>
+								</figure>
+							)}
+							{c.about && (() => {
+								const [lead, ...rest] = paras(c.about);
+								return (
+									<aside class="trip-about" aria-label={`About ${c.place}`}>
+										<p class="trip-about-label"><Icon name="mountain" size={16} /> About the place</p>
+										<p>{lead}</p>
+										{rest.length > 0 && (
+											<details>
+												<summary>More about {c.place} <Icon name="chevron-down" size={16} /></summary>
+												{rest.map((t) => <p>{t}</p>)}
+											</details>
+										)}
+									</aside>
+								);
+							})()}
+						</div>
+					)}
 					{p?.map ? (
 						<div class:list={['chapter-map', { 'is-tall': p.tall }]}>
 							<TripMap route={p.stops} map={p.map} current={c.i - p.from} variant="mini" links={p.links} paths={p.paths} start={p.chapters[0].num} />
@@ -325,6 +361,12 @@ const viewAttrs = (p: Photo, place: string, caption?: string) => ({
 				{c.rows.map((row) =>
 					row.kind === 'text' ? (
 						<p class="trip-note">{row.text}</p>
+					) : row.kind === 'voice' ? (
+						<figure class="trip-voice is-row">
+							<img class="trip-voice-face" src={sketchSrc} srcset={sketchSrcset} width="40" height="40" alt="" loading="lazy" />
+							<blockquote><p>{row.text}</p></blockquote>
+							<figcaption>Derek</figcaption>
+						</figure>
 					) : row.kind === 'video' ? (
 						<figure class="trip-row trip-video">
 							<video

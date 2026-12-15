@@ -29,6 +29,12 @@ route:
     label: right
     dates: 7 July
     text: "Into the mountains at Banff: Lake Minnewanka and Two Jack Lake in the afternoon, then west along the Bow Valley Parkway."
+    about: |
+      Banff is Canada's oldest national park, set aside in 1885 after railway workers came upon hot springs in a cave on the side of Sulphur Mountain.
+
+      Lake Minnewanka, "Water of the Spirits" to the Stoney Nakoda, is partly made: dams in 1912 and 1941 raised it by about 30 m and drowned the little resort village of Minnewanka Landing, whose foundations divers still visit.
+
+      Morant's Curve, where the railway bends along the Bow, is named after Nicholas Morant, the Canadian Pacific photographer who spent decades making pictures of trains on it for the company's posters.
     rows:
       - img_9526
       - [img_9528, img_9539]
@@ -50,6 +56,12 @@ route:
     label: left
     dates: 9 July
     text: "Over the divide into Yoho, and an evening walk to Wapta Falls on the Kicking Horse River."
+    about: |
+      Wapta Falls is the biggest waterfall on the Kicking Horse River: the whole river drops about 30 m over a ledge some 150 m wide.
+
+      The river got its name near here in 1858. James Hector, the geologist of the Palliser Expedition, was kicked in the chest by his packhorse and knocked out cold, and the story goes that his men had begun to dig his grave by the time he came round.
+
+      Wapta is the Stoney word for river.
     rows:
       - img_0416
       - [img_0358, img_0381]
@@ -69,6 +81,12 @@ route:
     label: right
     dates: 10 July
     text: "A morning by the river, then up past Sherbrooke Lake to the meadows and waterfalls above it, under low cloud."
+    about: |
+      Sherbrooke Lake sits in a hanging valley just west of Kicking Horse Pass, where the railway and the highway cross the Continental Divide.
+
+      Coming down from the pass into Yoho, the first railway ran straight down the Big Hill, a 4.5% grade, the steepest of any main line in North America. Runaways and wrecks were common until 1909, when the Spiral Tunnels looped the line through the mountains on either side of the valley to ease it.
+
+      Long freight trains are longer than the tunnels, so from the viewpoint on the highway you can see one coming out of the mountain above its own tail going in.
     rows:
       - img_0682
       - [img_0602, img_0642]
@@ -88,6 +106,12 @@ route:
     label: above
     dates: 11 July
     text: "Up the Yoho Valley to Takakkaw Falls, and on along the river on foot to Laughing Falls and Twin Falls."
+    about: |
+      Takakkaw Falls drops more than 300 m from the lip of the valley, 254 m of it in its main fall: one of the highest waterfalls in Canada. Its name is Cree, roughly "it is magnificent".
+
+      It is fed by the Daly Glacier, on the Waputik Icefield above, so it runs hardest on hot summer afternoons and slows to a trickle by winter.
+
+      Yoho is also a Cree expression of awe and wonder. Further up the valley, the Twin Falls Tea House was built by the Canadian Pacific Railway in 1923–24 and still runs without electricity.
     rows:
       - [img_1004, img_1016, img_1026]
       - [img_1033, img_1055]
@@ -106,6 +130,12 @@ route:
     label: left
     dates: 11 July
     text: "The Kicking Horse at the Natural Bridge, then Emerald Lake as the light went, hazy and perfectly still, and the Natural Bridge again in the dark."
+    about: |
+      Emerald Lake gets its colour from rock flour: rock ground as fine as dust by glaciers and washed into the lake, where it hangs in the water and scatters the green and blue of the light.
+
+      It was found by outsiders in 1882, when the guide Tom Wilson went looking for his horses, which had strayed. The same summer Stoney guides had taken him to Lake Louise.
+
+      Just down the road, the Kicking Horse River has worn its way under a ledge of limestone: the Natural Bridge.
     rows:
       - [img_1465, img_1477]
       - img_1494
@@ -123,6 +153,12 @@ route:
     label: right
     dates: 12 July
     text: "Moraine Lake in the morning, under the Valley of the Ten Peaks."
+    about: |
+      Moraine Lake sat on the back of the Canadian twenty-dollar bill in the 1969 and 1979 series.
+
+      Its name is a mistake. The explorer Walter Wilcox, in 1899, took the great pile of rubble at its outlet for a glacial moraine. Most of it is a rockslide, come down from the Tower of Babel beside it.
+
+      The Valley of the Ten Peaks behind it was first numbered in Stoney, one to ten; most of the peaks have since been given English names.
     rows:
       - img_1719
       - [img_1701, img_1733, img_1742]
@@ -134,6 +170,10 @@ route:
     label: right
     dates: 12 July
     text: "North up the Icefields Parkway: Peyto Lake from the lookout, then Waterfowl Lake under Mount Chephren."
+    about: |
+      Peyto Lake is named after Bill Peyto, an English-born mountain guide and later park warden, known for his temper and his skill in the backcountry, who is said to have camped by it.
+
+      Its colour, like the other glacial lakes, is rock flour, washed down from the Peyto Glacier. The lookout is just below Bow Summit, the highest point on the Icefields Parkway.
     rows:
       - [img_1850, img_1883, img_1903]
       - img_1906
@@ -145,6 +185,10 @@ route:
     label: left
     dates: 12 July
     text: "A waterfall by the road, and Sunwapta Falls in its canyon."
+    about: |
+      Sunwapta is Stoney for turbulent water. Here the Sunwapta River turns sharply and drops into a narrow limestone canyon on its way to the Athabasca.
+
+      The Icefields Parkway, which links Lake Louise and Jasper along the Divide, was built from 1931 to 1940 as a Depression relief project, much of it by hand, and opened in 1940.
     rows:
       - [img_1981, img_1994]
   - place: Maligne Lake
@@ -155,6 +199,12 @@ route:
     label: right
     dates: 12 July
     text: "On past Jasper to Maligne Lake for the evening."
+    about: |
+      Maligne Lake, about 22 km long, is the largest natural lake in the Canadian Rockies. The name is French for wicked, given in 1846 by the missionary Pierre-Jean De Smet to the river that drains it, for how hard it was to cross.
+
+      Mary Schäffer reached it in 1908, following a map drawn from memory by the Stoney guide Samson Beaver, and her account made it known. The red and white boathouse was built in 1928 by the outfitter Curly Phillips.
+
+      Medicine Lake, on the way down, all but disappears every autumn. It drains through sinkholes in its bed into one of the largest underground river systems known, and the water comes back up kilometres away, in Maligne Canyon and the lakes near Jasper.
     rows:
       - [img_2035, img_2025]
       - [img_2050, img_2077]
@@ -168,6 +218,10 @@ route:
     label: left
     dates: 13 July
     text: "Heading back south: a dock on a still lake in the morning, then Athabasca Falls."
+    about: |
+      Athabasca Falls is not high, about 23 m, but the whole Athabasca River goes over it, through a gap in a ledge of hard quartzite, and has cut a narrow canyon and smooth potholes into the softer rock below.
+
+      The river runs north from the Columbia Icefield and, by way of the Mackenzie, ends in the Arctic Ocean.
     rows:
       - img_2161
       - [img_2171, img_2186]
@@ -178,6 +232,12 @@ route:
     label: right
     dates: 13 July
     text: "The Columbia Icefield, and up Wilcox Pass for the view back over the glaciers, with bighorn sheep on the snow."
+    about: |
+      The Columbia Icefield is the largest in the Rockies, more than 200 square kilometres of ice along the Continental Divide. Its meltwater runs to three oceans: the Pacific by the Columbia, the Arctic by the Athabasca, and the Atlantic by the North Saskatchewan and Hudson Bay.
+
+      The Athabasca Glacier, the tongue of it you can walk up to, has shrunk back more than 1.5 km in the last 125 years and is still losing several metres a year. Signs along the path mark where its edge was.
+
+      Wilcox Pass is named after Walter Wilcox, who went over it in 1896. The glacier then reached across the valley floor, and the pass was the way around it.
     rows:
       - img_2225
       - [img_2264, img_2267]
@@ -201,6 +261,13 @@ route:
     label: below
     dates: 14–15 July
     text: "Two days at Lake O'Hara: up to Lake McArthur, and the next day the Alpine Circuit, around the lake by its high ledges."
+    about: |
+      No private cars go up the road to Lake O'Hara. The way in is a Parks Canada bus with a strictly limited number of seats a day, or 11 km on foot, a limit that keeps the area as quiet and unworn as it is.
+
+      Most of the trails around the lake were laid out and built by two men, Tommy Link and Lawrence Grassi, an Italian-born coal miner turned trail builder. The stone steps on the climb to Lake Oesa are Grassi's.
+
+      Lake McArthur is named after J. J. McArthur, a Dominion Land Surveyor who mapped these mountains in the 1880s and 1890s.
+    voice: "We knew Lake O'Hara was a bucket-list spot, but it's almost impossible to get a reservation for the bus in. Early in the trip we met a nice couple at a campsite who told us the trick was to be flexible and just keep calling for cancellations. We took their advice, and got in at the tail end of our trip."
     rows:
       - [img_2694, img_2648]
       - [img_2713, img_2737, img_2755]
