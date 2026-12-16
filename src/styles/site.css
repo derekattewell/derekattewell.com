@@ -836,3 +836,94 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 	.trip-chapter { scroll-margin-top: calc(var(--bar) + 1rem); }
 	.trip-end { flex-direction: column; }
 }
+
+/* ---------- Comments (src/lib/comments.ts) ----------
+   Only for a signed-in visitor: a thread at the end of each day of a trip,
+   and one beside each photo in the slideshow. Quiet, like the notes about a
+   place: names in ink, everything else muted, hairlines between. */
+
+.trip-signin { display: flex; gap: 0.5rem; margin-top: 1.5rem; max-width: 30rem; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.trip-signin svg { flex: none; margin-top: 0.15rem; }
+.trip-signin a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+.comments { color: var(--ink); font-size: 0.9375rem; line-height: 1.55; }
+.chapter-comments {
+	max-width: 32rem;
+	margin: clamp(2.5rem, 5vw, 4rem) 0 0 calc((100% + var(--col-gap)) * 5 / 12);
+	padding-top: 0.9rem; border-top: 1px solid var(--rule);
+}
+.comments-label { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.comments-count { font-variant-numeric: tabular-nums; }
+.comments-count::before { content: '·'; margin-right: 0.4rem; }
+.comments-count:empty { display: none; }
+.comments-list { margin: 0.35rem 0 0; padding: 0; list-style: none; }
+.comment { padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+.comment-by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; color: var(--muted); font-size: 0.8125rem; }
+.comment-name { color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+.comment-edited::before { content: '· '; }
+.comment-body { margin-top: 0.3rem; }
+.comment-body p { white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+.comment-body p + p { margin-top: 0.6rem; }
+.comment-actions { display: flex; gap: 1rem; margin-top: 0.35rem; }
+.comment-link { padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.8125rem; cursor: pointer; }
+.comment-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+.comment-form, .comment-edit { margin-top: 0.9rem; }
+.comment-edit { margin-top: 0.4rem; }
+.comment-input, .comment-name-input {
+	display: block; width: 100%;
+	border: 1px solid var(--rule); border-radius: 0; background: var(--paper); color: var(--ink);
+	font: inherit; font-size: 1rem; /* 16px, so phones don't zoom in on it */
+	transition: border-color 160ms var(--ease);
+}
+.comment-input { min-height: 2.75rem; padding: 0.6rem 0.8rem; line-height: 1.5; resize: none; overflow: hidden; }
+.comment-input::placeholder, .comment-name-input::placeholder { color: var(--muted); }
+.comment-input:hover, .comment-name-input:hover { border-color: #c5ccd4; }
+.comment-input:focus, .comment-name-input:focus { outline: none; border-color: var(--ink); }
+.comment-foot { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.75rem; margin-top: 0.6rem; }
+.comment-form.is-open .comment-foot, .comment-edit .comment-foot { display: flex; }
+.comment-edit .comment-foot { justify-content: flex-end; gap: 1.25rem; }
+.comment-as { flex: 1 1 9rem; min-width: 0; color: var(--muted); font-size: 0.8125rem; }
+.comment-as-name { color: var(--ink); font-weight: 500; }
+.comment-name-input { max-width: 14rem; min-height: 2.5rem; padding: 0.4rem 0.7rem; }
+.comment-post { min-height: 2.5rem; padding: 0 1.1rem; border: 0; cursor: pointer; }
+.comment-post:disabled { opacity: 0.55; cursor: progress; }
+.comment-error { margin-top: 0.5rem; color: #a4262c; font-size: 0.8125rem; }
+.comment-error:empty { display: none; }
+
+/* A photo with comments says how many, in its corner. */
+.trip-photo { position: relative; }
+.photo-comments {
+	position: absolute; right: 0.5rem; bottom: 0.5rem;
+	display: inline-flex; align-items: center; gap: 0.25rem;
+	padding: 0.15rem 0.45rem;
+	background: rgba(255, 255, 255, 0.92); color: var(--ink);
+	font-size: 0.75rem; font-weight: 500; font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+
+/* In the slideshow: under the photo's details in the sidebar, or on a small
+   screen, a sheet over the photo opened from the bar. */
+.gallery-controls .viewer-comments-toggle { display: none; }
+@media (min-width: 48.01em) {
+	.viewer-info { bottom: var(--pad); display: flex; flex-direction: column; }
+	.viewer-comments { flex: 1; min-height: 0; margin: 1.75rem calc(-1 * var(--pad)) 0 0; padding-right: var(--pad); overflow-y: auto; overscroll-behavior: contain; font-size: 0.875rem; }
+	.viewer-comments .comment-name { font-size: 0.8125rem; }
+}
+@media (max-width: 48em) {
+	.chapter-comments { margin-left: 0; }
+	.gallery-controls .viewer-comments-toggle:not([hidden]) {
+		display: inline-flex; align-items: center; justify-content: center; gap: 0.2rem;
+		width: auto; min-width: 2.75rem; height: 2.75rem; margin-left: 0.25rem; padding: 0 0.4rem;
+		border: 0; background: none; color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; cursor: pointer;
+	}
+	.gallery-controls .viewer-comments-toggle[aria-expanded='true'] { color: var(--ink); }
+	.viewer-comments {
+		position: fixed; left: 0; right: 0; bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+		max-height: 65vh; padding: 1rem 1.25rem 1.25rem;
+		overflow-y: auto; overscroll-behavior: contain;
+		background: var(--paper); border-top: 1px solid var(--rule);
+		box-shadow: 0 -12px 32px rgba(15, 27, 42, 0.08);
+	}
+	.viewer:not(.show-comments) .viewer-comments { display: none; }
+}

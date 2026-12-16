@@ -36,8 +36,16 @@ is deployed from a cloud session: `wrangler deploy` fails here because the
 network proxy replaces the asset-upload key with the saved Cloudflare token.
 The token is still used for the Cloudflare API (DNS, Access, zone status).
 
-The Worker (`worker/index.js`) redirects www to the bare domain and serves
-`dist/` for everything else.
+The Worker (`worker/site.js`, entered through `worker/index.js`) redirects www
+to the bare domain, serves family pages and photos only after sign-in, holds
+the comments API at `/family/api/`, and serves `dist/` for everything else.
+
+Comments live in D1 (`derekattewell-comments`, schema in `migrations/`). To
+try them locally: `npx wrangler d1 migrations apply derekattewell-comments
+--local`, `npm run build`, then `npx wrangler dev worker/dev.js` and set a
+`dev_email` cookie in the browser to be signed in as that address. A new
+migration is applied to the live database with `--remote`, before the push
+that needs it.
 
 Run `npm run verify` after any change to routing, indexes, the sitemap or the
 entry queries. It checks the built HTML, not the source, and it was confirmed
@@ -223,7 +231,11 @@ src/data/routes/            one file per trip: the way each leg went, drawn by T
 src/styles/site.css         all styling; fonts are self-hosted in public/fonts/
 scripts/verify-build.mjs    the visibility check
 wrangler.jsonc              Cloudflare: the Worker, its static assets and both custom domains
-worker/index.js             www -> bare domain redirect; everything else from dist/
+worker/index.js             the Worker's entry: site.js with Cloudflare Access sign-in
+worker/site.js              www redirect, family sign-in check, family media, comments API, dist/
+worker/dev.js               site.js with a pretend sign-in, for wrangler dev only
+migrations/                 the comments database's schema (D1)
+src/lib/comments.ts         the comment threads on a trip page, for a signed-in visitor
 ```
 
 `src/content/fixtures/` holds two test entries, one family and one unlisted,

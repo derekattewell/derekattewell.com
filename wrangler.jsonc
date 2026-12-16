@@ -26,6 +26,17 @@
 	// through the Images binding.
 	"r2_buckets": [{ "binding": "FAMILY_MEDIA", "bucket_name": "derekattewell-family" }],
 	"images": { "binding": "IMAGES" },
+	// Comments from family and friends on trip pages, readable and writable
+	// only when signed in (worker/site.js, migrations/). Apply a new migration
+	// with: npx wrangler d1 migrations apply derekattewell-comments --remote
+	"d1_databases": [
+		{
+			"binding": "COMMENTS",
+			"database_name": "derekattewell-comments",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
 	// The Cloudflare Access sign-in in front of /family/. The Worker checks
 	// its token on every /family/ request and refuses all of them while
 	// these are empty, so nothing family-only is served before sign-in works.
