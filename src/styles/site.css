@@ -868,25 +868,34 @@ html:not(.js) .slide + .slide { margin-top: 0.5rem; }
 .comment-link { padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.8125rem; cursor: pointer; }
 .comment-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 
-.comment-form, .comment-edit { margin-top: 0.9rem; }
+/* The box to write in: a soft grey well at rest, white with an ink edge while
+   writing, with who's posting and the Post button inside it. */
+.comment-form, .comment-edit {
+	margin-top: 0.9rem; padding: 0 0.8rem;
+	background: var(--wash);
+	transition: background 160ms var(--ease), box-shadow 160ms var(--ease);
+}
 .comment-edit { margin-top: 0.4rem; }
+.comment-form:hover { background: #eef1f4; }
+.comment-form.is-open, .comment-edit { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); padding-bottom: 0.7rem; }
+.comment-form:focus-within, .comment-edit:focus-within { background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
 .comment-input, .comment-name-input {
 	display: block; width: 100%;
-	border: 1px solid var(--rule); border-radius: 0; background: var(--paper); color: var(--ink);
+	border-radius: 0; color: var(--ink);
 	font: inherit; font-size: 1rem; /* 16px, so phones don't zoom in on it */
-	transition: border-color 160ms var(--ease);
 }
-.comment-input { min-height: 2.75rem; padding: 0.6rem 0.8rem; line-height: 1.5; resize: none; overflow: hidden; }
+.comment-input { min-height: 2.75rem; padding: 0.6rem 0; border: 0; background: transparent; line-height: 1.5; resize: none; overflow: hidden; }
+.comment-input:focus { outline: none; }
 .comment-input::placeholder, .comment-name-input::placeholder { color: var(--muted); }
-.comment-input:hover, .comment-name-input:hover { border-color: #c5ccd4; }
-.comment-input:focus, .comment-name-input:focus { outline: none; border-color: var(--ink); }
-.comment-foot { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.75rem; margin-top: 0.6rem; }
+.comment-name-input { max-width: 14rem; min-height: 2.25rem; padding: 0.35rem 0.6rem; border: 1px solid var(--rule); background: var(--paper); transition: border-color 160ms var(--ease); }
+.comment-name-input:hover { border-color: #c5ccd4; }
+.comment-name-input:focus { outline: none; border-color: var(--ink); }
+.comment-foot { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.75rem; margin-top: 0.2rem; }
 .comment-form.is-open .comment-foot, .comment-edit .comment-foot { display: flex; }
 .comment-edit .comment-foot { justify-content: flex-end; gap: 1.25rem; }
 .comment-as { flex: 1 1 9rem; min-width: 0; color: var(--muted); font-size: 0.8125rem; }
 .comment-as-name { color: var(--ink); font-weight: 500; }
-.comment-name-input { max-width: 14rem; min-height: 2.5rem; padding: 0.4rem 0.7rem; }
-.comment-post { min-height: 2.5rem; padding: 0 1.1rem; border: 0; cursor: pointer; }
+.comment-post { min-height: 2.25rem; padding: 0 0.9rem; border: 0; font-size: 0.875rem; cursor: pointer; }
 .comment-post:disabled { opacity: 0.55; cursor: progress; }
 .comment-error { margin-top: 0.5rem; color: #a4262c; font-size: 0.8125rem; }
 .comment-error:empty { display: none; }
