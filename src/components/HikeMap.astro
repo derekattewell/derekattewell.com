@@ -13,7 +13,7 @@ export type Hike = {
 	walks: { name: string; date?: string; back: boolean; km: number; path: number[][] }[];
 	lakes: number[][][];
 	streams: number[][][];
-	labels: { name: string; kind: 'lake' | 'falls' | 'glacier' | 'area' | 'peak' | 'pass' | 'view' | 'camp'; lat: number; lon: number }[];
+	labels: { name: string; kind: 'lake' | 'falls' | 'glacier' | 'area' | 'peak' | 'pass' | 'view' | 'camp' | 'town' | 'home'; lat: number; lon: number }[];
 };
 
 interface Props {
@@ -33,12 +33,17 @@ const d = (pts: number[][], close = false) =>
 const lakes = hike.lakes.map((r) => d(r, true)).join('');
 const pct = (lon: number, lat: number) => `left:${((X(lon) / W) * 100).toFixed(2)}%;top:${((Y(lat) / H) * 100).toFixed(2)}%`;
 // Points get a mark beside their name; lakes, glaciers and areas (a valley) carry the name on themselves.
-const marked = new Set(['falls', 'peak', 'pass', 'view', 'camp']);
+const marked = new Set(['falls', 'peak', 'pass', 'view', 'camp', 'town', 'home']);
+// With no walks it is a map of where we stayed (a stay's map).
+const stayedAt = hike.labels.find((l) => l.kind === 'home');
+const label = hike.walks.length
+	? `A trail map of ${place}: ${hike.walks.map((wk) => wk.name).join(', and ')}.`
+	: `A map of ${place}${stayedAt ? `, marking ${stayedAt.name.replace(/^The /, 'the ')}` : ''}.`;
 const starts = [...new Map(hike.walks.map((wk) => [wk.path[0].join(','), wk.path[0]])).values()];
 ---
 
 <div class="hike-map" style={`aspect-ratio:${hike.aspect}`}>
-	<svg viewBox={`0 0 ${W} ${H.toFixed(1)}`} role="img" aria-label={`A trail map of ${place}: ${hike.walks.map((wk) => wk.name).join(', and ')}.`}>
+	<svg viewBox={`0 0 ${W} ${H.toFixed(1)}`} role="img" aria-label={label}>
 		<image href={imageUrl(hike.relief.src, 1600)} x="0" y="0" width={W} height={H.toFixed(1)} preserveAspectRatio="none" />
 		<path class="hike-lakes" d={lakes} fill-rule="evenodd" />
 		{hike.streams.map((p) => <path class="hike-stream" d={d(p)} />)}

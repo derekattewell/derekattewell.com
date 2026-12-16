@@ -195,6 +195,13 @@ longer matches that file, so rerun the script after changing one. Keep the
 words light and in Derek's voice, describe only what the photos show, and
 leave anything personal for him to write.
 
+A journal entry with `stay` and `days` instead of a route is a stay (a cottage
+weekend): the same page, a chapter per day, and one map of where we stayed
+beside the days, made by `scripts/hike.py` from `stay.map` (a box and
+labels; `kind: town` for a town, `kind: home` for where we stayed, at the spot
+Derek gives). Upload its relief image to R2 under `maps/` like a trail map's.
+A stay must be `visibility: family`: its map marks a home.
+
 Nav items without a page are listed in `src/site.ts` with no `href` and show
 dimmed; give one an `href` once its page exists.
 

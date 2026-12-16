@@ -63,6 +63,26 @@ const row = z.union([
 		height: z.number().int().positive().default(1080),
 	}),
 ]);
+// A close-in map of shaded relief, lakes and trails (scripts/hike.py): its
+// box, [west, south, east, north], and the names on it. A name is one
+// OpenStreetMap has in the box, or one placed by hand: a town, or where we
+// stayed (`home`, on a family page only).
+const closeMap = {
+	box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+	labels: z
+		.array(
+			z.union([
+				z.string(),
+				z.object({
+					name: z.string(),
+					kind: z.enum(['lake', 'falls', 'glacier', 'area', 'peak', 'pass', 'view', 'camp', 'town', 'home']),
+					at: z.tuple([z.number(), z.number()]),
+				}),
+			]),
+		)
+		.default([]),
+};
+
 // Coordinates on a public map are town-level, written by hand. Never photo GPS.
 const stop = z.object({
 	place: z.string(),
@@ -95,20 +115,7 @@ const stop = z.object({
 	// scripts/hike.py into src/data/hikes/<entry>.json (see there).
 	hike: z
 		.object({
-			box: z.tuple([z.number(), z.number(), z.number(), z.number()]),
-			// A name OpenStreetMap has in the box, or one placed by hand.
-			labels: z
-				.array(
-					z.union([
-						z.string(),
-						z.object({
-							name: z.string(),
-							kind: z.enum(['lake', 'falls', 'glacier', 'area', 'peak', 'pass', 'view', 'camp']),
-							at: z.tuple([z.number(), z.number()]),
-						}),
-					]),
-				)
-				.default([]),
+			...closeMap,
 			walks: z.array(
 				z.object({
 					name: z.string(),
@@ -186,6 +193,28 @@ const entries = defineCollection({
 			// Names on the map that are not stops: seas, islands, ranges.
 			landmarks: z.array(z.object({ name: z.string(), lat: z.number(), lon: z.number() })).default([]),
 			parts: z.array(part).default([]),
+			// A stay in one place (a cottage weekend): no route, one map of
+			// where we were, then a chapter per day. Family-only by nature: the
+			// map marks a home.
+			stay: z
+				.object({
+					place: z.string(),
+					// Under the map: where the place is ("Muskoka, Ontario").
+					region: z.string().optional(),
+					map: z.object(closeMap),
+				})
+				.optional(),
+			days: z
+				.array(
+					z.object({
+						name: z.string(),
+						dates: z.string().optional(),
+						text: z.string().optional(),
+						voice: z.string().optional(),
+						rows: z.array(row).default([]),
+					}),
+				)
+				.default([]),
 		}),
 		z.object({
 			kind: z.literal('link'),

@@ -20,7 +20,7 @@ const noindex = data.visibility !== 'public';
 const share = data.visibility === 'family' ? undefined : (data.cover ?? (data.kind === 'series' ? data.photos[0] : undefined));
 ---
 
-{data.kind === 'journal' && data.route.length > 0 ? (
+{data.kind === 'journal' && (data.route.length > 0 || data.stay) ? (
 	<TripPage entry={entry} family={family} />
 ) : data.kind === 'series' && data.photos.length > 0 ? (
 	<GalleryPage

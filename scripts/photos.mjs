@@ -125,7 +125,10 @@ async function details(buf) {
 		caption: text(m.description) ?? text(m.Caption),
 		alt: text(m.AltTextAccessibility),
 		keywords: keywords ? [].concat(keywords).map(String) : undefined,
-		taken: taken instanceof Date ? taken.toISOString().slice(0, 10) : undefined,
+		// The camera's own day. exifr reads a time with no zone as this
+		// machine's local time, so the local date is the one on the camera;
+		// toISOString would turn an evening photo into the next day.
+		taken: taken instanceof Date ? `${taken.getFullYear()}-${String(taken.getMonth() + 1).padStart(2, '0')}-${String(taken.getDate()).padStart(2, '0')}` : undefined,
 		camera: [m.Make, m.Model].filter(Boolean).join(' ').replace(/^(\w+) \1 /, '$1 ') || undefined,
 		lens: text(m.LensModel) ?? text(m.Lens),
 		settings: settings.length ? settings.join(' · ') : undefined,

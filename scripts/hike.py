@@ -3,6 +3,9 @@ gets a map of its own, close in, apart from the trip's road map.
 
     python3 scripts/hike.py <entry slug> [cache dir]
 
+A stay's `stay.map` makes the same kind of map, filed under "stay", with
+the same box and labels and no walks, trails or streams.
+
 A stop's `hike` in the entry:
 
     hike:
@@ -72,12 +75,16 @@ def line(coords, k, tol, digits=5):
     return [[round(x / k, digits), round(y, digits)] for x, y in g.coords]
 
 
-def rings(g, k, tol):
+def rings(g, k, tol, least=0):
+    """Each lake's shore and its islands' shores, leaving out any smaller
+    than `least` (square degrees of latitude)."""
     out = []
     for p in getattr(g, 'geoms', [g]):
         if p.geom_type != 'Polygon' or p.is_empty:
             continue
         for r in [p.exterior, *p.interiors]:
+            if least and shapely.Polygon(r).area * k < least:
+                continue
             c = line(list(r.coords), k, tol)
             if len(c) >= 4:
                 out.append(c)
@@ -142,22 +149,29 @@ def main():
     R.cache = sys.argv[2] if len(sys.argv) > 2 else R.cache
     os.makedirs(R.cache, exist_ok=True)
     text = open(os.path.join(root, 'src/content/entries', f'{slug}.md')).read()
-    route = yaml.safe_load(text.split('---')[1])['route']
+    front = yaml.safe_load(text.split('---')[1])
+    # Each stop's hike, and a stay's map of where we stayed (the same kind of
+    # map, with no walks), filed under "stay".
+    maps = [(slugify(stop['place']), stop['place'], stop['hike']) for stop in front.get('route') or [] if stop.get('hike')]
+    if (front.get('stay') or {}).get('map'):
+        maps.append(('stay', front['stay']['place'], {**front['stay']['map'], 'walks': []}))
     out = {}
-    for stop in route:
-        h = stop.get('hike')
-        if not h:
-            continue
-        sid = slugify(stop['place'])
+    for sid, place, h in maps:
         w, s, e, n = h['box']
         k = math.cos(math.radians((s + n) / 2))
         tol = (e - w) * k / 2500
         clip = Box(w, s, e, n)
-        print(f'{stop["place"]} ({sid})', flush=True)
+        print(f'{place} ({sid})', flush=True)
+        # A stay's map is wider and simpler, about the lake, not the walking:
+        # no trails or streams, no ponds smaller than a few pixels.
+        stay = sid == 'stay'
+        least = (e - w) * k * (n - s) / 20000 if stay else 0
+        if stay:
+            tol *= 3
 
         # Trails: every path in the box, from the cached tiles route.py uses.
         trails = []
-        for ix in range(math.floor(w / R.TILE), math.floor(e / R.TILE) + 1):
+        for ix in ([] if stay else range(math.floor(w / R.TILE), math.floor(e / R.TILE) + 1)):
             for iy in range(math.floor(s / R.TILE), math.floor(n / R.TILE) + 1):
                 for r in R.tile(ix, iy).to_pylist():
                     if r['class'] not in R.TRAILS:
@@ -201,8 +215,8 @@ def main():
                     named[name] = ('lake', inner)
                 c = g.intersection(clip)
                 if not c.is_empty:
-                    lakes += rings(c, k, tol)
-            elif r['subtype'] in ('river', 'stream') and g.geom_type in ('LineString', 'MultiLineString'):
+                    lakes += rings(c, k, tol, least)
+            elif not stay and r['subtype'] in ('river', 'stream') and g.geom_type in ('LineString', 'MultiLineString'):
                 c = g.intersection(clip)
                 for p in getattr(c, 'geoms', [c]):
                     if p.geom_type == 'LineString' and p.length > 0:
