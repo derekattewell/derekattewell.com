@@ -26,7 +26,7 @@ route:
     lon: -115.408
     label: below
     dates: 29–30 August
-    text: "In from the Mount Shark trailhead in Kananaskis on a grey afternoon, and a first night by a lake under a pointed peak."
+    text: "In from the Mount Shark trailhead in Kananaskis on a grey afternoon, and a first night on the shore of Watridge Lake, under a pointed peak."
     about: |
       The Mount Shark trailhead, at the south end of the Spray Lakes in Kananaskis, is the back door into Mount Assiniboine, and the way the Great Divide Trail goes in.
 
@@ -38,8 +38,8 @@ route:
     hike:
       box: [-115.44, 50.836, -115.368, 50.868]
       labels:
-        - Watridge Lake
         - Karst Spring
+        - {name: Camp on Watridge Lake, kind: camp, at: [50.8505, -115.4275]}
       walks:
         - name: Mount Shark trailhead to Watridge Lake
           date: 29 August
