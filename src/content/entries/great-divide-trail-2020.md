@@ -178,29 +178,30 @@ route:
     by: foot
     label: right
     dates: 1 September
-    text: "Past the lakes under Sunburst Peak, up onto the ridge above them all, then down a long valley of grey rock to Og Lake."
+    text: "Up onto the ridge above the lakes under Sunburst Peak and back down past them, then a long valley to Og Lake, and on through the grey rock of the Valley of the Rocks to camp in the Golden Valley."
     about: |
       The climb to the Nub gives the classic view of Mount Assiniboine: Lake Magog, Sunburst Lake and Cerulean Lake laid out below the peak.
 
       Gog, Magog and Og, the names of the lakes and peaks here, come from the Bible: Og was a giant king of Bashan, and Gog and Magog a prince and his land in the Book of Ezekiel.
+
+      Past Og Lake the trail crosses the Valley of the Rocks, a long valley strewn with the boulders of an ancient rockslide, then drops into the Golden Valley at the foot of Citadel Pass.
     # A trail map of its own (scripts/hike.py): the day's walk routed along the
     # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
     hike:
-      box: [-115.693, 50.898, -115.594, 50.958]
+      box: [-115.722, 50.898, -115.596, 51.003]
       labels:
         - Lake Magog
-        - Sunburst Lake
         - Cerulean Lake
         - Elizabeth Lake
         - Nub Peak
-        - Sunburst Peak
-        - Og Pass
         - {name: Og Lake, kind: lake, at: [50.9488, -115.6323]}
-        - {name: Og Lake camp, kind: camp, at: [50.9517, -115.6347]}
+        - {name: Valley of the Rocks, kind: area, at: [50.9668, -115.6427]}
+        - {name: Golden Valley, kind: area, at: [50.9848, -115.6906]}
+        - {name: Porcupine camp, kind: camp, at: [50.9949, -115.7036]}
       walks:
-        - name: Over the Nub to Og Lake
+        - name: Over the Nub to the Golden Valley
           date: 1 September
-          points: [[50.9044, -115.6392], [50.91, -115.65], [50.931, -115.658], [50.9517, -115.6347]]
+          points: [[50.9044, -115.6392], [50.9158, -115.6482], [50.9213, -115.6502], [50.931, -115.658], [50.9222, -115.6615], [50.9203, -115.6604], [50.9488, -115.6323], [50.972, -115.655], [50.9949, -115.7036]]
     rows:
       - [gdt-49, gdt-50]
       - video: og-boardwalk.mp4
@@ -248,6 +249,7 @@ route:
       - [gdt-97, gdt-98]
       - [gdt-101, gdt-103]
       - [gdt-104, gdt-106]
+      - text: "Then on through the Valley of the Rocks, and down into the Golden Valley to camp."
   - place: Citadel Pass
     lat: 51.019
     lon: -115.711
@@ -263,7 +265,7 @@ route:
     dates: 2 September
     text: "Through the larches and over a pass, then miles of open meadow, boulders and small lakes."
     about: |
-      From Og Lake the trail crosses the Valley of the Rocks, a long valley strewn with the boulders of an ancient rockslide, then climbs to Citadel Pass and back into Banff National Park.
+      From the Golden Valley the trail climbs to Citadel Pass, on the border of Mount Assiniboine Provincial Park, and back into Banff National Park.
 
       Sunshine Meadows lie right on the Continental Divide, across the border of Alberta and British Columbia. Snow covers them from October to the middle of June, so the flowers have only a few weeks of summer.
 
@@ -271,10 +273,9 @@ route:
     # A trail map of its own (scripts/hike.py): the day's walk routed along the
     # trails through waypoints typed by hand (campgrounds, passes), never photo GPS.
     hike:
-      box: [-115.827, 50.938, -115.588, 51.081]
+      box: [-115.827, 50.978, -115.655, 51.081]
       labels:
-        - {name: Og Lake, kind: lake, at: [50.9488, -115.6323]}
-        - {name: Valley of the Rocks, kind: area, at: [50.9668, -115.6427]}
+        - {name: Porcupine camp, kind: camp, at: [50.9949, -115.7036]}
         - Citadel Pass
         - Howard Douglas Lake
         - Rock Isle Lake
@@ -283,7 +284,7 @@ route:
       walks:
         - name: Citadel Pass to Sunshine Meadows
           date: 2 September
-          points: [[50.9517, -115.6347], [50.985, -115.67], [51.019, -115.711], [51.037, -115.7468], [51.0643, -115.7814]]
+          points: [[50.9949, -115.7036], [51.019, -115.711], [51.037, -115.7468], [51.0643, -115.7814]]
     rows:
       - [gdt-108, gdt-109]
       - gdt-110
